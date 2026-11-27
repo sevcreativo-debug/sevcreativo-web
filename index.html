@@ -418,6 +418,24 @@
   footer nav { display: flex; gap: 22px; }
   footer a:hover { color: var(--white); }
 
+  .more { font-size: 14px; font-weight: 600; opacity: .75; text-decoration: underline; text-underline-offset: 4px; }
+  .more:hover { opacity: 1; }
+  .price-row { align-items: center; }
+  .soft-ctas { display: flex; gap: 10px; flex-wrap: wrap; }
+  .ex { position: relative; }
+  .ex-link::after { content: ""; position: absolute; inset: 0; border-radius: 36px; }
+  .ex-link:hover b { color: var(--yellow); }
+  .site-foot { padding: 56px 0 48px; }
+  .site-foot .wrap { display: grid; }
+  .foot-grid { grid-template-columns: 1.4fr repeat(3, 1fr); gap: 32px; }
+  .foot-grid h2 { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--white); margin-bottom: 16px; font-weight: 600; }
+  .foot-grid ul { list-style: none; display: grid; gap: 10px; }
+  .foot-grid p { line-height: 1.6; max-width: 300px; margin-top: 12px; }
+  .foot-brand { font-size: 19px; color: var(--white); letter-spacing: -.03em; }
+  .foot-bottom { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); }
+  @media (max-width: 1080px) { .foot-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 420px) { .foot-grid { grid-template-columns: 1fr; } }
+
   /* floating whatsapp */
   .fab {
     position: fixed; right: 20px; bottom: 20px; z-index: 60;
@@ -505,9 +523,9 @@
       SEV Creativo
     </a>
     <nav class="nav-links" aria-label="Principal">
-      <a href="#servicios">Servicios</a>
-      <a href="#ejemplos">Ejemplos</a>
-      <a href="#proceso">Proceso</a>
+      <a href="/servicios/">Servicios</a>
+      <a href="/servicios/#rubros">Rubros</a>
+      <a href="/blog/">Blog</a>
       <a href="#preguntas">Preguntas</a>
     </nav>
     <a class="pill pill-black" href="https://wa.me/51900639292?text=Hola%20SEV%20Creativo%2C%20quiero%20cotizar%20una%20web" target="_blank" rel="noopener">Cotizar gratis</a>
@@ -634,6 +652,7 @@
           <div class="price-row">
             <div class="price"><small>Desde</small><strong>S/ 270</strong></div>
             <a class="pill pill-yellow" href="https://wa.me/51900639292?text=Hola%2C%20quiero%20cotizar%20una%20p%C3%A1gina%20web" target="_blank" rel="noopener">Quiero mi web <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="more" href="/paginas-web-arequipa/">Ver detalle →</a>
           </div>
         </article>
 
@@ -652,6 +671,7 @@
           <div class="price-row">
             <div class="price"><small>Desde</small><strong>S/ 800</strong></div>
             <a class="pill pill-black" href="https://wa.me/51900639292?text=Hola%2C%20quiero%20cotizar%20una%20app" target="_blank" rel="noopener">Cotizar app <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="more" href="/aplicaciones-moviles-arequipa/">Ver detalle →</a>
           </div>
         </article>
 
@@ -661,7 +681,7 @@
             <h3>Sistemas que ordenan tu operación.</h3>
             <p>Control de stock, cotizadores, paneles de ventas y reportes. Reemplazamos el Excel que ya no da más.</p>
           </div>
-          <a class="pill pill-ghost" href="https://wa.me/51900639292?text=Hola%2C%20quiero%20un%20sistema%20a%20medida" target="_blank" rel="noopener">Conversemos <span class="arrow" aria-hidden="true">→</span></a>
+          <div class="soft-ctas"><a class="pill pill-ghost" href="/software-a-medida-arequipa/">Ver sistemas <span class="arrow" aria-hidden="true">→</span></a><a class="pill pill-ghost" href="/tienda-online-arequipa/">Tiendas online <span class="arrow" aria-hidden="true">→</span></a></div>
         </article>
       </div>
     </div>
@@ -684,7 +704,7 @@
             <h4>Sabor arequipeño de verdad.</h4>
             <span class="cta">Ver carta</span>
           </div>
-          <div class="ex-meta"><b>Restaurantes</b><span>Carta · reservas</span></div>
+          <div class="ex-meta"><a class="ex-link" href="/paginas-web-para-restaurantes/"><b>Restaurantes</b></a><span>Carta · reservas</span></div>
         </article>
         <article class="ex reveal">
           <div class="ex-screen ex-2" aria-hidden="true">
@@ -693,7 +713,7 @@
             <h4>Tu próximo hogar en Cayma.</h4>
             <span class="cta">Ver proyectos</span>
           </div>
-          <div class="ex-meta"><b>Inmobiliarias</b><span>Proyectos · citas</span></div>
+          <div class="ex-meta"><a class="ex-link" href="/paginas-web-para-inmobiliarias/"><b>Inmobiliarias</b></a><span>Proyectos · citas</span></div>
         </article>
         <article class="ex reveal">
           <div class="ex-screen ex-3" aria-hidden="true">
@@ -702,7 +722,7 @@
             <h4>Pide por WhatsApp en un clic.</h4>
             <span class="cta">Ver catálogo</span>
           </div>
-          <div class="ex-meta"><b>Comercios</b><span>Catálogo · pedidos</span></div>
+          <div class="ex-meta"><a class="ex-link" href="/tienda-online-arequipa/"><b>Comercios</b></a><span>Catálogo · pedidos</span></div>
         </article>
       </div>
       <p class="note reveal">Diseños conceptuales de ejemplo, no corresponden a clientes reales.</p>
@@ -817,15 +837,17 @@
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>© 2026 SEV Creativo · Diseño de páginas web y apps en Arequipa, Perú</span>
-    <nav aria-label="Pie de página">
-      <a href="#servicios">Servicios</a>
-      <a href="#preguntas">Preguntas</a>
-      <a href="https://wa.me/51900639292" target="_blank" rel="noopener">WhatsApp</a>
-    </nav>
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div>
+      <b class="foot-brand">SEV Creativo</b>
+      <p>Diseño de páginas web, apps y software a medida en Arequipa, Perú. WhatsApp <a href="https://wa.me/51900639292">900 639 292</a>.</p>
+    </div>
+    <div><h2>Servicios</h2><ul><li><a href="/paginas-web-arequipa/">Páginas web</a></li><li><a href="/aplicaciones-moviles-arequipa/">Apps móviles</a></li><li><a href="/software-a-medida-arequipa/">Software a medida</a></li><li><a href="/tienda-online-arequipa/">Tienda online</a></li></ul></div>
+    <div><h2>Rubros</h2><ul><li><a href="/paginas-web-para-restaurantes/">Restaurantes</a></li><li><a href="/paginas-web-para-inmobiliarias/">Inmobiliarias</a></li><li><a href="/paginas-web-para-clinicas/">Clínicas y consultorios</a></li><li><a href="/software-para-colegios/">Colegios</a></li></ul></div>
+    <div><h2>Recursos</h2><ul><li><a href="/blog/">Blog</a></li><li><a href="/blog/cuanto-cuesta-una-pagina-web-en-arequipa/">Precios de una web</a></li><li><a href="/blog/como-aparecer-en-google-maps/">Aparecer en Google Maps</a></li><li><a href="/blog/pagina-web-o-solo-redes-sociales/">¿Web o redes sociales?</a></li></ul></div>
   </div>
+  <div class="wrap foot-bottom">© 2026 SEV Creativo · Diseño de páginas web y apps en Arequipa, Perú</div>
 </footer>
 
 <a class="fab" id="fab" href="https://wa.me/51900639292?text=Hola%20SEV%20Creativo" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">

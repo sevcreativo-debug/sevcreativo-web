@@ -1,0 +1,382 @@
+// Contenido de las subpáginas. Edita los textos aquí y ejecuta: node scripts/build.mjs
+
+export const WA = "51900639292";
+
+export const services = [
+  {
+    slug: "paginas-web-arequipa",
+    nav: "servicios",
+    title: "Diseño de Páginas Web en Arequipa desde S/ 270 | SEV Creativo",
+    description: "Diseño de páginas web en Arequipa desde S/ 270: rápidas, adaptadas a celular, con botón de WhatsApp y listas para Google. Ves la maqueta antes de avanzar.",
+    short: "Páginas web",
+    eyebrow: "Servicio · Páginas web",
+    h1: 'Diseño de páginas web <span class="soft">en Arequipa.</span>',
+    lead: "Webs rápidas, adaptadas a celular y preparadas para aparecer en Google, con botón de WhatsApp para que tus clientes te escriban en un clic.",
+    price: { from: "S/ 270", note: "Web de una página con WhatsApp, formulario y Google Maps." },
+    serviceType: "Diseño de páginas web",
+    benefits: [
+      ["Te encuentran en Google", "Cada página sale con títulos, descripciones y datos estructurados para que Google entienda qué haces y dónde estás."],
+      ["Se ve bien en cualquier celular", "Más de la mitad de las visitas llegan desde el teléfono. Diseñamos primero para celular y luego para computadora."],
+      ["Convierte visitas en mensajes", "Botones de WhatsApp, llamada y formulario en los lugares correctos, para que preguntar sea fácil."],
+    ],
+    includesTitle: "Qué incluye tu web",
+    includes: ["Diseño a medida, no plantillas genéricas", "Adaptada a celular, tablet y computadora", "Botón de WhatsApp y formulario de contacto", "Mapa de Google con tu ubicación", "SEO básico: títulos, descripciones y sitemap", "Registro en Google Search Console", "Certificado de seguridad (candado HTTPS)", "Capacitación para editar textos y fotos"],
+    types: [
+      ["Landing page", "Una sola página enfocada en un servicio o campaña. Ideal para anuncios en Facebook o Google."],
+      ["Web corporativa", "Inicio, nosotros, servicios y contacto. Para empresas que necesitan presentarse con seriedad."],
+      ["Web catálogo", "Tus productos con fotos y precios, y pedido directo por WhatsApp."],
+    ],
+    faq: [
+      ["¿Cuánto cuesta una página web en Arequipa?", "Con nosotros, desde S/ 270 para una web de una página. Una web de varias secciones o con catálogo cuesta más; te damos el precio exacto antes de empezar."],
+      ["¿El dominio y el hosting están incluidos?", "Te asesoramos para elegir y registrar tu dominio (.pe o .com). Te explicamos el costo anual del dominio y del alojamiento antes de cotizar, para que no haya sorpresas."],
+      ["¿En cuánto tiempo está lista?", "Una web sencilla suele estar lista en una a dos semanas desde que nos envías tus textos y fotos."],
+      ["¿Puedo cambiar el contenido después?", "Sí. Te enseñamos a editar textos, fotos y precios, y si prefieres lo hacemos por ti."],
+    ],
+    related: ["tienda-online-arequipa", "paginas-web-para-restaurantes", "blog/cuanto-cuesta-una-pagina-web-en-arequipa"],
+  },
+  {
+    slug: "aplicaciones-moviles-arequipa",
+    nav: "servicios",
+    title: "Desarrollo de Aplicaciones Móviles en Arequipa desde S/ 800 | SEV Creativo",
+    description: "Desarrollo de apps para Android y iPhone en Arequipa desde S/ 800: pedidos, reservas, inventario y comunicados para tu negocio o tu equipo.",
+    short: "Apps móviles",
+    eyebrow: "Servicio · Apps móviles",
+    h1: 'Apps móviles <span class="soft">para tu negocio.</span>',
+    lead: "Creamos aplicaciones para Android y iPhone que resuelven una tarea concreta: tomar pedidos, reservar turnos, controlar inventario o avisar a tu equipo.",
+    price: { from: "S/ 800", note: "App con las funciones principales y panel de gestión." },
+    serviceType: "Desarrollo de aplicaciones móviles",
+    benefits: [
+      ["Tu negocio en el bolsillo", "Tus clientes piden, reservan o consultan desde su celular, sin llamar ni esperar respuesta."],
+      ["Menos trabajo manual", "Lo que hoy anotas en cuadernos o en Excel queda registrado solo y lo ves en un panel."],
+      ["Avisos al instante", "Notificaciones para recordar citas, confirmar pedidos o enviar comunicados."],
+    ],
+    includesTitle: "Qué puede hacer tu app",
+    includes: ["Pedidos y reservas en línea", "Registro de clientes o usuarios", "Panel web para administrar todo", "Notificaciones push", "Inventario y reportes básicos", "Diseño a medida de tu marca"],
+    types: [
+      ["Apps para clientes", "Pedidos, reservas, membresías o catálogos para que tus clientes te compren desde el celular."],
+      ["Apps para tu equipo", "Asistencia, tareas, inventario o reportes de campo para ordenar tu operación."],
+      ["Apps para instituciones", "Comunicados, turnos y seguimiento para colegios, clínicas o asociaciones."],
+    ],
+    faq: [
+      ["¿Cuánto cuesta una app en Arequipa?", "Desde S/ 800 para una app con sus funciones principales. El precio depende de cuántas pantallas y funciones necesitas; te damos un presupuesto cerrado."],
+      ["¿Funciona en Android y iPhone?", "Sí. Desarrollamos con tecnologías que permiten una sola app para ambos sistemas."],
+      ["¿Se publica en Play Store y App Store?", "Podemos ayudarte a publicarla. Las tiendas cobran sus propias cuentas de desarrollador, y te explicamos ese costo antes de empezar."],
+      ["¿Necesito una app o me basta una web?", "Si tus clientes solo necesitan informarse y escribirte, una web basta. Si van a usarla seguido (pedir, reservar, consultar), una app tiene más sentido. Te ayudamos a decidir."],
+    ],
+    related: ["software-a-medida-arequipa", "software-para-colegios", "blog/pagina-web-o-solo-redes-sociales"],
+  },
+  {
+    slug: "software-a-medida-arequipa",
+    nav: "servicios",
+    title: "Software a Medida en Arequipa: Sistemas para tu Empresa | SEV Creativo",
+    description: "Desarrollo de software a medida en Arequipa: control de stock, cotizadores, ventas, asistencia y reportes. Reemplaza el Excel por un sistema que se adapta a tu empresa.",
+    short: "Software a medida",
+    eyebrow: "Servicio · Software a medida",
+    h1: 'Software a medida <span class="soft">que ordena tu empresa.</span>',
+    lead: "Sistemas web hechos para tu forma de trabajar: inventario, ventas, cotizaciones, asistencia o reportes, en un solo lugar y desde cualquier dispositivo.",
+    price: { from: "A medida", note: "Te damos un presupuesto cerrado después del diagnóstico." },
+    serviceType: "Desarrollo de software a medida",
+    benefits: [
+      ["Adiós al Excel que ya no da más", "Datos en un solo lugar, sin archivos duplicados ni versiones perdidas."],
+      ["Hecho para tu proceso", "No adaptas tu empresa al sistema: el sistema se adapta a cómo trabajas."],
+      ["Reportes cuando los necesitas", "Ventas, stock o asistencia del día con un clic, en la computadora o el celular."],
+    ],
+    includesTitle: "Sistemas que desarrollamos",
+    includes: ["Control de inventario y almacén", "Cotizadores y órdenes de venta", "Registro de asistencia del personal", "Gestión de clientes (CRM)", "Paneles con reportes y gráficos", "Usuarios con distintos permisos"],
+    types: [
+      ["Comercios y mayoristas", "Stock, precios por volumen, cotizaciones y seguimiento de pedidos."],
+      ["Constructoras e inmobiliarias", "Proyectos, avances, cotizaciones y cartera de clientes."],
+      ["Servicios profesionales", "Agenda, expedientes, cobros y reportes para estudios y consultoras."],
+    ],
+    faq: [
+      ["¿Cuánto cuesta un software a medida?", "Depende de los módulos que necesites. Primero hacemos un diagnóstico gratuito y luego te damos un presupuesto cerrado por etapas."],
+      ["¿Puedo empezar con algo pequeño?", "Sí, y lo recomendamos. Empezamos con el módulo que más te duele y lo ampliamos cuando ya funciona."],
+      ["¿Dónde se guardan mis datos?", "En servidores en la nube con copias de seguridad. Tú eres dueño de tu información y puedes exportarla."],
+      ["¿Funciona en el celular?", "Sí. Los sistemas son web y se adaptan a celular, tablet y computadora."],
+    ],
+    related: ["aplicaciones-moviles-arequipa", "paginas-web-para-inmobiliarias", "software-para-colegios"],
+  },
+  {
+    slug: "tienda-online-arequipa",
+    nav: "servicios",
+    title: "Tienda Online y Catálogo con Pedidos por WhatsApp en Arequipa | SEV Creativo",
+    description: "Creamos tu tienda online o catálogo web en Arequipa: productos con fotos y precios, pedidos por WhatsApp y opción de pago en línea.",
+    short: "Tienda online",
+    eyebrow: "Servicio · Tienda online",
+    h1: 'Tu tienda online, <span class="soft">vendiendo 24/7.</span>',
+    lead: "Un catálogo web con tus productos, precios y fotos, donde el cliente arma su pedido y te lo envía por WhatsApp. Si lo necesitas, agregamos pagos en línea.",
+    price: { from: "S/ 270", note: "Catálogo con pedidos por WhatsApp. Pagos en línea, según alcance." },
+    serviceType: "Diseño de tiendas online",
+    benefits: [
+      ["Deja de enviar fotos una por una", "Comparte un enlace con todo tu catálogo actualizado, ordenado por categorías."],
+      ["Pedidos claros", "El cliente elige productos y cantidades, y te llega un mensaje con el detalle listo para confirmar."],
+      ["Vende mientras duermes", "Tu tienda atiende de noche y los fines de semana, aunque tú no estés en línea."],
+    ],
+    includesTitle: "Qué incluye tu tienda",
+    includes: ["Catálogo con categorías y buscador", "Carrito con pedido por WhatsApp", "Fichas de producto con fotos y precios", "Panel para agregar o editar productos", "Opción de pago con tarjeta o Yape (según alcance)", "Adaptada a celular y lista para Google"],
+    types: [
+      ["Catálogo con WhatsApp", "La opción más rápida y económica para empezar a vender por internet."],
+      ["Tienda con pagos", "Carrito completo con pago en línea y confirmación automática."],
+      ["Catálogo mayorista", "Precios por volumen y listas para clientes recurrentes."],
+    ],
+    faq: [
+      ["¿Necesito pagos en línea para vender?", "No necesariamente. Muchos negocios en Arequipa empiezan con pedidos por WhatsApp y pago contra entrega o transferencia, y agregan pagos en línea después."],
+      ["¿Puedo subir mis productos yo mismo?", "Sí. Tendrás un panel sencillo para agregar, editar o pausar productos."],
+      ["¿Cuántos productos puedo tener?", "Los que necesites. El precio puede variar si tenemos que cargar un catálogo muy grande por ti."],
+    ],
+    related: ["paginas-web-arequipa", "paginas-web-para-restaurantes", "blog/como-aparecer-en-google-maps"],
+  },
+];
+
+export const rubros = [
+  {
+    slug: "paginas-web-para-restaurantes",
+    nav: "rubros",
+    title: "Páginas Web para Restaurantes en Arequipa: Carta y Reservas | SEV Creativo",
+    description: "Página web para restaurantes, picanterías y cafeterías en Arequipa: carta digital con QR, reservas y pedidos por WhatsApp. Desde S/ 270.",
+    short: "Restaurantes",
+    eyebrow: "Rubro · Restaurantes",
+    h1: 'Webs para restaurantes <span class="soft">en Arequipa.</span>',
+    lead: "Carta digital con QR, fotos de tus platos, ubicación y reservas por WhatsApp. Para picanterías, cafeterías y restaurantes que quieren llenar mesas.",
+    price: { from: "S/ 270", note: "Web con carta digital, QR y reservas por WhatsApp." },
+    serviceType: "Diseño de páginas web para restaurantes",
+    benefits: [
+      ["Carta digital con QR", "Cambia precios o platos del día en segundos, sin reimprimir cartas."],
+      ["Reservas por WhatsApp", "El cliente elige día, hora y número de personas, y te llega listo para confirmar."],
+      ["Apareces en \"restaurantes cerca\"", "Conectamos tu web con tu perfil de Google Maps para que te encuentren turistas y vecinos."],
+    ],
+    includesTitle: "Pensado para tu restaurante",
+    includes: ["Carta digital por categorías", "Código QR para tus mesas", "Galería de platos y del local", "Horarios y ubicación en Google Maps", "Botón de reservas y delivery", "Versión en inglés para turistas (opcional)"],
+    types: [
+      ["Picanterías", "Tu historia, tus platos típicos y el horario de cada día."],
+      ["Cafeterías", "Carta, ambiente y pedidos para llevar."],
+      ["Restaurantes turísticos", "Carta bilingüe y reservas para grupos."],
+    ],
+    faq: [
+      ["¿Puedo actualizar la carta yo mismo?", "Sí. Cambias platos y precios desde un panel sencillo, y el QR de tus mesas sigue funcionando."],
+      ["¿Sirve para delivery?", "Sí. Podemos agregar pedidos por WhatsApp con el detalle del pedido y la dirección."],
+      ["¿Me ayudan con Google Maps?", "Sí. Te guiamos para crear u optimizar tu Perfil de Empresa en Google y lo enlazamos con tu web."],
+    ],
+    related: ["tienda-online-arequipa", "paginas-web-arequipa", "blog/como-aparecer-en-google-maps"],
+  },
+  {
+    slug: "paginas-web-para-inmobiliarias",
+    nav: "rubros",
+    title: "Páginas Web para Inmobiliarias y Constructoras en Arequipa | SEV Creativo",
+    description: "Web para inmobiliarias y constructoras en Arequipa: proyectos con fotos, planos, avance de obra y formulario de citas conectado a WhatsApp.",
+    short: "Inmobiliarias",
+    eyebrow: "Rubro · Inmobiliarias y constructoras",
+    h1: 'Webs para inmobiliarias <span class="soft">y constructoras.</span>',
+    lead: "Muestra tus proyectos con fotos, planos y precios, y recibe pedidos de visita directo en tu WhatsApp. Para inmobiliarias y constructoras de Arequipa.",
+    price: { from: "S/ 270", note: "Web de proyectos con fichas, galería y formulario de citas." },
+    serviceType: "Diseño de páginas web para inmobiliarias",
+    benefits: [
+      ["Cada proyecto con su ficha", "Fotos, planos, metrajes, ubicación y precios en una página que puedes compartir."],
+      ["Más citas, menos curiosos", "Formularios que piden la información clave antes de que te escriban."],
+      ["Confianza desde el primer clic", "Avance de obra, entregas anteriores y datos de la empresa en un solo lugar."],
+    ],
+    includesTitle: "Qué incluye",
+    includes: ["Fichas de proyectos y departamentos", "Galería de fotos y planos", "Mapa de ubicación y zonas cercanas", "Formulario de citas a WhatsApp", "Sección de avance de obra", "Integración con anuncios de Facebook"],
+    types: [
+      ["Proyectos en venta", "Departamentos, casas o lotes con disponibilidad y precios."],
+      ["Constructoras", "Obras realizadas, servicios y equipo técnico."],
+      ["Corredores", "Listado de propiedades con filtros por zona y precio."],
+    ],
+    faq: [
+      ["¿Puedo publicar varios proyectos?", "Sí. Cada proyecto tiene su propia página y puedes agregar más cuando lances uno nuevo."],
+      ["¿Se conecta con mis anuncios?", "Sí. Preparamos páginas de aterrizaje para tus campañas y medimos cuántas consultas llegan."],
+      ["¿Necesito un sistema para mis clientes?", "Si manejas muchos prospectos, podemos agregar un pequeño CRM. Lo vemos en el diagnóstico."],
+    ],
+    related: ["software-a-medida-arequipa", "paginas-web-arequipa", "blog/pagina-web-o-solo-redes-sociales"],
+  },
+  {
+    slug: "paginas-web-para-clinicas",
+    nav: "rubros",
+    title: "Páginas Web para Clínicas y Consultorios en Arequipa | SEV Creativo",
+    description: "Página web para clínicas, consultorios, dentistas y veterinarias en Arequipa: especialidades, médicos, horarios y citas por WhatsApp.",
+    short: "Clínicas y consultorios",
+    eyebrow: "Rubro · Salud",
+    h1: 'Webs para clínicas <span class="soft">y consultorios.</span>',
+    lead: "Especialidades, equipo médico, horarios y citas por WhatsApp en una web clara y confiable. Para clínicas, consultorios, dentistas y veterinarias de Arequipa.",
+    price: { from: "S/ 270", note: "Web con especialidades, equipo y citas por WhatsApp." },
+    serviceType: "Diseño de páginas web para clínicas",
+    benefits: [
+      ["Pacientes que llegan informados", "Servicios, precios referenciales y preparación para cada consulta, explicados con claridad."],
+      ["Citas sin llamadas perdidas", "El paciente pide su cita por WhatsApp con la especialidad y el horario que prefiere."],
+      ["Confianza profesional", "Perfiles del equipo, colegiaturas y ubicación del local bien presentados."],
+    ],
+    includesTitle: "Qué incluye",
+    includes: ["Páginas por especialidad o servicio", "Perfiles del equipo médico", "Horarios y sedes con Google Maps", "Botón de citas por WhatsApp", "Preguntas frecuentes de pacientes", "Opción de sistema de citas (según alcance)"],
+    types: [
+      ["Clínicas", "Varias especialidades, sedes y equipo médico."],
+      ["Consultorios y dentistas", "Servicios, tratamientos y citas en un clic."],
+      ["Veterinarias", "Servicios, vacunas, peluquería y emergencias."],
+    ],
+    faq: [
+      ["¿Pueden agregar un sistema de citas?", "Sí. Podemos empezar con citas por WhatsApp y luego sumar un sistema con agenda y recordatorios."],
+      ["¿Puedo mostrar precios?", "Puedes mostrar precios referenciales o solo la lista de servicios. Lo definimos contigo."],
+      ["¿Mis pacientes me encontrarán en Google?", "Optimizamos tu web y te guiamos con tu perfil de Google Maps para búsquedas como \"dentista en Cayma\"."],
+    ],
+    related: ["software-a-medida-arequipa", "paginas-web-arequipa", "blog/como-aparecer-en-google-maps"],
+  },
+  {
+    slug: "software-para-colegios",
+    nav: "rubros",
+    title: "Software para Colegios en Arequipa: Asistencia, Notas y Comunicados | SEV Creativo",
+    description: "Sistema para colegios en Arequipa: asistencia, notas, comunicados a padres, aula virtual y pagos. Web del colegio y app para familias.",
+    short: "Colegios",
+    eyebrow: "Rubro · Educación",
+    h1: 'Software para colegios <span class="soft">y academias.</span>',
+    lead: "Asistencia, notas, comunicados a padres y aula virtual en una sola plataforma, más la web de tu colegio para captar matrículas.",
+    price: { from: "A medida", note: "Según módulos y número de alumnos. Diagnóstico gratuito." },
+    serviceType: "Software para colegios",
+    benefits: [
+      ["Padres siempre informados", "Comunicados, notas y asistencia llegan al celular de cada familia."],
+      ["Menos papeleo para docentes", "Registro de asistencia y notas en minutos, con reportes listos."],
+      ["Matrículas desde la web", "Una web del colegio que muestra su propuesta y recibe solicitudes de vacantes."],
+    ],
+    includesTitle: "Módulos disponibles",
+    includes: ["Asistencia de alumnos y personal", "Registro de notas y libretas", "Comunicados y agenda para padres", "Aula virtual y tareas", "Control de pagos y pensiones", "Web del colegio con admisión en línea"],
+    types: [
+      ["Colegios", "Inicial, primaria y secundaria con varios grados y secciones."],
+      ["Academias", "Ciclos, grupos, simulacros y control de pagos."],
+      ["Institutos", "Cursos, docentes, horarios y certificados."],
+    ],
+    faq: [
+      ["¿Tengo que usar todos los módulos?", "No. Puedes empezar con asistencia o comunicados y sumar módulos cuando el equipo se acostumbre."],
+      ["¿Los padres necesitan instalar algo?", "Pueden usarlo desde el navegador del celular. También es posible tener una app."],
+      ["¿Capacitan a los docentes?", "Sí. Incluimos capacitación para docentes y personal administrativo."],
+    ],
+    related: ["aplicaciones-moviles-arequipa", "software-a-medida-arequipa", "paginas-web-arequipa"],
+  },
+];
+
+export const posts = [
+  {
+    slug: "blog/cuanto-cuesta-una-pagina-web-en-arequipa",
+    title: "¿Cuánto cuesta una página web en Arequipa en 2026? Guía de precios | SEV Creativo",
+    description: "Precios reales de una página web en Arequipa: qué incluye una web de S/ 270, cuándo cuesta más y qué gastos anuales debes considerar (dominio y hosting).",
+    short: "¿Cuánto cuesta una página web en Arequipa?",
+    h1: '¿Cuánto cuesta una página web <span class="soft">en Arequipa?</span>',
+    lead: "Una guía clara para saber qué estás pagando, qué gastos anuales existen y cómo comparar presupuestos sin perderte en términos técnicos.",
+    date: "2026-11-27",
+    minutes: 5,
+    body: `
+<h2>La respuesta corta</h2>
+<p>Una página web profesional para un negocio en Arequipa puede costar desde unos <strong>S/ 270</strong> para una web de una página, hasta varios miles de soles para una tienda con pagos en línea o un sistema a medida. Lo que cambia el precio es cuánto trabajo hay detrás, no el "nombre" del servicio.</p>
+<h2>Qué cambia el precio de una web</h2>
+<ul>
+<li><strong>Número de secciones o páginas.</strong> Una landing de una sola página cuesta menos que una web corporativa con inicio, nosotros, servicios, blog y contacto.</li>
+<li><strong>Diseño a medida o plantilla.</strong> Una plantilla es más barata pero se parece a muchas otras. Un diseño a medida refleja tu marca.</li>
+<li><strong>Funciones extra.</strong> Catálogo de productos, reservas, pagos en línea, área de clientes o integración con otros sistemas.</li>
+<li><strong>Contenido.</strong> Si tienes textos y fotos listos, el proyecto avanza más rápido. Si hay que redactarlos o tomar fotos, suma trabajo.</li>
+</ul>
+<h2>Precios de referencia</h2>
+<table>
+<thead><tr><th>Tipo de web</th><th>Para quién</th><th>Desde</th></tr></thead>
+<tbody>
+<tr><td>Landing page</td><td>Un servicio o campaña</td><td>S/ 270</td></tr>
+<tr><td>Web corporativa</td><td>Empresas que necesitan presentarse</td><td>Según secciones</td></tr>
+<tr><td>Catálogo con WhatsApp</td><td>Comercios y tiendas</td><td>S/ 270</td></tr>
+<tr><td>Tienda con pagos en línea</td><td>Ventas por internet a todo el país</td><td>Según alcance</td></tr>
+</tbody>
+</table>
+<p>Estos son los precios de partida de <a href="/paginas-web-arequipa/">nuestro servicio de páginas web</a>. Siempre damos el precio exacto antes de empezar.</p>
+<h2>Gastos anuales que debes considerar</h2>
+<p>Además del diseño, toda web necesita dos cosas que se pagan cada año:</p>
+<ul>
+<li><strong>Dominio:</strong> el nombre de tu web (por ejemplo, <em>tunegocio.pe</em> o <em>tunegocio.com</em>). Los dominios .pe se registran en Perú y los .com en registradores internacionales.</li>
+<li><strong>Alojamiento (hosting):</strong> el lugar donde "vive" tu web. Para webs sencillas existen opciones muy económicas o incluso gratuitas.</li>
+</ul>
+<div class="callout">Pide siempre que el dominio quede registrado <strong>a tu nombre</strong>. Así la web es tuya aunque cambies de proveedor.</div>
+<h2>Cómo comparar presupuestos</h2>
+<ol>
+<li>Pregunta qué incluye exactamente: número de secciones, formularios, WhatsApp, SEO básico.</li>
+<li>Confirma si podrás editarla tú mismo y si te capacitan.</li>
+<li>Pide ver una maqueta antes de pagar el total.</li>
+<li>Pregunta por los gastos anuales y a nombre de quién queda el dominio.</li>
+</ol>
+<h2>Conclusión</h2>
+<p>Una web no tiene que ser cara para funcionar. Lo importante es que se vea bien en celular, cargue rápido, aparezca en Google y facilite que te escriban. Si quieres un precio para tu caso, <a href="https://wa.me/51900639292?text=Hola%2C%20quiero%20saber%20cu%C3%A1nto%20costar%C3%ADa%20mi%20web">escríbenos por WhatsApp</a> y te respondemos el mismo día.</p>
+`,
+    related: ["paginas-web-arequipa", "tienda-online-arequipa", "blog/pagina-web-o-solo-redes-sociales"],
+  },
+  {
+    slug: "blog/como-aparecer-en-google-maps",
+    title: "Cómo aparecer en Google Maps con tu negocio en Arequipa (paso a paso) | SEV Creativo",
+    description: "Guía paso a paso para crear y optimizar el Perfil de Empresa en Google de tu negocio en Arequipa y aparecer en búsquedas como \"cerca de mí\".",
+    short: "Cómo aparecer en Google Maps",
+    h1: 'Cómo aparecer en <span class="soft">Google Maps.</span>',
+    lead: "Cuando alguien busca \"restaurante cerca de mí\" o \"dentista en Cayma\", Google muestra un mapa con tres negocios. Así puedes estar ahí.",
+    date: "2026-11-27",
+    minutes: 6,
+    body: `
+<h2>Qué es el Perfil de Empresa en Google</h2>
+<p>Es la ficha gratuita de tu negocio que aparece en Google Maps y en el buscador: nombre, dirección, horario, teléfono, fotos y reseñas. Para negocios locales es, muchas veces, lo primero que ve un cliente.</p>
+<h2>Paso 1: crea o reclama tu perfil</h2>
+<ol>
+<li>Entra a <strong>google.com/business</strong> con una cuenta de Google de tu negocio.</li>
+<li>Escribe el nombre de tu negocio. Si ya existe, reclámalo; si no, créalo.</li>
+<li>Elige la categoría principal con cuidado: es uno de los factores más importantes.</li>
+<li>Agrega la dirección exacta o, si atiendes a domicilio, tu zona de servicio.</li>
+</ol>
+<h2>Paso 2: verifica tu negocio</h2>
+<p>Google te pedirá verificar que el negocio es tuyo, por llamada, mensaje, correo o un video corto del local. Sin verificación, tu perfil no se mostrará bien.</p>
+<h2>Paso 3: completa todo</h2>
+<ul>
+<li><strong>Horarios</strong> reales, incluidos feriados.</li>
+<li><strong>Fotos</strong> del local, la fachada, tus productos y tu equipo. Los perfiles con fotos reciben más visitas.</li>
+<li><strong>Descripción</strong> que diga qué haces y en qué zona de Arequipa.</li>
+<li><strong>Enlace a tu página web</strong> y botón de WhatsApp.</li>
+</ul>
+<h2>Paso 4: consigue reseñas reales</h2>
+<p>Pide a tus clientes satisfechos que dejen una reseña. Comparte el enlace directo por WhatsApp después de cada venta y responde todas las reseñas, también las negativas, con respeto.</p>
+<div class="callout">Nunca compres reseñas ni pidas a amigos que inventen opiniones. Google puede suspender tu perfil.</div>
+<h2>Paso 5: conecta tu web</h2>
+<p>Google confía más en un negocio que tiene una web con la misma dirección, teléfono y horario que su perfil. Una web con datos estructurados de negocio local refuerza esa señal. Por eso todas <a href="/paginas-web-arequipa/">nuestras páginas web</a> incluyen esa configuración.</p>
+<h2>¿Cuánto tarda en funcionar?</h2>
+<p>Un perfil nuevo puede empezar a aparecer en días, pero subir posiciones toma semanas o meses según tu competencia. Lo que más ayuda: información completa, fotos, reseñas constantes y una web bien hecha.</p>
+`,
+    related: ["paginas-web-arequipa", "paginas-web-para-restaurantes", "paginas-web-para-clinicas"],
+  },
+  {
+    slug: "blog/pagina-web-o-solo-redes-sociales",
+    title: "¿Página web o solo redes sociales? Qué necesita tu negocio | SEV Creativo",
+    description: "¿Basta con Facebook e Instagram o necesitas una página web? Diferencias, ventajas y cuándo conviene cada opción para un negocio en Arequipa.",
+    short: "¿Página web o solo redes sociales?",
+    h1: '¿Página web <span class="soft">o solo redes sociales?</span>',
+    lead: "Muchos negocios venden solo por Facebook, Instagram o TikTok. Funciona, pero tiene límites. Aquí te explicamos cuándo te conviene sumar una web.",
+    date: "2026-11-27",
+    minutes: 4,
+    body: `
+<h2>Las redes son prestadas, la web es tuya</h2>
+<p>En redes sociales tu alcance depende del algoritmo: un cambio de reglas y tus publicaciones dejan de verse. Tu página web, en cambio, es un espacio propio donde decides qué se muestra y cómo.</p>
+<h2>Qué hace mejor cada una</h2>
+<table>
+<thead><tr><th></th><th>Redes sociales</th><th>Página web</th></tr></thead>
+<tbody>
+<tr><td>Mostrar novedades</td><td>Muy bien</td><td>Bien</td></tr>
+<tr><td>Aparecer en Google</td><td>Poco</td><td>Muy bien</td></tr>
+<tr><td>Información ordenada (precios, horarios)</td><td>Difícil de encontrar</td><td>Clara y siempre visible</td></tr>
+<tr><td>Confianza de empresas y clientes nuevos</td><td>Media</td><td>Alta</td></tr>
+<tr><td>Control de tu contenido</td><td>Depende de la plataforma</td><td>Total</td></tr>
+</tbody>
+</table>
+<h2>Cuándo bastan las redes</h2>
+<ul>
+<li>Recién empiezas y quieres probar si tu producto se vende.</li>
+<li>Tus clientes te conocen por recomendación y te escriben directo.</li>
+</ul>
+<h2>Cuándo necesitas una web</h2>
+<ul>
+<li>Quieres que te encuentren personas que <strong>buscan en Google</strong> lo que vendes.</li>
+<li>Vendes a empresas, que suelen revisar tu web antes de contactarte.</li>
+<li>Respondes las mismas preguntas todos los días (precios, horarios, ubicación).</li>
+<li>Haces anuncios y necesitas una página clara a la que enviarlos.</li>
+</ul>
+<h2>Lo ideal: que trabajen juntas</h2>
+<p>Las redes atraen y la web convierte. Publica en redes y lleva a la gente a tu web, donde encuentra todo ordenado y un botón de WhatsApp para escribirte. Si quieres empezar, revisa <a href="/paginas-web-arequipa/">nuestras páginas web desde S/ 270</a>.</p>
+`,
+    related: ["paginas-web-arequipa", "blog/cuanto-cuesta-una-pagina-web-en-arequipa", "aplicaciones-moviles-arequipa"],
+  },
+];

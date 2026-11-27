@@ -1,0 +1,332 @@
+// Genera las subpáginas estáticas del sitio. Uso: node scripts/build.mjs
+import { mkdirSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { services, rubros, posts, WA } from "../content/pages.mjs";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const SITE = "https://sevcrm.nom.pe";
+const TODAY = new Date().toISOString().slice(0, 10);
+const all = [...services, ...rubros, ...posts];
+const bySlug = Object.fromEntries(all.map((p) => [p.slug, p]));
+const strip = (s) => s.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+const wa = (text) => `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
+
+const WA_ICON = `<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.2-.4.7-1.3a.4.4 0 000-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.1 5.1 0 001.1 2.7 11.6 11.6 0 004.5 3.9c1.7.7 2.3.8 3.1.7a2.6 2.6 0 001.7-1.2 2.1 2.1 0 00.2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>`;
+const LOGO = `<svg viewBox="0 0 32 32" aria-hidden="true"><path class="mk" d="M16 0C24.8 0 32 7.2 32 16s-7.2 16-16 16H4a4 4 0 01-4-4V16C0 7.2 7.2 0 16 0z"/><circle class="mk2" cx="16" cy="16" r="6"/></svg>`;
+
+function nav(active) {
+  const link = (href, label, key) => `<a href="${href}"${active === key ? ' aria-current="page"' : ""}>${label}</a>`;
+  return `<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="/" class="logo" aria-label="SEV Creativo, inicio">${LOGO}SEV Creativo</a>
+    <nav class="nav-links" aria-label="Principal">
+      ${link("/servicios/", "Servicios", "servicios")}
+      ${link("/servicios/#rubros", "Rubros", "rubros")}
+      ${link("/blog/", "Blog", "blog")}
+      ${link("/#preguntas", "Preguntas", "faq")}
+    </nav>
+    <a class="pill pill-black" href="${wa("Hola SEV Creativo, quiero cotizar")}" target="_blank" rel="noopener">Cotizar gratis</a>
+  </div>
+</header>`;
+}
+
+function footer() {
+  const li = (arr) => arr.map((p) => `<li><a href="/${p.slug}/">${p.short}</a></li>`).join("");
+  return `<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="/" class="logo">${LOGO}SEV Creativo</a>
+        <p>Diseño de páginas web, apps y software a medida en Arequipa, Perú. WhatsApp <a href="https://wa.me/${WA}">900 639 292</a>.</p>
+      </div>
+      <div><h2>Servicios</h2><ul>${li(services)}</ul></div>
+      <div><h2>Rubros</h2><ul>${li(rubros)}</ul></div>
+      <div><h2>Recursos</h2><ul><li><a href="/blog/">Blog</a></li>${li(posts)}</ul></div>
+    </div>
+    <div class="foot-bottom">© ${TODAY.slice(0, 4)} SEV Creativo · Arequipa, Perú</div>
+  </div>
+</footer>
+<a class="fab" id="fab" href="${wa("Hola SEV Creativo")}" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">${WA_ICON}</a>`;
+}
+
+function layout({ slug, title, description, active, schema, body, type = "website" }) {
+  const url = `${SITE}/${slug ? slug + "/" : ""}`;
+  return `<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+<link rel="canonical" href="${url}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#FDE047">
+<meta property="og:type" content="${type}">
+<meta property="og:locale" content="es_PE">
+<meta property="og:site_name" content="SEV Creativo">
+<meta property="og:url" content="${url}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:image" content="${SITE}/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": schema })}</script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+${nav(active)}
+<main id="contenido">
+${body}
+</main>
+${footer()}
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
+`;
+}
+
+const business = { "@type": "ProfessionalService", "@id": `${SITE}/#negocio`, name: "SEV Creativo", url: `${SITE}/`, telephone: "+51900639292", address: { "@type": "PostalAddress", addressLocality: "Arequipa", addressRegion: "Arequipa", addressCountry: "PE" } };
+
+function crumbs(items) {
+  const html = items.map((it, i) => i < items.length - 1 ? `<a href="${it.href}">${it.name}</a><span aria-hidden="true">/</span>` : `<span aria-current="page">${it.name}</span>`).join("");
+  const schema = { "@type": "BreadcrumbList", itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, item: SITE + it.href })) };
+  return { html: `<nav class="crumbs" aria-label="Ruta">${html}</nav>`, schema };
+}
+
+function faqBlock(faq) {
+  const html = `<section class="section tight" aria-labelledby="t-faq">
+  <div class="wrap faq">
+    <div class="head reveal"><span class="label">Preguntas frecuentes</span><h2 id="t-faq">Resolvemos <span class="dim">tus dudas.</span></h2></div>
+    <div class="qa reveal">
+      ${faq.map(([q, a], i) => `<details${i === 0 ? " open" : ""}><summary>${q} <span class="pm" aria-hidden="true"></span></summary><p class="ans">${a}</p></details>`).join("\n      ")}
+    </div>
+  </div>
+</section>`;
+  const schema = { "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
+  return { html, schema };
+}
+
+function relatedBlock(slugs, title = "Sigue explorando") {
+  const label = (p) => (p.slug.startsWith("blog/") ? "Blog" : services.includes(p) ? "Servicio" : "Rubro");
+  return `<section class="section tight" aria-labelledby="t-rel">
+  <div class="wrap">
+    <div class="head reveal"><div><span class="label">Relacionado</span><h2 id="t-rel">${title}</h2></div></div>
+    <div class="related">
+      ${slugs.map((s) => bySlug[s]).filter(Boolean).map((p) => `<a class="rel reveal" href="/${p.slug}/"><span class="label">${label(p)}</span><b>${p.short}</b><span class="go">Ver más <i aria-hidden="true">→</i></span></a>`).join("\n      ")}
+    </div>
+  </div>
+</section>`;
+}
+
+function finalBlock(msg) {
+  return `<section class="final" aria-labelledby="t-final">
+  <div class="wrap reveal">
+    <h2 id="t-final">¿Empezamos<br><em>esta semana?</em></h2>
+    <div class="final-row">
+      <p>Escríbenos con el nombre de tu negocio y te respondemos con una propuesta y precio el mismo día.</p>
+      <a class="pill pill-yellow" href="${wa(msg)}" target="_blank" rel="noopener">WhatsApp 900 639 292 <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>`;
+}
+
+function offerPage(p) {
+  const isService = services.includes(p);
+  const parent = isService ? { name: "Servicios", href: "/servicios/" } : { name: "Rubros", href: "/servicios/#rubros" };
+  const c = crumbs([{ name: "Inicio", href: "/" }, parent, { name: p.short, href: `/${p.slug}/` }]);
+  const f = faqBlock(p.faq);
+  const msg = `Hola SEV Creativo, quiero información sobre ${p.short.toLowerCase()}`;
+  const body = `<section class="phero">
+  <div class="blob" aria-hidden="true"></div>
+  <div class="wrap">
+    ${c.html}
+    <span class="eyebrow rise">${p.eyebrow}</span>
+    <h1 class="rise" style="animation-delay:.08s">${p.h1}</h1>
+    <p class="lead rise" style="animation-delay:.16s">${p.lead}</p>
+    <div class="phero-ctas rise" style="animation-delay:.24s">
+      <a class="pill pill-black" href="${wa(msg)}" target="_blank" rel="noopener">Cotiza por WhatsApp</a>
+      <a class="pill pill-outline" href="#incluye">Qué incluye <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+  <aside class="phero-price rise" style="animation-delay:.3s" aria-label="Precio">
+    <span class="label">${p.price.from.startsWith("S/") ? "Desde" : "Precio"}</span>
+    <strong>${p.price.from}</strong>
+    <span>${p.price.note}</span>
+  </aside>
+</section>
+
+<section class="section" aria-labelledby="t-ben">
+  <div class="wrap">
+    <div class="head reveal"><div><span class="label">Beneficios</span><h2 id="t-ben">Por qué <span class="dim">funciona.</span></h2></div><p>${p.lead}</p></div>
+    <div class="cards">
+      ${p.benefits.map(([h, t], i) => `<article class="card reveal"><span class="num">0${i + 1}</span><h3>${h}</h3><p>${t}</p></article>`).join("\n      ")}
+    </div>
+  </div>
+</section>
+
+<section class="section tight" id="incluye" aria-labelledby="t-inc">
+  <div class="wrap split">
+    <div class="panel reveal">
+      <span class="label">Detalle</span>
+      <h2 id="t-inc">${p.includesTitle}</h2>
+      <ul class="incl">${p.includes.map((x) => `<li>${x}</li>`).join("")}</ul>
+    </div>
+    <div class="panel yellow reveal">
+      <span class="label">Opciones</span>
+      <h2>Elige lo que necesitas.</h2>
+      <ul class="incl">${p.types.map(([h, t]) => `<li><span><strong>${h}.</strong> ${t}</span></li>`).join("")}</ul>
+      <div class="price"><small>${p.price.from.startsWith("S/") ? "Desde" : "Precio"}</small><strong>${p.price.from}</strong></div>
+      <a class="pill pill-black" href="${wa(msg)}" target="_blank" rel="noopener">Pedir cotización <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section tight" aria-labelledby="t-proc">
+  <div class="wrap">
+    <div class="head reveal"><div><span class="label">Proceso</span><h2 id="t-proc">Así trabajamos <span class="dim">contigo.</span></h2></div><p>Siempre sabes en qué paso va tu proyecto y cuánto vas a pagar.</p></div>
+    <ol class="steps">
+      <li class="step reveal"><div class="n">01</div><h3>Diagnóstico gratis</h3><p>Conversamos por WhatsApp y entendemos qué necesitas.</p></li>
+      <li class="step reveal"><div class="n">02</div><h3>Maqueta</h3><p>Ves el diseño antes de avanzar y lo ajustamos contigo.</p></li>
+      <li class="step reveal"><div class="n">03</div><h3>Desarrollo</h3><p>Construimos, cargamos tu contenido y probamos todo.</p></li>
+      <li class="step reveal"><div class="n">04</div><h3>Entrega</h3><p>Publicamos y te enseñamos a usarlo.</p></li>
+    </ol>
+  </div>
+</section>
+
+${f.html}
+${relatedBlock(p.related)}
+${finalBlock(msg)}`;
+  const schema = [
+    business,
+    c.schema,
+    f.schema,
+    { "@type": "Service", name: p.serviceType, serviceType: p.serviceType, description: p.description, provider: { "@id": `${SITE}/#negocio` }, areaServed: { "@type": "City", name: "Arequipa" }, ...(p.price.from.startsWith("S/") ? { offers: { "@type": "Offer", priceCurrency: "PEN", price: p.price.from.replace(/\D/g, ""), priceSpecification: { "@type": "PriceSpecification", minPrice: p.price.from.replace(/\D/g, ""), priceCurrency: "PEN" } } } : {}) },
+  ];
+  return layout({ slug: p.slug, title: p.title, description: p.description, active: p.nav, schema, body });
+}
+
+function postPage(p) {
+  const c = crumbs([{ name: "Inicio", href: "/" }, { name: "Blog", href: "/blog/" }, { name: p.short, href: `/${p.slug}/` }]);
+  const dateTxt = new Date(p.date + "T12:00:00").toLocaleDateString("es-PE", { day: "numeric", month: "long", year: "numeric" });
+  const body = `<section class="phero">
+  <div class="blob" aria-hidden="true"></div>
+  <div class="wrap">
+    ${c.html}
+    <span class="eyebrow rise">Blog · Guía</span>
+    <h1 class="rise" style="animation-delay:.08s">${p.h1}</h1>
+    <p class="lead rise" style="animation-delay:.16s">${p.lead}</p>
+    <div class="meta rise" style="animation-delay:.24s"><time datetime="${p.date}">${dateTxt}</time><span>${p.minutes} min de lectura</span><span>SEV Creativo</span></div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap article">
+    <article class="prose">${p.body}</article>
+    <aside class="aside" aria-label="Contacto">
+      <span class="label">SEV Creativo</span>
+      <b>¿Necesitas una web para tu negocio?</b>
+      <p>Webs desde S/ 270, adaptadas a celular y listas para Google.</p>
+      <a class="pill pill-black" href="${wa("Hola SEV Creativo, leí su blog y quiero cotizar")}" target="_blank" rel="noopener">Cotiza por WhatsApp</a>
+    </aside>
+  </div>
+</section>
+${relatedBlock(p.related, "Te puede interesar")}
+${finalBlock("Hola SEV Creativo, leí su blog y quiero cotizar")}`;
+  const schema = [
+    business,
+    c.schema,
+    { "@type": "BlogPosting", headline: strip(p.h1), description: p.description, datePublished: p.date, dateModified: p.date, inLanguage: "es-PE", mainEntityOfPage: `${SITE}/${p.slug}/`, image: `${SITE}/og.png`, author: { "@type": "Organization", name: "SEV Creativo", url: `${SITE}/` }, publisher: { "@id": `${SITE}/#negocio` } },
+  ];
+  return layout({ slug: p.slug, title: p.title, description: p.description, active: "blog", schema, body, type: "article" });
+}
+
+function hubCards(list, label) {
+  return list.map((p) => `<a class="rel reveal" href="/${p.slug}/"><span class="label">${label}${p.price ? " · " + (p.price.from.startsWith("S/") ? "desde " + p.price.from : p.price.from) : ""}</span><b>${p.short}</b><span class="go">${strip(p.lead).slice(0, 90)}… <i aria-hidden="true">→</i></span></a>`).join("\n      ");
+}
+
+function servicesHub() {
+  const c = crumbs([{ name: "Inicio", href: "/" }, { name: "Servicios", href: "/servicios/" }]);
+  const body = `<section class="phero">
+  <div class="blob" aria-hidden="true"></div>
+  <div class="wrap">
+    ${c.html}
+    <span class="eyebrow rise">Servicios · Arequipa</span>
+    <h1 class="rise" style="animation-delay:.08s">Servicios digitales <span class="soft">para tu negocio.</span></h1>
+    <p class="lead rise" style="animation-delay:.16s">Páginas web, apps, tiendas online y software a medida para empresas de Arequipa. Elige un servicio o busca soluciones para tu rubro.</p>
+  </div>
+</section>
+<section class="section" aria-labelledby="t-s">
+  <div class="wrap">
+    <div class="head reveal"><div><span class="label">Servicios</span><h2 id="t-s">Lo que <span class="dim">construimos.</span></h2></div></div>
+    <div class="related">
+      ${hubCards(services, "Servicio")}
+    </div>
+  </div>
+</section>
+<section class="section tight" id="rubros" aria-labelledby="t-r">
+  <div class="wrap">
+    <div class="head reveal"><div><span class="label">Rubros</span><h2 id="t-r">Soluciones <span class="dim">por rubro.</span></h2></div><p>Cada sector tiene necesidades distintas. Estas son las que mejor conocemos.</p></div>
+    <div class="related">
+      ${hubCards(rubros, "Rubro")}
+    </div>
+  </div>
+</section>
+${finalBlock("Hola SEV Creativo, quiero cotizar")}`;
+  const schema = [business, c.schema, { "@type": "ItemList", itemListElement: [...services, ...rubros].map((p, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE}/${p.slug}/`, name: p.short })) }];
+  return layout({ slug: "servicios", title: "Servicios de Diseño Web, Apps y Software en Arequipa | SEV Creativo", description: "Páginas web desde S/ 270, apps desde S/ 800, tiendas online y software a medida en Arequipa. Soluciones para restaurantes, inmobiliarias, clínicas y colegios.", active: "servicios", schema, body });
+}
+
+function blogHub() {
+  const c = crumbs([{ name: "Inicio", href: "/" }, { name: "Blog", href: "/blog/" }]);
+  const body = `<section class="phero">
+  <div class="blob" aria-hidden="true"></div>
+  <div class="wrap">
+    ${c.html}
+    <span class="eyebrow rise">Blog · Guías prácticas</span>
+    <h1 class="rise" style="animation-delay:.08s">Ideas para vender <span class="soft">más por internet.</span></h1>
+    <p class="lead rise" style="animation-delay:.16s">Guías claras sobre páginas web, Google y herramientas digitales para negocios de Arequipa. Sin palabras técnicas.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="posts">
+      ${posts.map((p) => `<a class="rel reveal" href="/${p.slug}/"><span class="label">${p.minutes} min de lectura</span><b>${p.short}</b><span class="go">${strip(p.lead).slice(0, 90)}… <i aria-hidden="true">→</i></span></a>`).join("\n      ")}
+    </div>
+  </div>
+</section>
+${finalBlock("Hola SEV Creativo, quiero cotizar")}`;
+  const schema = [business, c.schema, { "@type": "Blog", name: "Blog de SEV Creativo", url: `${SITE}/blog/`, inLanguage: "es-PE", blogPost: posts.map((p) => ({ "@type": "BlogPosting", headline: strip(p.h1), url: `${SITE}/${p.slug}/`, datePublished: p.date })) }];
+  return layout({ slug: "blog", title: "Blog: Guías de Páginas Web y Marketing Digital en Arequipa | SEV Creativo", description: "Guías prácticas sobre precios de páginas web, cómo aparecer en Google Maps y cómo vender más por internet en Arequipa.", active: "blog", schema, body });
+}
+
+function write(slug, html) {
+  const dir = join(ROOT, slug);
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, "index.html"), html);
+}
+
+[...services, ...rubros].forEach((p) => write(p.slug, offerPage(p)));
+posts.forEach((p) => write(p.slug, postPage(p)));
+write("servicios", servicesHub());
+write("blog", blogHub());
+
+const urls = [
+  { loc: "/", pr: "1.0" },
+  { loc: "/servicios/", pr: "0.9" },
+  ...services.map((p) => ({ loc: `/${p.slug}/`, pr: "0.9" })),
+  ...rubros.map((p) => ({ loc: `/${p.slug}/`, pr: "0.8" })),
+  { loc: "/blog/", pr: "0.6" },
+  ...posts.map((p) => ({ loc: `/${p.slug}/`, pr: "0.7" })),
+];
+writeFileSync(join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map((u) => `  <url><loc>${SITE}${u.loc}</loc><lastmod>${TODAY}</lastmod><priority>${u.pr}</priority></url>`).join("\n")}
+</urlset>
+`);
+console.log(`Generadas ${services.length + rubros.length + posts.length + 2} páginas y sitemap con ${urls.length} URLs.`);
