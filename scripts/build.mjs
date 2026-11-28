@@ -82,7 +82,7 @@ function footer() {
       </div>
       <div><h2>Servicios</h2><ul>${li(services)}</ul></div>
       <div><h2>Rubros</h2><ul>${li(rubros)}</ul></div>
-      <div><h2>Recursos</h2><ul><li><a href="/proyectos/">Proyectos</a></li><li><a href="/blog/">Blog</a></li>${li(posts)}</ul></div>
+      <div><h2>Recursos</h2><ul><li><a href="/proyectos/">Proyectos</a></li><li><a href="/equipo/">Equipo</a></li><li><a href="/blog/">Blog</a></li>${li(posts)}</ul></div>
     </div>
     <div class="foot-bottom">© ${TODAY.slice(0, 4)} SEV Creativo · Arequipa, Perú</div>
   </div>
@@ -477,6 +477,48 @@ ${finalBlock("Hola SEV Creativo, vi " + p.name + " y quiero algo similar")}`;
   return layout({ slug: `proyectos/${p.slug}`, title: p.title, description: p.description, active: "proyectos", schema: [business, c.schema, app], body, image: `/proyectos/img/${p.img}.webp` });
 }
 
+
+const TEAM = [
+  { slug: "jefrie-barreda", name: "Jefrie Barreda Varón", role: "Cofundador · Desarrollo, apps y video", img: "/img/equipo/jefrie-barreda.webp", w: 720, h: 688, bg: "yellow",
+    bio: "Jefrie Barreda Varón es cofundador de SEV Creativo en Arequipa. Programa las webs, apps y sistemas del estudio, y graba y edita video para negocios. Junto a Nikole Paliza Yañez creó Wasi Aula, Patio, Noveno Escalón y todas las webs del portafolio.",
+    skills: ["Desarrollo web y apps", "Software a medida", "Video y edición", "SEO técnico"], sameAs: [] },
+  { slug: "nikole-paliza", name: "Nikole Paliza Yañez", role: "Cofundadora · Diseño, marketing y fotografía", img: "/img/equipo/nikole-paliza.webp", w: 719, h: 960, bg: "dark",
+    bio: "Nikole Paliza Yañez, conocida como “La Niky”, es cofundadora de SEV Creativo en Arequipa. Marketera, fotógrafa y creadora de contenido digital, lidera el diseño, las redes y la fotografía del estudio. Junto a Jefrie Barreda Varón creó todos los proyectos del portafolio.",
+    skills: ["Marketing digital", "Fotografía", "Creación de contenido", "Diseño y marca"], sameAs: ["https://www.facebook.com/NikolePaliza"] },
+];
+
+function teamPage() {
+  const c = crumbs([{ name: "Inicio", href: "/" }, { name: "Equipo", href: "/equipo/" }]);
+  const body = `<section class="phero">
+  <div class="blob" aria-hidden="true"></div>
+  <div class="wrap">
+    ${c.html}
+    <span class="eyebrow rise">Equipo · SEV Creativo</span>
+    <h1 class="rise" style="animation-delay:.08s">Jefrie Barreda Varón <span class="soft">y Nikole Paliza Yañez.</span></h1>
+    <p class="lead rise" style="animation-delay:.16s">Los fundadores de SEV Creativo, el estudio creativo de Arequipa detrás de Wasi Aula, Patio, Noveno Escalón y las webs de nuestros clientes.</p>
+  </div>
+</section>
+${TEAM.map((m, i) => `<section class="section${i ? " tight" : ""}" id="${m.slug}" aria-labelledby="t-${m.slug}">
+  <div class="wrap split">
+    <figure class="panel reveal" style="padding:0;overflow:hidden;background:${m.bg === "yellow" ? "#FDE047" : "#262626"};border:0;display:flex;align-items:flex-end;justify-content:center;min-height:420px;margin:0">
+      <img src="${m.img}" alt="${m.name}, ${m.role.split(" · ")[0].toLowerCase()} de SEV Creativo" width="${m.w}" height="${m.h}" style="width:100%;max-height:560px;object-fit:contain;object-position:bottom">
+    </figure>
+    <div class="panel reveal">
+      <span class="label">${m.role}</span>
+      <h2 id="t-${m.slug}">${m.name}</h2>
+      <p>${m.bio}</p>
+      <ul class="incl">${m.skills.map((s) => `<li>${s}</li>`).join("")}</ul>
+      ${m.sameAs.length ? `<p style="margin-top:22px"><a class="pill pill-ghost" href="${m.sameAs[0]}" target="_blank" rel="noopener me">Ver su perfil <span class="arrow" aria-hidden="true">↗</span></a></p>` : ""}
+    </div>
+  </div>
+</section>`).join("\n")}
+${relatedBlock(["blog/como-elegir-agencia-de-marketing-en-arequipa", "fotografia-y-video-arequipa", "paginas-web-arequipa"], "Conoce lo que hacemos")}
+${finalBlock("Hola Jefrie y Nikole, quiero cotizar con SEV Creativo")}`;
+  const people = TEAM.map((m) => ({ "@type": "Person", "@id": `${SITE}/equipo/#${m.slug}`, name: m.name, jobTitle: m.role.split(" · ")[0], description: m.bio, image: SITE + m.img, url: `${SITE}/equipo/#${m.slug}`, worksFor: { "@id": `${SITE}/#negocio` }, knowsAbout: m.skills, homeLocation: { "@type": "City", name: "Arequipa" }, ...(m.sameAs.length ? { sameAs: m.sameAs } : {}) }));
+  const schema = [business, c.schema, { "@type": "AboutPage", name: "Equipo de SEV Creativo", url: `${SITE}/equipo/`, mainEntity: people }, ...people];
+  return layout({ slug: "equipo", title: "Jefrie Barreda Varón y Nikole Paliza Yañez | SEV Creativo", description: "Conoce a Jefrie Barreda Varón y Nikole Paliza Yañez, fundadores de SEV Creativo en Arequipa: desarrollo, diseño, marketing, fotografía y video.", active: "equipo", schema, body, image: "/img/equipo/nikole-paliza.webp" });
+}
+
 function write(slug, html) {
   const dir = join(ROOT, slug);
   mkdirSync(dir, { recursive: true });
@@ -487,6 +529,7 @@ function write(slug, html) {
 posts.forEach((p) => write(p.slug, postPage(p)));
 write("servicios", servicesHub());
 write("blog", blogHub());
+write("equipo", teamPage());
 // Inserta (o actualiza) Google Analytics también en la página de inicio, que se edita a mano.
 {
   const ip = join(ROOT, "index.html");
@@ -511,6 +554,7 @@ const urls = [
   ...rubros.map((p) => ({ loc: `/${p.slug}/`, pr: "0.8" })),
   { loc: "/proyectos/", pr: "0.9" },
   ...projects.filter((p) => p.featured).map((p) => ({ loc: `/proyectos/${p.slug}/`, pr: "0.8" })),
+  { loc: "/equipo/", pr: "0.7" },
   { loc: "/blog/", pr: "0.6" },
   ...posts.map((p) => ({ loc: `/${p.slug}/`, pr: "0.7" })),
 ];
