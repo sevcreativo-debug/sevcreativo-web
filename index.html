@@ -45,6 +45,7 @@
       "name": "SEV Creativo",
       "alternateName": ["Sevcreativo", "SEV Creativo Arequipa"],
       "sameAs": ["https://www.instagram.com/sevcreativo/"],
+      "founder": [{ "@type": "Person", "name": "Jefrie Barreda Varón", "jobTitle": "Cofundador", "image": "https://sevcrm.nom.pe/img/equipo/jefrie-barreda.webp" }, { "@type": "Person", "name": "Nikole Paliza", "jobTitle": "Cofundadora", "image": "https://sevcrm.nom.pe/img/equipo/nikole-paliza.webp" }],
       "description": "Estudio creativo en Arequipa, Perú: diseño de páginas web, apps, software a medida, fotografía, video y marketing digital.",
       "url": "https://sevcrm.nom.pe/",
       "image": "https://sevcrm.nom.pe/og.png",
@@ -484,6 +485,19 @@
   @keyframes pulse-r { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
   @media (max-width: 1080px) { .svc.media, .svc.mkt { grid-column: span 12; } }
 
+  /* equipo */
+  .team { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: end; }
+  .member { margin: 0; }
+  .member-bg { position: relative; aspect-ratio: 3 / 4; border-radius: 160px 160px 32px 32px; background: var(--yellow); overflow: hidden; display: flex; align-items: flex-end; justify-content: center; }
+  .member.alt .member-bg { background: #262626; border-radius: 32px 32px 160px 160px; }
+  .member-bg img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform 1s var(--ease); }
+  .member:hover .member-bg img { transform: scale(1.04); }
+  .member figcaption { padding: 14px 6px 0; display: grid; gap: 2px; }
+  .member figcaption b { font-size: 18px; letter-spacing: -.02em; }
+  .member figcaption span { font-size: 13px; color: var(--mute); }
+  .member.alt { padding-bottom: 48px; }
+  @media (max-width: 1080px) { .team { max-width: 560px; } }
+
   /* floating whatsapp */
   .fab {
     position: fixed; right: 20px; bottom: 20px; z-index: 60;
@@ -825,16 +839,21 @@
 
   <section class="section" id="nosotros" aria-labelledby="t-nosotros" style="padding-top:0">
     <div class="wrap about">
-      <div class="portrait reveal">
-        <!-- Reemplaza el bloque .mono por: <img src="/img/equipo.jpg" alt="Equipo de SEV Creativo en Arequipa" width="800" height="1000" loading="lazy"> -->
-        <span class="mono" aria-hidden="true">SEV</span>
-        <div class="glass tag"><span>SEV Creativo</span><span>Arequipa, Perú</span></div>
+      <div class="team">
+        <figure class="member reveal">
+          <div class="member-bg"><img src="/img/equipo/jefrie-barreda.webp" alt="Jefrie Barreda Varón, cofundador de SEV Creativo" width="720" height="688" loading="lazy"></div>
+          <figcaption><b>Jefrie Barreda Varón</b><span>Cofundador · Desarrollo y video</span></figcaption>
+        </figure>
+        <figure class="member alt reveal">
+          <div class="member-bg"><img src="/img/equipo/nikole-paliza.webp" alt="Nikole Paliza, cofundadora de SEV Creativo" width="719" height="960" loading="lazy"></div>
+          <figcaption><b>Nikole Paliza</b><span>Cofundadora · Diseño y marketing</span></figcaption>
+        </figure>
       </div>
       <div class="reveal">
         <span class="label">Quiénes somos</span>
         <h2 id="t-nosotros">Un estudio pequeño, cerca de ti.</h2>
         <p>Somos SEV Creativo, un estudio creativo en Arequipa: diseñamos y programamos, y también somos videógrafos, fotógrafos y marketeros. Trabajamos con negocios locales que quieren vender más por internet sin pagar precios de agencia grande.</p>
-        <p>Hablas directo con quien diseña tu web, por WhatsApp y en tu idioma.</p>
+        <p>Detrás de cada web, app y video de este sitio están Jefrie Barreda Varón y Nikole Paliza: ellos crearon todos los proyectos que ves aquí. Hablas directo con ellos, por WhatsApp y en tu idioma.</p>
         <div class="values">
           <div><b>Trato directo</b><span>Sin intermediarios ni tickets.</span></div>
           <div><b>Precio cerrado</b><span>Sabes cuánto pagas antes de empezar.</span></div>
