@@ -1,0 +1,107 @@
+/* ==========================================================
+   SEV Creativo · lenguaje de movimiento
+   Sin fundidos de opacidad: todo aparece por máscara, recorte o escala.
+   ========================================================== */
+
+/* ---------- textos que suben desde su máscara ---------- */
+.mw { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
+.mw-i { display: inline-block; will-change: transform; }
+html.motion .mw-i { transform: translateY(112%); }
+html.motion .mw-i.on { transform: none; transition: transform .95s cubic-bezier(.2,.8,.2,1); }
+
+/* ---------- bloques que suben recortados (reemplaza los fundidos) ---------- */
+html.motion .reveal { opacity: 1 !important; clip-path: inset(100% 0 0 0); transform: translateY(56px); transition: clip-path 1.15s cubic-bezier(.2,.8,.2,1), transform 1.2s cubic-bezier(.2,.8,.2,1) !important; }
+html.motion .reveal.in { clip-path: inset(-80px -80px -80px -80px); transform: none; }
+html.motion .rise { opacity: 1 !important; clip-path: inset(100% 0 0 0); }
+@keyframes rise { from { clip-path: inset(100% 0 0 0); transform: translateY(36px); } to { clip-path: inset(-60px -60px -60px -60px); transform: none; } }
+
+/* ---------- imágenes que aparecen como tinta ---------- */
+.ink-host { position: relative; }
+.ink { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.ink-host.inking > img { visibility: hidden; }
+
+/* ---------- grano de papel ---------- */
+.grain {
+  position: fixed; inset: 0; z-index: 45; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .42 0 0 0 0 .38 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply; opacity: .55;
+}
+
+/* ---------- cursor propio ---------- */
+.cur { position: fixed; left: 0; top: 0; width: 58px; height: 58px; margin: -29px 0 0 -29px; z-index: 100; pointer-events: none; display: none; }
+html.has-cursor .cur { display: block; }
+html.has-cursor, html.has-cursor * { cursor: none !important; }
+.cur-ring { position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid #FDE047; mix-blend-mode: difference; transition: transform .5s cubic-bezier(.2,.8,.2,1), background-color .4s cubic-bezier(.2,.8,.2,1), border-color .4s cubic-bezier(.2,.8,.2,1); }
+.cur-dot { position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: #FDE047; mix-blend-mode: difference; transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+.cur-l { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; font: 700 10px/1.25 "General Sans", system-ui, sans-serif; letter-spacing: .12em; color: #0A0A0A; transform: scale(0); transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+.cur.btn .cur-ring { transform: scale(.55); }
+.cur.btn .cur-dot { transform: scale(0); }
+.cur.spine .cur-ring { transform: scale(.72); }
+.cur.open .cur-ring { transform: scale(1.75); background: #FDE047; border-color: #FDE047; mix-blend-mode: normal; }
+.cur.open .cur-dot { transform: scale(0); }
+.cur.open .cur-l { transform: scale(1); }
+
+/* ---------- hoja que crece entre páginas ---------- */
+.sheet { position: fixed; inset: 0; z-index: 95; background: #FDE047; visibility: hidden; pointer-events: none; }
+.sheet.on { visibility: visible; pointer-events: auto; }
+html.sheet-in::after { content: ""; position: fixed; inset: 0; z-index: 96; background: #FDE047; }
+
+/* ==========================================================
+   Estante 3D de proyectos
+   ========================================================== */
+.shelf { --H: min(50vh, 32vw); position: relative; }
+.shelf-probe { position: absolute; visibility: hidden; height: var(--H); width: 1px; }
+.shelf-view { position: relative; height: calc(var(--H) + 150px); perspective: 2200px; perspective-origin: 50% 50%; touch-action: pan-y; overflow: hidden; outline: none; user-select: none; -webkit-user-select: none; }
+.shelf-view:focus-visible { box-shadow: inset 0 0 0 3px #FDE047; border-radius: 28px; }
+.shelf-stage { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
+.tape { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; will-change: transform; }
+.tape .sp, .tape .cv { position: absolute; height: var(--Hp); top: calc(var(--Hp) / -2); backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; }
+.tape .sp {
+  width: var(--ws); left: calc(var(--ws) / -2); transform: translateZ(calc(var(--d) / 2));
+  background: var(--c); color: var(--t); border-radius: 6px;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: calc(var(--ws) * .32) 0 calc(var(--ws) * .3);
+  box-shadow: inset 2px 0 0 rgba(255,255,255,.12), inset -2px 0 0 rgba(0,0,0,.18);
+}
+.tape .sp::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 2px, transparent 2px 6px); pointer-events: none; }
+.sp-n { font-size: calc(var(--ws) * .24); font-weight: 600; letter-spacing: .06em; opacity: .8; }
+.sp-name { writing-mode: vertical-rl; transform: rotate(180deg); font-size: calc(var(--ws) * var(--fs, .4)); font-weight: 700; letter-spacing: -.01em; line-height: 1; white-space: nowrap; max-height: 68%; overflow: hidden; }
+.sp-b { font-size: calc(var(--ws) * .17); font-weight: 700; letter-spacing: .08em; border: 1.5px solid currentColor; border-radius: 5px; padding: 3px 4px; }
+.tape .cv {
+  width: var(--d); left: calc(var(--d) / -2); transform: rotateY(90deg) translateZ(calc(var(--ws) / 2));
+  background-color: #1a1a1a; background-size: cover; background-position: top center; border-radius: 14px;
+  box-shadow: 0 40px 70px -30px rgba(0,0,0,.85), inset 0 0 0 1px rgba(255,255,255,.08);
+}
+.cv-tag { position: absolute; left: 12px; bottom: 12px; right: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11px; font-weight: 600; color: #fff; }
+.cv-tag b { padding: 6px 10px; border-radius: 99px; background: rgba(10,10,10,.78); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cv-tag i { font-style: normal; flex: none; padding: 6px 10px; border-radius: 99px; background: var(--c); color: var(--t); }
+.tape .sp::after, .tape .cv::after { content: ""; position: absolute; inset: 0; background: #000; opacity: var(--shade, 0); pointer-events: none; border-radius: inherit; }
+
+.shelf-cap { display: grid; justify-items: center; gap: 10px; text-align: center; margin-top: -4px; pointer-events: none; }
+.shelf-cap .m { position: relative; overflow: hidden; width: min(92vw, 760px); }
+.shelf-cap .m > span { display: block; }
+.shelf-cap .m > span + span { position: absolute; left: 0; right: 0; top: 0; }
+.cap-name { font-size: clamp(30px, 3.6vw, 52px); font-weight: 700; letter-spacing: -.045em; line-height: 1.08; }
+.cap-cat { font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: #FDE047; }
+.cap-act { font-size: 13px; color: rgba(255,255,255,.62); }
+.shelf-ctl { display: flex; justify-content: center; gap: 10px; margin-top: 26px; }
+.shelf-btn { width: 54px; height: 54px; border-radius: 99px; border: 1.5px solid rgba(255,255,255,.2); color: #fff; background: none; display: grid; place-items: center; cursor: pointer; transition: transform .45s cubic-bezier(.22,1,.36,1), border-color .3s, background-color .3s; }
+.shelf-btn:hover { transform: scale(1.06); border-color: #FDE047; }
+.shelf-btn:active { transform: scale(.94); }
+.shelf-btn svg { width: 18px; height: 10px; }
+.shelf-open { min-height: 54px; padding: 0 26px; border-radius: 99px; background: #FDE047; color: #0A0A0A; font: 600 15px "General Sans", system-ui, sans-serif; border: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; transition: transform .45s cubic-bezier(.22,1,.36,1); }
+.shelf-open:hover { transform: scale(1.05); }
+.shelf-open:active { transform: scale(.95); }
+.shelf-hint { text-align: center; margin-top: 14px; font-size: 12px; color: rgba(255,255,255,.45); }
+
+@media (max-width: 767px) {
+  .shelf { --H: min(62vw, 42svh); }
+  .shelf-view { height: calc(var(--H) + 110px); }
+  .cap-name { font-size: 28px; }
+  .cv-tag { left: 8px; right: 8px; bottom: 8px; font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.motion .reveal, html.motion .rise { clip-path: none !important; transform: none !important; }
+  html.motion .mw-i { transform: none; }
+}
+
+@media (max-width: 767px), (prefers-reduced-motion: reduce) { .grain { display: none; } }

@@ -17,6 +17,39 @@ const gaTag = () => GA_ID ? `<!-- GA:start -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","${GA_ID}");document.addEventListener("click",function(e){var a=e.target.closest("a[href*='wa.me']");if(a)gtag("event","whatsapp_click",{link_url:a.href,page_path:location.pathname});});</script>
 <!-- GA:end -->` : "<!-- GA:start --><!-- GA:end -->";
+const MOTION_HEAD = `<script>(function(d){try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("motion");if(sessionStorage.getItem("sev-sheet"))d.classList.add("sheet-in")}catch(e){}setTimeout(function(){if(!window.__motion)d.classList.remove("motion","sheet-in")},3000)})(document.documentElement)</script>`;
+const SPINE = {
+  "wasi-aula": ["#1D4ED8", "#FFFFFF"], patio: ["#EF4E3A", "#FFFFFF"], "noveno-escalon": ["#0F172A", "#FDE047"],
+  "viajes-angel": ["#E11D74", "#FFFFFF"], romerito: ["#0E7490", "#FFFFFF"], "zavala-inox": ["#15803D", "#FFFFFF"],
+  "more-z-industrial": ["#EA580C", "#FFFFFF"], mantaro: ["#2A2522", "#E7D9C4"], "oftalmo-vittes": ["#0F5257", "#FFFFFF"],
+  quattro: ["#1C1917", "#E5D3B3"], qampac: ["#1E3A8A", "#FDE047"], "floreria-chabelita": ["#BE123C", "#FFFFFF"], "srv-contable": ["#1E40AF", "#F5C542"],
+};
+function shelfJSON() {
+  return JSON.stringify(projects.map((p) => {
+    const [color, ink] = SPINE[p.slug] || ["#FDE047", "#0A0A0A"];
+    return { name: p.name, cat: p.category, img: `/proyectos/img/${p.img}.webp`, href: p.featured ? `/proyectos/${p.slug}/` : p.url, ext: !p.featured, free: p.free || "", color, ink };
+  })).replace(/</g, "\\u003c");
+}
+function shelfBlock(start = 0) {
+  return `<div class="shelf" data-shelf data-start="${start}">
+      <script type="application/json">${shelfJSON()}</script>
+      <div class="shelf-probe" aria-hidden="true"></div>
+      <div class="shelf-view" tabindex="0" role="region" aria-label="Estante de proyectos: usa las flechas para recorrerlo">
+        <div class="shelf-stage"></div>
+      </div>
+      <div class="shelf-cap" aria-live="polite">
+        <div class="m cap-cat"></div>
+        <div class="m cap-name"></div>
+        <div class="m cap-act"></div>
+      </div>
+      <div class="shelf-ctl">
+        <button class="shelf-btn" type="button" data-prev aria-label="Proyecto anterior"><svg viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 1 L1 5 L5 9 M1 5 H17"/></svg></button>
+        <button class="shelf-open" type="button" data-open>Abrir proyecto <span aria-hidden="true">↗</span></button>
+        <button class="shelf-btn" type="button" data-next aria-label="Proyecto siguiente"><svg viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M13 1 L17 5 L13 9 M17 5 H1"/></svg></button>
+      </div>
+      <p class="shelf-hint">Arrastra el estante, usa las flechas o toca un lomo.</p>
+    </div>`;
+}
 const wa = (text) => `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
 
 const WA_ICON = `<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.2-.4.7-1.3a.4.4 0 000-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.1 5.1 0 001.1 2.7 11.6 11.6 0 004.5 3.9c1.7.7 2.3.8 3.1.7a2.6 2.6 0 001.7-1.2 2.1 2.1 0 00.2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>`;
@@ -64,6 +97,7 @@ function layout({ slug, title, description, active, schema, body, type = "websit
 <head>
 <meta charset="UTF-8">
 ${gaTag()}
+${MOTION_HEAD}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
@@ -84,6 +118,7 @@ ${gaTag()}
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/motion.css">
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": schema })}</script>
 </head>
 <body>
@@ -94,6 +129,7 @@ ${body}
 </main>
 ${footer()}
 <script src="/assets/site.js" defer></script>
+<script src="/assets/motion.js" defer></script>
 </body>
 </html>
 `;
@@ -354,7 +390,12 @@ function projectsHub() {
     <p class="lead rise" style="animation-delay:.16s">Plataformas que desarrollamos y que están en línea. Varias tienen uso gratuito: entra, pruébalas y, si quieres algo así para tu negocio, conversemos.</p>
   </div>
 </section>
-<section class="section" aria-labelledby="t-apps">
+<section class="section" aria-label="Estante de proyectos" style="padding-bottom:40px">
+  <div class="wrap">
+    ${shelfBlock(0)}
+  </div>
+</section>
+<section class="section tight" aria-labelledby="t-apps">
   <div class="wrap">
     <div class="head reveal"><div><span class="label">Aplicaciones</span><h2 id="t-apps">Plataformas <span class="dim">para usar gratis.</span></h2></div><p>Productos completos con usuarios reales: educación, eventos y preparación docente.</p></div>
     <div class="projects">
@@ -450,6 +491,12 @@ write("blog", blogHub());
   let ix = readFileSync(ip, "utf8");
   if (!ix.includes("<!-- GA:start -->")) ix = ix.replace('<meta charset="UTF-8">', '<meta charset="UTF-8">\n<!-- GA:start --><!-- GA:end -->');
   ix = ix.replace(/<!-- GA:start -->[\s\S]*?<!-- GA:end -->/, gaTag());
+  if (!ix.includes("motion.css")) {
+    ix = ix.replace("<!-- GA:end -->", "<!-- GA:end -->\n" + MOTION_HEAD);
+    ix = ix.replace("</style>\n</head>", "</style>\n<link rel=\"stylesheet\" href=\"/assets/motion.css\">\n</head>");
+    ix = ix.replace("</body>", "<script src=\"/assets/motion.js\" defer></script>\n</body>");
+  }
+  ix = ix.replace(/<!-- SHELF:start -->[\s\S]*?<!-- SHELF:end -->/, "<!-- SHELF:start -->\n" + shelfBlock(0) + "\n      <!-- SHELF:end -->");
   writeFileSync(ip, ix);
 }
 write("proyectos", projectsHub());
