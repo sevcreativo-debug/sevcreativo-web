@@ -436,6 +436,34 @@
   @media (max-width: 1080px) { .foot-grid { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 420px) { .foot-grid { grid-template-columns: 1fr; } }
 
+  /* proyectos reales */
+  .work { display: grid; grid-template-columns: 1.35fr 1fr; grid-template-rows: auto auto; gap: 20px; }
+  .w-card { position: relative; background: var(--charcoal); border: 1px solid var(--line); border-radius: 36px; overflow: hidden; display: flex; flex-direction: column; transition: transform .7s var(--ease), border-color .4s; }
+  .w-card:hover { transform: translateY(-6px); border-color: rgba(255,255,255,.16); }
+  .w-main { grid-row: span 2; background: var(--yellow); color: var(--onyx); border-color: transparent; border-radius: 36px 120px 36px 36px; }
+  .w-shot { display: block; margin: 12px 12px 0; border-radius: 26px; overflow: hidden; aspect-ratio: 16 / 10; }
+  .w-main .w-shot { margin: 14px 14px 0; border-radius: 28px 100px 28px 28px; }
+  .w-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 1.2s var(--ease); }
+  .w-card:hover .w-shot img { transform: scale(1.04); }
+  .w-body { padding: 24px 28px 30px; display: flex; flex-direction: column; gap: 10px; }
+  .w-main .w-body { padding: 30px 36px 38px; }
+  .w-body h3 { font-size: 28px; font-weight: 700; letter-spacing: -.04em; line-height: 1; }
+  .w-main .w-body h3 { font-size: clamp(36px, 4vw, 56px); }
+  .w-body p { font-size: 15px; line-height: 1.6; color: var(--mute); }
+  .w-main .w-body p { color: rgba(10,10,10,.72); font-size: 17px; max-width: 480px; }
+  .w-free { align-self: flex-start; font-size: 12px; font-weight: 600; padding: 7px 12px; border-radius: 99px; background: rgba(253,224,71,.14); color: var(--yellow); }
+  .w-main .w-free { background: var(--onyx); color: var(--yellow); }
+  .w-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+  .w-main .pill-yellow { background: var(--onyx); color: var(--white); }
+  .w-main .pill-ghost { border-color: rgba(10,10,10,.2); color: var(--onyx); }
+  .webs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 20px; }
+  .webs a { position: relative; display: block; border-radius: 22px; overflow: hidden; aspect-ratio: 16 / 11; border: 1px solid var(--line); }
+  .webs img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 1s var(--ease), filter .5s; filter: grayscale(.4) brightness(.75); }
+  .webs a:hover img { transform: scale(1.06); filter: none; }
+  .webs span { position: absolute; left: 10px; bottom: 10px; font-size: 12px; font-weight: 600; padding: 6px 11px; border-radius: 99px; background: rgba(10,10,10,.75); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  @media (max-width: 1080px) { .work { grid-template-columns: 1fr 1fr; } .w-main { grid-column: span 2; grid-row: auto; } .webs { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 760px) { .work { grid-template-columns: 1fr; } .w-main { grid-column: auto; border-radius: 36px !important; } .webs { grid-template-columns: 1fr 1fr; } }
+
   /* floating whatsapp */
   .fab {
     position: fixed; right: 20px; bottom: 20px; z-index: 60;
@@ -524,7 +552,7 @@
     </a>
     <nav class="nav-links" aria-label="Principal">
       <a href="/servicios/">Servicios</a>
-      <a href="/servicios/#rubros">Rubros</a>
+      <a href="/proyectos/">Proyectos</a>
       <a href="/blog/">Blog</a>
       <a href="#preguntas">Preguntas</a>
     </nav>
@@ -687,45 +715,50 @@
     </div>
   </section>
 
-  <section class="section" id="ejemplos" aria-labelledby="t-ejemplos" style="padding-top:0">
+  <section class="section" id="proyectos" aria-labelledby="t-proyectos" style="padding-top:0">
     <div class="wrap">
       <div class="head reveal">
         <div>
-          <span class="label">Ejemplos de diseño</span>
-          <h2 id="t-ejemplos">Un estilo para <span class="dim">cada rubro.</span></h2>
+          <span class="label">Proyectos reales</span>
+          <h2 id="t-proyectos">Apps que hicimos <span class="dim">y puedes usar gratis.</span></h2>
         </div>
-        <p>Cada web se diseña según tu negocio y tus clientes. Estos son conceptos de cómo podría verse la tuya.</p>
+        <p>Plataformas y webs que desarrollamos y están en línea. Entra, pruébalas y, si quieres algo así para tu negocio, conversemos.</p>
       </div>
-      <div class="examples">
-        <article class="ex reveal">
-          <div class="ex-screen ex-1" aria-hidden="true">
-            <div class="bar"><span>Picantería</span><i></i></div>
-            <div class="art"></div>
-            <h4>Sabor arequipeño de verdad.</h4>
-            <span class="cta">Ver carta</span>
+      <div class="work">
+        <article class="w-card w-main reveal">
+          <a class="w-shot" href="/proyectos/wasi-aula/" tabindex="-1" aria-hidden="true"><img src="/proyectos/img/wasi.webp" alt="Captura de Wasi Aula" width="1200" height="750" loading="lazy"></a>
+          <div class="w-body">
+            <span class="w-free">Plan gratis hasta 100 alumnos</span>
+            <h3><a href="/proyectos/wasi-aula/">Wasi Aula</a></h3>
+            <p>Aula virtual para colegios del Perú: clases, tareas, notas, asistencia con tarjeta NFC y avisos a las familias.</p>
+            <div class="w-links"><a class="pill pill-yellow" href="https://wasiaula.com/" target="_blank" rel="noopener">Usar Wasi gratis <span class="arrow" aria-hidden="true">↗</span></a><a class="pill pill-ghost" href="/proyectos/wasi-aula/">Ver caso</a></div>
           </div>
-          <div class="ex-meta"><a class="ex-link" href="/paginas-web-para-restaurantes/"><b>Restaurantes</b></a><span>Carta · reservas</span></div>
         </article>
-        <article class="ex reveal">
-          <div class="ex-screen ex-2" aria-hidden="true">
-            <div class="bar"><span>Inmobiliaria</span><i></i></div>
-            <div class="art"></div>
-            <h4>Tu próximo hogar en Cayma.</h4>
-            <span class="cta">Ver proyectos</span>
+        <article class="w-card reveal">
+          <a class="w-shot" href="/proyectos/patio/" tabindex="-1" aria-hidden="true"><img src="/proyectos/img/patio.webp" alt="Captura de Patio" width="1200" height="750" loading="lazy"></a>
+          <div class="w-body">
+            <span class="w-free">Gratis para explorar</span>
+            <h3><a href="/proyectos/patio/">Patio</a></h3>
+            <p>Qué hacer hoy en Arequipa: eventos, mapa y entradas con QR.</p>
           </div>
-          <div class="ex-meta"><a class="ex-link" href="/paginas-web-para-inmobiliarias/"><b>Inmobiliarias</b></a><span>Proyectos · citas</span></div>
         </article>
-        <article class="ex reveal">
-          <div class="ex-screen ex-3" aria-hidden="true">
-            <div class="bar"><span>Tienda</span><i></i></div>
-            <div class="art"><span></span><span></span><span></span><span></span></div>
-            <h4>Pide por WhatsApp en un clic.</h4>
-            <span class="cta">Ver catálogo</span>
+        <article class="w-card reveal">
+          <a class="w-shot" href="/proyectos/noveno-escalon/" tabindex="-1" aria-hidden="true"><img src="/proyectos/img/noveno.webp" alt="Captura de Noveno Escalón" width="1200" height="750" loading="lazy"></a>
+          <div class="w-body">
+            <span class="w-free">Registro gratis</span>
+            <h3><a href="/proyectos/noveno-escalon/">Noveno Escalón</a></h3>
+            <p>Simulacros para el nombramiento y ascenso docente.</p>
           </div>
-          <div class="ex-meta"><a class="ex-link" href="/tienda-online-arequipa/"><b>Comercios</b></a><span>Catálogo · pedidos</span></div>
         </article>
       </div>
-      <p class="note reveal">Diseños conceptuales de ejemplo, no corresponden a clientes reales.</p>
+      <div class="webs reveal">
+        <a href="https://www.viajesangel.net.pe/" target="_blank" rel="noopener"><img src="/proyectos/img/viajesangel.webp" alt="Web de Viajes Angel" width="1200" height="750" loading="lazy"><span>Viajes Angel</span></a>
+        <a href="https://www.romeritoconstruccion.net.pe/" target="_blank" rel="noopener"><img src="/proyectos/img/romerito.webp" alt="Web de Romerito Construcciones" width="1200" height="750" loading="lazy"><span>Romerito</span></a>
+        <a href="https://www.zavalainox.net.pe/" target="_blank" rel="noopener"><img src="/proyectos/img/zavala.webp" alt="Web de Industrias Zavala Inox" width="1200" height="750" loading="lazy"><span>Zavala Inox</span></a>
+        <a href="https://morezindustrial.com/" target="_blank" rel="noopener"><img src="/proyectos/img/morez.webp" alt="Web de More Z Industrial" width="1200" height="750" loading="lazy"><span>More Z Industrial</span></a>
+        <a href="https://mantaro.net.pe/" target="_blank" rel="noopener"><img src="/proyectos/img/mantaro.webp" alt="Web de Mantaro" width="1200" height="750" loading="lazy"><span>Mantaro</span></a>
+      </div>
+      <p class="reveal" style="margin-top:28px"><a class="pill pill-ghost" href="/proyectos/">Ver todos los proyectos <span class="arrow" aria-hidden="true">→</span></a></p>
     </div>
   </section>
 
@@ -845,7 +878,7 @@
     </div>
     <div><h2>Servicios</h2><ul><li><a href="/paginas-web-arequipa/">Páginas web</a></li><li><a href="/aplicaciones-moviles-arequipa/">Apps móviles</a></li><li><a href="/software-a-medida-arequipa/">Software a medida</a></li><li><a href="/tienda-online-arequipa/">Tienda online</a></li></ul></div>
     <div><h2>Rubros</h2><ul><li><a href="/paginas-web-para-restaurantes/">Restaurantes</a></li><li><a href="/paginas-web-para-inmobiliarias/">Inmobiliarias</a></li><li><a href="/paginas-web-para-clinicas/">Clínicas y consultorios</a></li><li><a href="/software-para-colegios/">Colegios</a></li></ul></div>
-    <div><h2>Recursos</h2><ul><li><a href="/blog/">Blog</a></li><li><a href="/blog/cuanto-cuesta-una-pagina-web-en-arequipa/">Precios de una web</a></li><li><a href="/blog/como-aparecer-en-google-maps/">Aparecer en Google Maps</a></li><li><a href="/blog/pagina-web-o-solo-redes-sociales/">¿Web o redes sociales?</a></li></ul></div>
+    <div><h2>Recursos</h2><ul><li><a href="/proyectos/">Proyectos</a></li><li><a href="/blog/">Blog</a></li><li><a href="/blog/cuanto-cuesta-una-pagina-web-en-arequipa/">Precios de una web</a></li><li><a href="/blog/como-aparecer-en-google-maps/">Aparecer en Google Maps</a></li><li><a href="/blog/pagina-web-o-solo-redes-sociales/">¿Web o redes sociales?</a></li></ul></div>
   </div>
   <div class="wrap foot-bottom">© 2026 SEV Creativo · Diseño de páginas web y apps en Arequipa, Perú</div>
 </footer>

@@ -2,13 +2,14 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { services, rubros, posts, WA } from "../content/pages.mjs";
+import { services, rubros, posts, projects, WA } from "../content/pages.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://sevcrm.nom.pe";
 const TODAY = new Date().toISOString().slice(0, 10);
 const all = [...services, ...rubros, ...posts];
 const bySlug = Object.fromEntries(all.map((p) => [p.slug, p]));
+const projBySlug = Object.fromEntries(projects.map((p) => [p.slug, p]));
 const strip = (s) => s.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const wa = (text) => `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
@@ -23,7 +24,7 @@ function nav(active) {
     <a href="/" class="logo" aria-label="SEV Creativo, inicio">${LOGO}SEV Creativo</a>
     <nav class="nav-links" aria-label="Principal">
       ${link("/servicios/", "Servicios", "servicios")}
-      ${link("/servicios/#rubros", "Rubros", "rubros")}
+      ${link("/proyectos/", "Proyectos", "proyectos")}
       ${link("/blog/", "Blog", "blog")}
       ${link("/#preguntas", "Preguntas", "faq")}
     </nav>
@@ -43,7 +44,7 @@ function footer() {
       </div>
       <div><h2>Servicios</h2><ul>${li(services)}</ul></div>
       <div><h2>Rubros</h2><ul>${li(rubros)}</ul></div>
-      <div><h2>Recursos</h2><ul><li><a href="/blog/">Blog</a></li>${li(posts)}</ul></div>
+      <div><h2>Recursos</h2><ul><li><a href="/proyectos/">Proyectos</a></li><li><a href="/blog/">Blog</a></li>${li(posts)}</ul></div>
     </div>
     <div class="foot-bottom">© ${TODAY.slice(0, 4)} SEV Creativo · Arequipa, Perú</div>
   </div>
@@ -200,6 +201,7 @@ function offerPage(p) {
   </div>
 </section>
 
+${p.showcase ? showcaseBlock(projBySlug[p.showcase]) : ""}
 ${f.html}
 ${relatedBlock(p.related)}
 ${finalBlock(msg)}`;
@@ -305,6 +307,127 @@ ${finalBlock("Hola SEV Creativo, quiero cotizar")}`;
   return layout({ slug: "blog", title: "Blog: Guías de Páginas Web y Marketing Digital en Arequipa | SEV Creativo", description: "Guías prácticas sobre precios de páginas web, cómo aparecer en Google Maps y cómo vender más por internet en Arequipa.", active: "blog", schema, body });
 }
 
+function projCard(p, i = 0) {
+  const own = p.featured ? `/proyectos/${p.slug}/` : p.url;
+  const ext = p.featured ? "" : ' target="_blank" rel="noopener"';
+  const links = p.featured
+    ? `<a class="pill pill-yellow" href="${p.url}" target="_blank" rel="noopener">${p.cta} <span class="arrow" aria-hidden="true">↗</span></a><a class="pill pill-ghost" href="/proyectos/${p.slug}/">Ver caso</a>`
+    : `<a class="pill pill-ghost" href="${p.url}" target="_blank" rel="noopener">Visitar web <span class="arrow" aria-hidden="true">↗</span></a>`;
+  return `<article class="proj reveal">
+        <a class="proj-shot" href="${own}"${ext} tabindex="-1" aria-hidden="true"><img src="/proyectos/img/${p.img}.webp" alt="Captura de ${p.name}" width="1200" height="750" loading="${i < 2 ? "eager" : "lazy"}"></a>
+        <div class="proj-body">
+          <span class="label">${p.category}</span>
+          <h3><a href="${own}"${ext}>${p.name}</a></h3>
+          <p>${p.summary}</p>
+          <div class="tags">${p.free ? `<span class="tag free">${p.free}</span>` : ""}${p.tags.map((t) => `<span class="tag">${t}</span>`).join("")}</div>
+          <div class="proj-links">${links}</div>
+        </div>
+      </article>`;
+}
+
+function showcaseBlock(p) {
+  if (!p) return "";
+  return `<section class="section tight" aria-labelledby="t-case">
+  <div class="wrap">
+    <div class="head reveal"><div><span class="label">Proyecto real</span><h2 id="t-case">Lo hicimos <span class="dim">para ${p.name}.</span></h2></div><p>Un ejemplo de nuestro trabajo que está en línea. Puedes visitarlo ahora mismo.</p></div>
+    <div class="projects one">${projCard(p, 9)}</div>
+  </div>
+</section>`;
+}
+
+function projectsHub() {
+  const c = crumbs([{ name: "Inicio", href: "/" }, { name: "Proyectos", href: "/proyectos/" }]);
+  const featured = projects.filter((p) => p.featured);
+  const webs = projects.filter((p) => !p.featured);
+  const body = `<section class="phero">
+  <div class="blob" aria-hidden="true"></div>
+  <div class="wrap">
+    ${c.html}
+    <span class="eyebrow rise">Proyectos · Hechos por SEV Creativo</span>
+    <h1 class="rise" style="animation-delay:.08s">Apps y webs <span class="soft">que puedes usar hoy.</span></h1>
+    <p class="lead rise" style="animation-delay:.16s">Plataformas que desarrollamos y que están en línea. Varias tienen uso gratuito: entra, pruébalas y, si quieres algo así para tu negocio, conversemos.</p>
+  </div>
+</section>
+<section class="section" aria-labelledby="t-apps">
+  <div class="wrap">
+    <div class="head reveal"><div><span class="label">Aplicaciones</span><h2 id="t-apps">Plataformas <span class="dim">para usar gratis.</span></h2></div><p>Productos completos con usuarios reales: educación, eventos y preparación docente.</p></div>
+    <div class="projects">
+      ${featured.map((p, i) => projCard(p, i)).join("\n      ")}
+    </div>
+  </div>
+</section>
+<section class="section tight" aria-labelledby="t-webs">
+  <div class="wrap">
+    <div class="head reveal"><div><span class="label">Páginas web</span><h2 id="t-webs">Webs para <span class="dim">empresas.</span></h2></div><p>Sitios para empresas de turismo, construcción, industria y marcas propias.</p></div>
+    <div class="projects">
+      ${webs.map((p) => projCard(p, 9)).join("\n      ")}
+    </div>
+  </div>
+</section>
+${finalBlock("Hola SEV Creativo, vi sus proyectos y quiero algo similar")}`;
+  const schema = [business, c.schema, { "@type": "CollectionPage", name: "Proyectos de SEV Creativo", url: `${SITE}/proyectos/`, mainEntity: { "@type": "ItemList", itemListElement: projects.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: p.featured ? `${SITE}/proyectos/${p.slug}/` : p.url, name: p.name })) } }];
+  return layout({ slug: "proyectos", title: "Proyectos: Apps y Páginas Web que Hicimos | SEV Creativo Arequipa", description: "Wasi Aula, Patio, Noveno Escalón y webs para empresas: proyectos en línea desarrollados por SEV Creativo en Arequipa. Varios se pueden usar gratis.", active: "proyectos", schema, body });
+}
+
+function projectPage(p) {
+  const c = crumbs([{ name: "Inicio", href: "/" }, { name: "Proyectos", href: "/proyectos/" }, { name: p.name, href: `/proyectos/${p.slug}/` }]);
+  const others = projects.filter((x) => x.featured && x.slug !== p.slug);
+  const host = p.url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+  const plans = p.plans ? `<section class="section tight" aria-labelledby="t-plans">
+  <div class="wrap">
+    <div class="head reveal"><div><span class="label">Planes</span><h2 id="t-plans">Empieza <span class="dim">gratis.</span></h2></div><p>${p.plansNote}</p></div>
+    <div class="plans">${p.plans.map(([n, d, pr], i) => `<div class="plan reveal${i === 0 ? " hot" : ""}"><span class="label">${n}</span><strong>${pr}</strong><span>${d}</span></div>`).join("")}</div>
+    <p class="plans-cta reveal"><a class="pill pill-yellow" href="${p.url}" target="_blank" rel="noopener">${p.cta} <span class="arrow" aria-hidden="true">↗</span></a></p>
+  </div>
+</section>` : "";
+  const body = `<section class="phero">
+  <div class="blob" aria-hidden="true"></div>
+  <div class="wrap">
+    ${c.html}
+    <span class="eyebrow rise">${p.category}</span>
+    <h1 class="rise" style="animation-delay:.08s">${p.h1}</h1>
+    <p class="lead rise" style="animation-delay:.16s">${p.lead}</p>
+    <div class="phero-ctas rise" style="animation-delay:.24s">
+      <a class="pill pill-black" href="${p.url}" target="_blank" rel="noopener">${p.cta} <span class="arrow" aria-hidden="true">↗</span></a>
+      <a class="pill pill-outline" href="${wa("Hola SEV Creativo, vi " + p.name + " y quiero algo similar")}" target="_blank" rel="noopener">Quiero algo así</a>
+    </div>
+    ${p.free ? `<p class="free-note rise" style="animation-delay:.3s">${p.free}</p>` : ""}
+  </div>
+</section>
+<section class="section" aria-label="Capturas de ${p.name}">
+  <div class="wrap shots reveal">
+    <figure class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>${host}</span></div><img src="/proyectos/img/${p.img}.webp" alt="${p.name} en computadora" width="1200" height="750"></figure>
+    ${p.imgMobile ? `<figure class="phone"><img src="/proyectos/img/${p.imgMobile}.webp" alt="${p.name} en celular" width="390" height="844" loading="lazy"></figure>` : ""}
+  </div>
+</section>
+<section class="section tight" aria-labelledby="t-ps">
+  <div class="wrap split">
+    <div class="panel reveal"><span class="label">El problema</span><h2 id="t-ps">Lo que había que resolver</h2><p>${p.problem}</p></div>
+    <div class="panel yellow reveal"><span class="label">La solución</span><h2>Lo que construimos</h2><p>${p.solution}</p><ul class="incl">${p.stack.map((s) => `<li>${s}</li>`).join("")}</ul></div>
+  </div>
+</section>
+<section class="section tight" aria-labelledby="t-feat">
+  <div class="wrap">
+    <div class="head reveal"><div><span class="label">Funciones</span><h2 id="t-feat">Qué puedes <span class="dim">hacer.</span></h2></div></div>
+    <div class="cards">
+      ${p.features.map(([h, t], i) => `<article class="card reveal"><span class="num">${String(i + 1).padStart(2, "0")}</span><h3>${h}</h3><p>${t}</p></article>`).join("\n      ")}
+    </div>
+  </div>
+</section>
+${plans}
+<section class="section tight" aria-labelledby="t-more">
+  <div class="wrap">
+    <div class="head reveal"><div><span class="label">Más proyectos</span><h2 id="t-more">Otras apps <span class="dim">que hicimos.</span></h2></div><p><a class="more-link" href="/proyectos/">Ver todos los proyectos →</a></p></div>
+    <div class="projects">${others.map((x) => projCard(x, 9)).join("")}</div>
+  </div>
+</section>
+${finalBlock("Hola SEV Creativo, vi " + p.name + " y quiero algo similar")}`;
+  const app = { "@type": "SoftwareApplication", name: p.name, url: p.url, description: p.description, applicationCategory: p.slug === "patio" ? "LifestyleApplication" : "EducationalApplication", operatingSystem: "Web", inLanguage: "es-PE", image: `${SITE}/proyectos/img/${p.img}.webp`, creator: { "@id": `${SITE}/#negocio` } };
+  if (p.plans) app.offers = { "@type": "AggregateOffer", lowPrice: "0", highPrice: p.plans[p.plans.length - 1][2].replace(/[^\d.]/g, ""), priceCurrency: "PEN", offerCount: p.plans.length };
+  else if (p.free) app.offers = { "@type": "Offer", price: "0", priceCurrency: "PEN" };
+  return layout({ slug: `proyectos/${p.slug}`, title: p.title, description: p.description, active: "proyectos", schema: [business, c.schema, app], body });
+}
+
 function write(slug, html) {
   const dir = join(ROOT, slug);
   mkdirSync(dir, { recursive: true });
@@ -315,12 +438,16 @@ function write(slug, html) {
 posts.forEach((p) => write(p.slug, postPage(p)));
 write("servicios", servicesHub());
 write("blog", blogHub());
+write("proyectos", projectsHub());
+projects.filter((p) => p.featured).forEach((p) => write(`proyectos/${p.slug}`, projectPage(p)));
 
 const urls = [
   { loc: "/", pr: "1.0" },
   { loc: "/servicios/", pr: "0.9" },
   ...services.map((p) => ({ loc: `/${p.slug}/`, pr: "0.9" })),
   ...rubros.map((p) => ({ loc: `/${p.slug}/`, pr: "0.8" })),
+  { loc: "/proyectos/", pr: "0.9" },
+  ...projects.filter((p) => p.featured).map((p) => ({ loc: `/proyectos/${p.slug}/`, pr: "0.8" })),
   { loc: "/blog/", pr: "0.6" },
   ...posts.map((p) => ({ loc: `/${p.slug}/`, pr: "0.7" })),
 ];
@@ -329,4 +456,4 @@ writeFileSync(join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 ${urls.map((u) => `  <url><loc>${SITE}${u.loc}</loc><lastmod>${TODAY}</lastmod><priority>${u.pr}</priority></url>`).join("\n")}
 </urlset>
 `);
-console.log(`Generadas ${services.length + rubros.length + posts.length + 2} páginas y sitemap con ${urls.length} URLs.`);
+console.log(`Generadas ${services.length + rubros.length + posts.length + 3 + projects.filter((p) => p.featured).length} páginas y sitemap con ${urls.length} URLs.`);
