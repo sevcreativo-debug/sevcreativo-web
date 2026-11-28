@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SEV Creativo | Diseño de Páginas Web y Apps en Arequipa</title>
-<meta name="description" content="SEV Creativo: diseño de páginas web desde S/ 270 y apps desde S/ 800 en Arequipa. Webs rápidas, adaptadas a celular y listas para Google. Cotiza gratis por WhatsApp.">
+<title>SEV Creativo | Páginas Web, Apps, Video y Marketing en Arequipa</title>
+<meta name="description" content="SEV Creativo en Arequipa: páginas web desde S/ 270, apps desde S/ 800, fotografía y video para redes, y marketing digital. Cotiza gratis por WhatsApp.">
 <link rel="canonical" href="https://sevcrm.nom.pe/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#FDE047">
@@ -15,14 +15,14 @@
 <meta property="og:locale" content="es_PE">
 <meta property="og:site_name" content="SEV Creativo">
 <meta property="og:url" content="https://sevcrm.nom.pe/">
-<meta property="og:title" content="SEV Creativo | Diseño de Páginas Web y Apps en Arequipa">
-<meta property="og:description" content="Webs desde S/ 270 y apps desde S/ 800. Rápidas, adaptadas a celular y listas para Google.">
+<meta property="og:title" content="SEV Creativo | Páginas Web, Apps, Video y Marketing en Arequipa">
+<meta property="og:description" content="Webs desde S/ 270, apps desde S/ 800, fotografía, video y marketing digital en Arequipa.">
 <meta property="og:image" content="https://sevcrm.nom.pe/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="SEV Creativo: páginas web y apps en Arequipa">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="SEV Creativo | Diseño de Páginas Web y Apps en Arequipa">
+<meta name="twitter:title" content="SEV Creativo | Páginas Web, Apps, Video y Marketing en Arequipa">
 <meta name="twitter:description" content="Webs desde S/ 270 y apps desde S/ 800. Cotiza gratis por WhatsApp.">
 <meta name="twitter:image" content="https://sevcrm.nom.pe/og.png">
 
@@ -43,7 +43,7 @@
       "name": "SEV Creativo",
       "alternateName": ["Sevcreativo", "SEV Creativo Arequipa"],
       "sameAs": ["https://www.instagram.com/sevcreativo/"],
-      "description": "Estudio de diseño y desarrollo de páginas web, apps y software a medida en Arequipa, Perú.",
+      "description": "Estudio creativo en Arequipa, Perú: diseño de páginas web, apps, software a medida, fotografía, video y marketing digital.",
       "url": "https://sevcrm.nom.pe/",
       "image": "https://sevcrm.nom.pe/og.png",
       "logo": "https://sevcrm.nom.pe/favicon.svg",
@@ -72,7 +72,9 @@
         "itemListElement": [
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Diseño de páginas web" }, "price": "270", "priceCurrency": "PEN", "priceSpecification": { "@type": "PriceSpecification", "minPrice": "270", "priceCurrency": "PEN" } },
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Desarrollo de aplicaciones móviles" }, "price": "800", "priceCurrency": "PEN", "priceSpecification": { "@type": "PriceSpecification", "minPrice": "800", "priceCurrency": "PEN" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Software a medida" } }
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Software a medida" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Fotografía y video para empresas" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Marketing digital y redes sociales" } }
         ]
       }
     },
@@ -465,6 +467,21 @@
   @media (max-width: 1080px) { .work { grid-template-columns: 1fr 1fr; } .w-main { grid-column: span 2; grid-row: auto; } .webs { grid-template-columns: repeat(3, 1fr); } }
   @media (max-width: 760px) { .work { grid-template-columns: 1fr; } .w-main { grid-column: auto; border-radius: 36px !important; } .webs { grid-template-columns: 1fr 1fr; } }
 
+  .svc.media, .svc.mkt { grid-column: span 6; min-height: 380px; }
+  .svc.media { background: #111; border-radius: 40px 40px 40px 120px; }
+  .svc.mkt { background: var(--yellow); color: var(--onyx); border-color: transparent; border-radius: 40px 40px 120px 40px; }
+  .svc.media .pill, .svc.mkt .pill { align-self: flex-start; margin-top: 28px; }
+  .rec { position: absolute; right: 32px; top: 30px; display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: .15em; color: #ef4444; }
+  .rec span { width: 10px; height: 10px; border-radius: 99px; background: #ef4444; animation: pulse-r 1.6s infinite; }
+  .svc.media::before, .svc.media::after { content: ""; position: absolute; width: 34px; height: 34px; border: 2px solid rgba(255,255,255,.25); pointer-events: none; }
+  .svc.media::before { left: 22px; top: 22px; border-right: 0; border-bottom: 0; border-radius: 12px 0 0 0; }
+  .svc.media::after { right: 22px; bottom: 22px; border-left: 0; border-top: 0; border-radius: 0 0 12px 0; }
+  .mini-chart { position: absolute; right: 34px; top: 34px; display: flex; align-items: flex-end; gap: 6px; height: 64px; }
+  .mini-chart i { width: 12px; border-radius: 99px; background: rgba(10,10,10,.18); }
+  .mini-chart i:last-child { background: var(--onyx); }
+  @keyframes pulse-r { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
+  @media (max-width: 1080px) { .svc.media, .svc.mkt { grid-column: span 12; } }
+
   /* floating whatsapp */
   .fab {
     position: fixed; right: 20px; bottom: 20px; z-index: 60;
@@ -566,9 +583,9 @@
     <div class="blob blob-hero" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div>
-        <p class="eyebrow rise"><span class="dot"></span>Diseño web y apps · Arequipa, Perú</p>
+        <p class="eyebrow rise"><span class="dot"></span>Web · Apps · Foto y video · Marketing — Arequipa</p>
         <h1 id="titulo" class="rise" style="animation-delay:.08s">Páginas web <span class="soft">que venden,</span> hechas en <span class="loc">Arequipa.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14 C 80 4, 200 4, 296 12"/></svg></span></h1>
-        <p class="hero-sub rise" style="animation-delay:.16s">Diseñamos webs, apps y sistemas a medida para que te encuentren en Google, te escriban por WhatsApp y te compren. Precios claros desde el primer mensaje.</p>
+        <p class="hero-sub rise" style="animation-delay:.16s">Diseñamos webs y apps, grabamos tus videos y fotos, y movemos tu marketing para que te encuentren en Google, te escriban por WhatsApp y te compren.</p>
         <div class="hero-ctas rise" style="animation-delay:.24s">
           <a class="pill pill-black" href="https://wa.me/51900639292?text=Hola%20SEV%20Creativo%2C%20quiero%20cotizar%20una%20web" target="_blank" rel="noopener">
             <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.2-.4.7-1.3a.4.4 0 000-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.1 5.1 0 001.1 2.7 11.6 11.6 0 004.5 3.9c1.7.7 2.3.8 3.1.7a2.6 2.6 0 001.7-1.2 2.1 2.1 0 00.2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>
@@ -712,6 +729,26 @@
           </div>
           <div class="soft-ctas"><a class="pill pill-ghost" href="/software-a-medida-arequipa/">Ver sistemas <span class="arrow" aria-hidden="true">→</span></a><a class="pill pill-ghost" href="/tienda-online-arequipa/">Tiendas online <span class="arrow" aria-hidden="true">→</span></a></div>
         </article>
+
+        <article class="svc media reveal">
+          <div class="rec" aria-hidden="true"><span></span>REC</div>
+          <div>
+            <span class="label">04 · Fotografía y video</span>
+            <h3>Videos y fotos que venden.</h3>
+            <p>Reels y TikToks con guion y edición, video institucional y fotos de productos, platos, locales y eventos.</p>
+          </div>
+          <a class="pill pill-yellow" href="/fotografia-y-video-arequipa/">Ver foto y video <span class="arrow" aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="svc mkt reveal">
+          <div class="mini-chart" aria-hidden="true"><i style="height:30%"></i><i style="height:48%"></i><i style="height:42%"></i><i style="height:70%"></i><i style="height:100%"></i></div>
+          <div>
+            <span class="label">05 · Marketing digital</span>
+            <h3>Marketing que trae clientes.</h3>
+            <p>Estrategia de contenido, gestión de redes, anuncios en Facebook, Instagram, TikTok y Google, y SEO local.</p>
+          </div>
+          <a class="pill pill-black" href="/marketing-digital-arequipa/">Ver marketing <span class="arrow" aria-hidden="true">→</span></a>
+        </article>
       </div>
     </div>
   </section>
@@ -807,7 +844,7 @@
       <div class="reveal">
         <span class="label">Quiénes somos</span>
         <h2 id="t-nosotros">Un estudio pequeño, cerca de ti.</h2>
-        <p>Somos SEV Creativo, un equipo de diseño y desarrollo en Arequipa. Trabajamos con negocios locales que quieren vender más por internet sin pagar precios de agencia grande.</p>
+        <p>Somos SEV Creativo, un estudio creativo en Arequipa: diseñamos y programamos, y también somos videógrafos, fotógrafos y marketeros. Trabajamos con negocios locales que quieren vender más por internet sin pagar precios de agencia grande.</p>
         <p>Hablas directo con quien diseña tu web, por WhatsApp y en tu idioma.</p>
         <div class="values">
           <div><b>Trato directo</b><span>Sin intermediarios ni tickets.</span></div>
@@ -854,7 +891,7 @@
     <span class="label">Tecnologías con las que trabajamos</span>
     <div class="ticker-track">
       <div class="ticker-row">
-        <span>React</span><span>Next.js</span><span>Flutter</span><span>WordPress</span><span>Node.js</span><span>Firebase</span><span>Figma</span><span>Supabase</span>
+        <span>React</span><span>Next.js</span><span>Flutter</span><span>WordPress</span><span>Node.js</span><span>Firebase</span><span>Figma</span><span>Supabase</span><span>Premiere</span><span>CapCut</span><span>Meta Ads</span>
         <span aria-hidden="true">React</span><span aria-hidden="true">Next.js</span><span aria-hidden="true">Flutter</span><span aria-hidden="true">WordPress</span><span aria-hidden="true">Node.js</span><span aria-hidden="true">Firebase</span><span aria-hidden="true">Figma</span><span aria-hidden="true">Supabase</span>
       </div>
     </div>
@@ -877,7 +914,7 @@
       <b class="foot-brand">SEV Creativo</b>
       <p>Diseño de páginas web, apps y software a medida en Arequipa, Perú. WhatsApp <a href="https://wa.me/51900639292">900 639 292</a>.</p>
     </div>
-    <div><h2>Servicios</h2><ul><li><a href="/paginas-web-arequipa/">Páginas web</a></li><li><a href="/aplicaciones-moviles-arequipa/">Apps móviles</a></li><li><a href="/software-a-medida-arequipa/">Software a medida</a></li><li><a href="/tienda-online-arequipa/">Tienda online</a></li></ul></div>
+    <div><h2>Servicios</h2><ul><li><a href="/paginas-web-arequipa/">Páginas web</a></li><li><a href="/aplicaciones-moviles-arequipa/">Apps móviles</a></li><li><a href="/software-a-medida-arequipa/">Software a medida</a></li><li><a href="/tienda-online-arequipa/">Tienda online</a></li><li><a href="/fotografia-y-video-arequipa/">Fotografía y video</a></li><li><a href="/marketing-digital-arequipa/">Marketing digital</a></li></ul></div>
     <div><h2>Rubros</h2><ul><li><a href="/paginas-web-para-restaurantes/">Restaurantes</a></li><li><a href="/paginas-web-para-inmobiliarias/">Inmobiliarias</a></li><li><a href="/paginas-web-para-clinicas/">Clínicas y consultorios</a></li><li><a href="/software-para-colegios/">Colegios</a></li></ul></div>
     <div><h2>Recursos</h2><ul><li><a href="/proyectos/">Proyectos</a></li><li><a href="/blog/">Blog</a></li><li><a href="/blog/cuanto-cuesta-una-pagina-web-en-arequipa/">Precios de una web</a></li><li><a href="/blog/como-aparecer-en-google-maps/">Aparecer en Google Maps</a></li><li><a href="/blog/pagina-web-o-solo-redes-sociales/">¿Web o redes sociales?</a></li></ul></div>
   </div>
