@@ -53,7 +53,7 @@ function shelfBlock(start = 0) {
 const wa = (text) => `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
 
 const WA_ICON = `<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.2-.4.7-1.3a.4.4 0 000-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.1 5.1 0 001.1 2.7 11.6 11.6 0 004.5 3.9c1.7.7 2.3.8 3.1.7a2.6 2.6 0 001.7-1.2 2.1 2.1 0 00.2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>`;
-const LOGO = `<svg viewBox="0 0 32 32" aria-hidden="true"><path class="mk" d="M16 0C24.8 0 32 7.2 32 16s-7.2 16-16 16H4a4 4 0 01-4-4V16C0 7.2 7.2 0 16 0z"/><circle class="mk2" cx="16" cy="16" r="6"/></svg>`;
+const LOGO = `<span class="logo-mark" aria-hidden="true"></span>`;
 
 function nav(active) {
   const link = (href, label, key) => `<a href="${href}"${active === key ? ' aria-current="page"' : ""}>${label}</a>`;
@@ -114,7 +114,7 @@ ${MOTION_HEAD}
 <meta name="twitter:image" content="${SITE}${image}">
 <meta name="author" content="SEV Creativo">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>

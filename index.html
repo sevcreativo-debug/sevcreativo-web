@@ -28,7 +28,7 @@
 <meta name="twitter:description" content="Webs desde S/ 270 y apps desde S/ 800. Cotiza gratis por WhatsApp.">
 <meta name="twitter:image" content="https://sevcrm.nom.pe/og.png">
 
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
@@ -49,7 +49,7 @@
       "description": "Estudio creativo en Arequipa, Perú: diseño de páginas web, apps, software a medida, fotografía, video y marketing digital.",
       "url": "https://sevcrm.nom.pe/",
       "image": "https://sevcrm.nom.pe/og.png",
-      "logo": "https://sevcrm.nom.pe/favicon.svg",
+      "logo": "https://sevcrm.nom.pe/assets/logo/sev-logo-512.png",
       "telephone": "+51900639292",
       "priceRange": "S/ 270 - S/ 800+",
       "currenciesAccepted": "PEN",
@@ -498,6 +498,9 @@
   .member.alt { padding-bottom: 48px; }
   @media (max-width: 1080px) { .team { max-width: 560px; } }
 
+.logo-mark { display: inline-block; width: 38px; height: 38px; flex: none; background: currentColor; -webkit-mask: url(/assets/logo/sev-mark.png) center / contain no-repeat; mask: url(/assets/logo/sev-mark.png) center / contain no-repeat; transition: background-color .5s; }
+  .site-foot .logo-mark { color: #FDE047; }
+
   /* floating whatsapp */
   .fab {
     position: fixed; right: 20px; bottom: 20px; z-index: 60;
@@ -582,7 +585,7 @@
 <header class="nav" id="nav">
   <div class="wrap nav-inner">
     <a href="#" class="logo" aria-label="SEV Creativo, inicio">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><path class="mk" d="M16 0C24.8 0 32 7.2 32 16s-7.2 16-16 16H4a4 4 0 01-4-4V16C0 7.2 7.2 0 16 0z"/><circle class="mk2" cx="16" cy="16" r="6"/></svg>
+      <span class="logo-mark" aria-hidden="true"></span>
       SEV Creativo
     </a>
     <nav class="nav-links" aria-label="Principal">
@@ -919,7 +922,7 @@
 <footer class="site-foot">
   <div class="wrap foot-grid">
     <div>
-      <b class="foot-brand">SEV Creativo</b>
+      <b class="foot-brand" style="display:flex;align-items:center;gap:10px"><span class="logo-mark" aria-hidden="true" style="color:#FDE047"></span>SEV Creativo</b>
       <p>Diseño de páginas web, apps y software a medida en Arequipa, Perú. WhatsApp <a href="https://wa.me/51900639292">900 639 292</a>.</p>
     </div>
     <div><h2>Servicios</h2><ul><li><a href="/paginas-web-arequipa/">Páginas web</a></li><li><a href="/aplicaciones-moviles-arequipa/">Apps móviles</a></li><li><a href="/software-a-medida-arequipa/">Software a medida</a></li><li><a href="/tienda-online-arequipa/">Tienda online</a></li><li><a href="/fotografia-y-video-arequipa/">Fotografía y video</a></li><li><a href="/marketing-digital-arequipa/">Marketing digital</a></li></ul></div>
