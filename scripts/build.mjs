@@ -90,7 +90,7 @@ function footer() {
 <a class="fab" id="fab" href="${wa("Hola SEV Creativo")}" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">${WA_ICON}</a>`;
 }
 
-function layout({ slug, title, description, active, schema, body, type = "website" }) {
+function layout({ slug, title, description, active, schema, body, type = "website", image = "/og.png" }) {
   const url = `${SITE}/${slug ? slug + "/" : ""}`;
   return `<!DOCTYPE html>
 <html lang="es-PE">
@@ -110,7 +110,9 @@ ${MOTION_HEAD}
 <meta property="og:url" content="${url}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
-<meta property="og:image" content="${SITE}/og.png">
+<meta property="og:image" content="${SITE}${image}">
+<meta name="twitter:image" content="${SITE}${image}">
+<meta name="author" content="SEV Creativo">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -323,7 +325,7 @@ function servicesHub() {
 </section>
 ${finalBlock("Hola SEV Creativo, quiero cotizar")}`;
   const schema = [business, c.schema, { "@type": "ItemList", itemListElement: [...services, ...rubros].map((p, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE}/${p.slug}/`, name: p.short })) }];
-  return layout({ slug: "servicios", title: "Servicios de Diseño Web, Apps y Software en Arequipa | SEV Creativo", description: "Páginas web desde S/ 270, apps desde S/ 800, tiendas online y software a medida en Arequipa. Soluciones para restaurantes, inmobiliarias, clínicas y colegios.", active: "servicios", schema, body });
+  return layout({ slug: "servicios", title: "Servicios Web, Apps, Video y Marketing en Arequipa | SEV", description: "Páginas web desde S/ 270, apps desde S/ 800, tiendas online y software a medida en Arequipa. Soluciones para restaurantes, inmobiliarias, clínicas y colegios.", active: "servicios", schema, body });
 }
 
 function blogHub() {
@@ -346,7 +348,7 @@ function blogHub() {
 </section>
 ${finalBlock("Hola SEV Creativo, quiero cotizar")}`;
   const schema = [business, c.schema, { "@type": "Blog", name: "Blog de SEV Creativo", url: `${SITE}/blog/`, inLanguage: "es-PE", blogPost: posts.map((p) => ({ "@type": "BlogPosting", headline: strip(p.h1), url: `${SITE}/${p.slug}/`, datePublished: p.date })) }];
-  return layout({ slug: "blog", title: "Blog: Guías de Páginas Web y Marketing Digital en Arequipa | SEV Creativo", description: "Guías prácticas sobre precios de páginas web, cómo aparecer en Google Maps y cómo vender más por internet en Arequipa.", active: "blog", schema, body });
+  return layout({ slug: "blog", title: "Blog de Páginas Web y Marketing en Arequipa | SEV", description: "Guías prácticas sobre precios de páginas web, cómo aparecer en Google Maps y cómo vender más por internet en Arequipa.", active: "blog", schema, body });
 }
 
 function projCard(p, i = 0) {
@@ -413,7 +415,7 @@ function projectsHub() {
 </section>
 ${finalBlock("Hola SEV Creativo, vi sus proyectos y quiero algo similar")}`;
   const schema = [business, c.schema, { "@type": "CollectionPage", name: "Proyectos de SEV Creativo", url: `${SITE}/proyectos/`, mainEntity: { "@type": "ItemList", itemListElement: projects.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: p.featured ? `${SITE}/proyectos/${p.slug}/` : p.url, name: p.name })) } }];
-  return layout({ slug: "proyectos", title: "Proyectos: Apps y Páginas Web que Hicimos | SEV Creativo Arequipa", description: "Wasi Aula, Patio, Noveno Escalón y webs para empresas: proyectos en línea desarrollados por SEV Creativo en Arequipa. Varios se pueden usar gratis.", active: "proyectos", schema, body });
+  return layout({ slug: "proyectos", title: "Proyectos: Apps y Webs Hechas en Arequipa | SEV Creativo", description: "Wasi Aula, Patio, Noveno Escalón y webs para empresas: proyectos en línea desarrollados por SEV Creativo en Arequipa. Varios se pueden usar gratis.", active: "proyectos", schema, body });
 }
 
 function projectPage(p) {
@@ -472,7 +474,7 @@ ${finalBlock("Hola SEV Creativo, vi " + p.name + " y quiero algo similar")}`;
   const app = { "@type": "SoftwareApplication", name: p.name, url: p.url, description: p.description, applicationCategory: p.slug === "patio" ? "LifestyleApplication" : "EducationalApplication", operatingSystem: "Web", inLanguage: "es-PE", image: `${SITE}/proyectos/img/${p.img}.webp`, creator: { "@id": `${SITE}/#negocio` } };
   if (p.plans) app.offers = { "@type": "AggregateOffer", lowPrice: "0", highPrice: p.plans[p.plans.length - 1][2].replace(/[^\d.]/g, ""), priceCurrency: "PEN", offerCount: p.plans.length };
   else if (p.free) app.offers = { "@type": "Offer", price: "0", priceCurrency: "PEN" };
-  return layout({ slug: `proyectos/${p.slug}`, title: p.title, description: p.description, active: "proyectos", schema: [business, c.schema, app], body });
+  return layout({ slug: `proyectos/${p.slug}`, title: p.title, description: p.description, active: "proyectos", schema: [business, c.schema, app], body, image: `/proyectos/img/${p.img}.webp` });
 }
 
 function write(slug, html) {

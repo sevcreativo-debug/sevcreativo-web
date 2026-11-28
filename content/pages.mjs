@@ -10,7 +10,7 @@ export const services = [
     slug: "paginas-web-arequipa",
     showcase: "viajes-angel",
     nav: "servicios",
-    title: "Diseño de Páginas Web en Arequipa desde S/ 270 | SEV Creativo",
+    title: "Diseño de Páginas Web en Arequipa desde S/ 270 | SEV",
     description: "Diseño de páginas web en Arequipa desde S/ 270: rápidas, adaptadas a celular, con botón de WhatsApp y listas para Google. Ves la maqueta antes de avanzar.",
     short: "Páginas web",
     eyebrow: "Servicio · Páginas web",
@@ -42,7 +42,7 @@ export const services = [
     slug: "aplicaciones-moviles-arequipa",
     showcase: "patio",
     nav: "servicios",
-    title: "Desarrollo de Aplicaciones Móviles en Arequipa desde S/ 800 | SEV Creativo",
+    title: "Desarrollo de Apps en Arequipa desde S/ 800 | SEV Creativo",
     description: "Desarrollo de apps para Android y iPhone en Arequipa desde S/ 800: pedidos, reservas, inventario y comunicados para tu negocio o tu equipo.",
     short: "Apps móviles",
     eyebrow: "Servicio · Apps móviles",
@@ -74,8 +74,8 @@ export const services = [
     slug: "software-a-medida-arequipa",
     showcase: "noveno-escalon",
     nav: "servicios",
-    title: "Software a Medida en Arequipa: Sistemas para tu Empresa | SEV Creativo",
-    description: "Desarrollo de software a medida en Arequipa: control de stock, cotizadores, ventas, asistencia y reportes. Reemplaza el Excel por un sistema que se adapta a tu empresa.",
+    title: "Software a Medida en Arequipa | SEV Creativo",
+    description: "Software a medida en Arequipa: control de stock, cotizadores, ventas, asistencia y reportes. Reemplaza el Excel por un sistema hecho para tu empresa.",
     short: "Software a medida",
     eyebrow: "Servicio · Software a medida",
     h1: 'Software a medida <span class="soft">que ordena tu empresa.</span>',
@@ -106,7 +106,7 @@ export const services = [
     slug: "tienda-online-arequipa",
     showcase: "floreria-chabelita",
     nav: "servicios",
-    title: "Tienda Online y Catálogo con Pedidos por WhatsApp en Arequipa | SEV Creativo",
+    title: "Tienda Online y Catálogo por WhatsApp en Arequipa | SEV",
     description: "Creamos tu tienda online o catálogo web en Arequipa: productos con fotos y precios, pedidos por WhatsApp y opción de pago en línea.",
     short: "Tienda online",
     eyebrow: "Servicio · Tienda online",
@@ -136,7 +136,7 @@ export const services = [
   {
     slug: "fotografia-y-video-arequipa",
     nav: "servicios",
-    title: "Fotografía y Video para Negocios en Arequipa: Reels y TikTok | SEV Creativo",
+    title: "Fotografía y Video para Negocios en Arequipa | SEV",
     description: "Videógrafo y fotógrafo en Arequipa: videos para Reels y TikTok, video institucional, fotografía de productos, locales y eventos para tu negocio.",
     short: "Fotografía y video",
     eyebrow: "Servicio · Fotografía y video",
@@ -167,7 +167,7 @@ export const services = [
   {
     slug: "marketing-digital-arequipa",
     nav: "servicios",
-    title: "Marketing Digital en Arequipa: Redes Sociales y Anuncios | SEV Creativo",
+    title: "Marketing Digital y Redes en Arequipa | SEV Creativo",
     description: "Marketing digital en Arequipa: estrategia de contenido, gestión de redes sociales, anuncios en Facebook, Instagram, TikTok y Google, y SEO local para negocios.",
     short: "Marketing digital",
     eyebrow: "Servicio · Marketing digital",
@@ -202,7 +202,7 @@ export const rubros = [
     slug: "paginas-web-para-restaurantes",
     showcase: "quattro",
     nav: "rubros",
-    title: "Páginas Web para Restaurantes en Arequipa: Carta y Reservas | SEV Creativo",
+    title: "Páginas Web para Restaurantes en Arequipa | SEV",
     description: "Página web para restaurantes, picanterías y cafeterías en Arequipa: carta digital con QR, reservas y pedidos por WhatsApp. Desde S/ 270.",
     short: "Restaurantes",
     eyebrow: "Rubro · Restaurantes",
@@ -233,7 +233,7 @@ export const rubros = [
     slug: "paginas-web-para-inmobiliarias",
     showcase: "romerito",
     nav: "rubros",
-    title: "Páginas Web para Inmobiliarias y Constructoras en Arequipa | SEV Creativo",
+    title: "Páginas Web para Inmobiliarias en Arequipa | SEV",
     description: "Web para inmobiliarias y constructoras en Arequipa: proyectos con fotos, planos, avance de obra y formulario de citas conectado a WhatsApp.",
     short: "Inmobiliarias",
     eyebrow: "Rubro · Inmobiliarias y constructoras",
@@ -264,7 +264,7 @@ export const rubros = [
     slug: "paginas-web-para-clinicas",
     showcase: "oftalmo-vittes",
     nav: "rubros",
-    title: "Páginas Web para Clínicas y Consultorios en Arequipa | SEV Creativo",
+    title: "Páginas Web para Clínicas en Arequipa | SEV Creativo",
     description: "Página web para clínicas, consultorios, dentistas y veterinarias en Arequipa: especialidades, médicos, horarios y citas por WhatsApp.",
     short: "Clínicas y consultorios",
     eyebrow: "Rubro · Salud",
@@ -295,7 +295,7 @@ export const rubros = [
     slug: "software-para-colegios",
     showcase: "wasi-aula",
     nav: "rubros",
-    title: "Software para Colegios en Arequipa: Asistencia, Notas y Comunicados | SEV Creativo",
+    title: "Software para Colegios: Asistencia y Notas | SEV",
     description: "Sistema para colegios en Arequipa: asistencia, notas, comunicados a padres, aula virtual y pagos. Web del colegio y app para familias.",
     short: "Colegios",
     eyebrow: "Rubro · Educación",
@@ -327,7 +327,7 @@ export const rubros = [
 export const posts = [
   {
     slug: "blog/cuanto-cuesta-una-pagina-web-en-arequipa",
-    title: "¿Cuánto cuesta una página web en Arequipa en 2026? Guía de precios | SEV Creativo",
+    title: "¿Cuánto Cuesta una Página Web en Arequipa? (2026)",
     description: "Precios reales de una página web en Arequipa: qué incluye una web de S/ 270, cuándo cuesta más y qué gastos anuales debes considerar (dominio y hosting).",
     short: "¿Cuánto cuesta una página web en Arequipa?",
     h1: '¿Cuánto cuesta una página web <span class="soft">en Arequipa?</span>',
@@ -376,7 +376,7 @@ export const posts = [
   },
   {
     slug: "blog/como-aparecer-en-google-maps",
-    title: "Cómo aparecer en Google Maps con tu negocio en Arequipa (paso a paso) | SEV Creativo",
+    title: "Cómo Aparecer en Google Maps en Arequipa: Guía",
     description: "Guía paso a paso para crear y optimizar el Perfil de Empresa en Google de tu negocio en Arequipa y aparecer en búsquedas como \"cerca de mí\".",
     short: "Cómo aparecer en Google Maps",
     h1: 'Cómo aparecer en <span class="soft">Google Maps.</span>',
@@ -414,7 +414,7 @@ export const posts = [
   },
   {
     slug: "blog/pagina-web-o-solo-redes-sociales",
-    title: "¿Página web o solo redes sociales? Qué necesita tu negocio | SEV Creativo",
+    title: "¿Página Web o Solo Redes Sociales? | SEV Creativo",
     description: "¿Basta con Facebook e Instagram o necesitas una página web? Diferencias, ventajas y cuándo conviene cada opción para un negocio en Arequipa.",
     short: "¿Página web o solo redes sociales?",
     h1: '¿Página web <span class="soft">o solo redes sociales?</span>',
@@ -452,6 +452,139 @@ export const posts = [
 `,
     related: ["paginas-web-arequipa", "blog/cuanto-cuesta-una-pagina-web-en-arequipa", "aplicaciones-moviles-arequipa"],
   },
+  {
+    slug: "blog/aula-virtual-gratis-para-colegios",
+    title: "Aula Virtual Gratis para Colegios en Perú (2026) | SEV",
+    description: "Cómo tener un aula virtual gratis para tu colegio en Perú: qué debe incluir, qué revisar antes de elegir y cómo empezar con Wasi Aula hasta 100 alumnos.",
+    short: "Aula virtual gratis para colegios",
+    h1: 'Aula virtual gratis <span class="soft">para colegios en Perú.</span>',
+    lead: "Muchos colegios pequeños creen que un aula virtual es cara o difícil. Esta guía explica qué necesitas de verdad y cómo empezar sin pagar.",
+    date: "2026-11-28",
+    minutes: 5,
+    body: `
+<h2>Qué debe tener un aula virtual escolar</h2>
+<p>Un aula virtual no es solo un lugar para subir PDFs. Para que funcione en un colegio peruano debería cubrir lo que hoy se hace en cuadernos, Excel y grupos de WhatsApp:</p>
+<ul>
+<li><strong>Material por curso y unidad</strong>, con videos y presentaciones.</li>
+<li><strong>Tareas y exámenes en línea</strong> con calificación.</li>
+<li><strong>Asistencia</strong> de alumnos, idealmente automática.</li>
+<li><strong>Comunicación con padres</strong> que llegue al celular.</li>
+<li><strong>Matrícula y pagos</strong> ordenados en un solo lugar.</li>
+</ul>
+<h2>Antes de elegir, revisa esto</h2>
+<ol>
+<li>Que funcione bien en celulares sencillos: la mayoría de familias entra desde el teléfono.</li>
+<li>Que esté en español y pensado para el sistema educativo peruano.</li>
+<li>Que puedas cargar a todos los alumnos de una vez, por ejemplo desde Excel.</li>
+<li>Que el plan gratuito no sea solo una prueba de pocos días.</li>
+</ol>
+<h2>Wasi Aula: gratis hasta 100 alumnos</h2>
+<p><a href="/proyectos/wasi-aula/">Wasi Aula</a> es el aula virtual que creamos en SEV Creativo. Incluye material por unidades, tareas, notas, asistencia con tarjeta NFC que avisa a la familia cuando el alumno llega, comunicados y pagos. Según sus planes publicados, es <strong>gratis hasta 100 alumnos</strong>, y luego cuesta S/ 1.50 o S/ 2.20 por alumno al mes.</p>
+<div class="callout">Si tu colegio tiene menos de 100 alumnos, puedes usar Wasi sin costo. Entra a <a href="https://wasiaula.com/" target="_blank" rel="noopener">wasiaula.com</a> para crear tu cuenta.</div>
+<h2>Cómo empezar sin complicarte</h2>
+<p>Empieza con un solo módulo, por ejemplo asistencia o comunicados. Cuando docentes y padres se acostumbren, suma tareas y notas. Así el cambio no se siente como una carga.</p>
+<p>Si además necesitas la web del colegio para captar matrículas, revisa nuestro <a href="/software-para-colegios/">software para colegios</a>.</p>
+`,
+    related: ["software-para-colegios", "aplicaciones-moviles-arequipa", "blog/cuanto-cuesta-una-app-en-peru"],
+  },
+  {
+    slug: "blog/cuanto-cuesta-una-app-en-peru",
+    title: "¿Cuánto Cuesta una App en Perú? Precios 2026 | SEV",
+    description: "Cuánto cuesta desarrollar una app en Perú en 2026: qué cambia el precio, rangos de referencia, costos de tiendas y cómo empezar con un presupuesto pequeño.",
+    short: "¿Cuánto cuesta una app en Perú?",
+    h1: '¿Cuánto cuesta <span class="soft">una app en Perú?</span>',
+    lead: "Una app puede costar desde unos cientos hasta decenas de miles de soles. Te explicamos qué mueve el precio para que sepas qué estás pagando.",
+    date: "2026-11-28",
+    minutes: 5,
+    body: `
+<h2>Lo que más cambia el precio</h2>
+<ul>
+<li><strong>Número de pantallas y funciones:</strong> no es lo mismo un catálogo que una app con pagos, chat y mapas.</li>
+<li><strong>Panel de administración:</strong> casi toda app necesita un panel para gestionar usuarios, pedidos o contenido.</li>
+<li><strong>Integraciones:</strong> pasarelas de pago, facturación, WhatsApp o sistemas existentes.</li>
+<li><strong>Diseño a medida:</strong> una interfaz propia cuesta más que una plantilla, pero se diferencia mejor.</li>
+</ul>
+<h2>Precios de referencia</h2>
+<table>
+<thead><tr><th>Tipo de app</th><th>Ejemplo</th><th>Referencia</th></tr></thead>
+<tbody>
+<tr><td>App sencilla</td><td>Catálogo, reservas o comunicados</td><td>Desde S/ 800</td></tr>
+<tr><td>App con usuarios y panel</td><td>Pedidos, membresías, turnos</td><td>Según alcance</td></tr>
+<tr><td>Plataforma completa</td><td>Aula virtual, marketplace, eventos</td><td>Por etapas</td></tr>
+</tbody>
+</table>
+<p>En SEV Creativo las <a href="/aplicaciones-moviles-arequipa/">apps empiezan desde S/ 800</a> y siempre damos un presupuesto cerrado antes de empezar.</p>
+<h2>Costos que no son del desarrollo</h2>
+<ul>
+<li><strong>Cuentas de tiendas:</strong> Google Play y App Store cobran sus propias cuentas de desarrollador.</li>
+<li><strong>Servidor y base de datos:</strong> un costo mensual que depende del uso.</li>
+<li><strong>Mantenimiento:</strong> actualizaciones y mejoras después del lanzamiento.</li>
+</ul>
+<h2>Cómo empezar con poco presupuesto</h2>
+<p>Lanza primero una versión con lo esencial y mejórala con lo que pidan tus usuarios. Muchas veces una <strong>app web</strong>, que funciona desde el navegador del celular, es suficiente para validar la idea sin pasar por las tiendas. Así hicimos <a href="/proyectos/patio/">Patio</a>, la app de eventos de Arequipa.</p>
+`,
+    related: ["aplicaciones-moviles-arequipa", "software-a-medida-arequipa", "blog/aula-virtual-gratis-para-colegios"],
+  },
+  {
+    slug: "blog/videos-para-tiktok-y-reels-de-negocios",
+    title: "Videos para TikTok y Reels de Negocios: Guía | SEV",
+    description: "Cómo hacer videos para TikTok y Reels que traigan clientes a tu negocio en Arequipa: ganchos, formatos que funcionan, frecuencia y errores comunes.",
+    short: "Videos para TikTok y Reels de negocios",
+    h1: 'Videos para TikTok y Reels <span class="soft">que traen clientes.</span>',
+    lead: "No necesitas volverte influencer. Necesitas videos cortos con un objetivo claro. Así los planificamos para negocios locales.",
+    date: "2026-11-28",
+    minutes: 4,
+    body: `
+<h2>Los primeros 2 segundos lo deciden todo</h2>
+<p>La gente desliza rápido. Empieza con una frase o imagen que detenga el scroll: un problema que tu cliente reconozca, un antes y después, o el resultado final primero.</p>
+<h2>Formatos que funcionan para negocios</h2>
+<ul>
+<li><strong>Detrás de cámaras:</strong> cómo preparas un plato, cómo fabricas un producto.</li>
+<li><strong>Antes y después:</strong> ideal para servicios, remodelaciones o estética.</li>
+<li><strong>Preguntas frecuentes:</strong> responde en 20 segundos lo que todos te preguntan por WhatsApp.</li>
+<li><strong>Testimonios:</strong> un cliente real contando su experiencia vale más que cualquier anuncio.</li>
+</ul>
+<h2>Frecuencia realista</h2>
+<p>Es mejor publicar 3 videos buenos por semana durante tres meses que 20 en un mes y luego desaparecer. Graba varios en una sola jornada para no depender de la inspiración diaria.</p>
+<h2>Errores comunes</h2>
+<ol>
+<li>Videos horizontales o con texto pequeño.</li>
+<li>Sin subtítulos: muchas personas ven sin sonido.</li>
+<li>Sin llamada a la acción: di qué hacer después, como escribir por WhatsApp o visitar tu web.</li>
+</ol>
+<h2>¿Lo hacemos por ti?</h2>
+<p>En SEV Creativo escribimos el guion, grabamos y editamos videos verticales para negocios de Arequipa. Revisa nuestro servicio de <a href="/fotografia-y-video-arequipa/">fotografía y video</a> o el de <a href="/marketing-digital-arequipa/">marketing digital</a> si también quieres anuncios.</p>
+`,
+    related: ["fotografia-y-video-arequipa", "marketing-digital-arequipa", "blog/pagina-web-o-solo-redes-sociales"],
+  },
+  {
+    slug: "blog/como-elegir-agencia-de-marketing-en-arequipa",
+    title: "Cómo Elegir una Agencia de Marketing en Arequipa | SEV",
+    description: "Qué revisar antes de contratar una agencia de marketing o diseño web en Arequipa: portafolio real, precios claros, tus cuentas y resultados.",
+    short: "Cómo elegir una agencia de marketing en Arequipa",
+    h1: 'Cómo elegir una agencia <span class="soft">de marketing en Arequipa.</span>',
+    lead: "Contratar mal cuesta dinero y tiempo. Estas son las preguntas que deberías hacer antes de firmar con cualquier agencia, incluida la nuestra.",
+    date: "2026-11-28",
+    minutes: 5,
+    body: `
+<h2>1. Pide trabajos reales, con enlaces</h2>
+<p>Un portafolio de imágenes bonitas no basta. Pide enlaces a webs y apps que estén en línea y que puedas abrir. Nosotros mostramos los nuestros en <a href="/proyectos/">proyectos</a>.</p>
+<h2>2. Exige un precio claro antes de empezar</h2>
+<p>Desconfía de presupuestos vagos. Debes saber qué incluye, cuántas revisiones tienes y qué se paga aparte, como dominio, hosting o presupuesto de anuncios.</p>
+<h2>3. Asegúrate de ser dueño de tus cuentas</h2>
+<ul>
+<li>El dominio de tu web debe estar registrado <strong>a tu nombre</strong>.</li>
+<li>Las cuentas de anuncios, Google y redes deben ser tuyas; la agencia solo debe tener acceso.</li>
+<li>Pide los accesos y archivos al terminar.</li>
+</ul>
+<h2>4. Pregunta cómo medirán los resultados</h2>
+<p>Una buena agencia habla de contactos, ventas o costo por cliente, no solo de "me gusta". Pide un reporte simple cada mes.</p>
+<h2>5. Prueba antes de un contrato largo</h2>
+<p>Un primer proyecto pequeño o un mes de prueba te dice mucho de cómo trabaja el equipo: si responde rápido, si cumple plazos y si entiende tu negocio.</p>
+<div class="callout">En SEV Creativo trabajamos con precio cerrado, te mostramos la maqueta antes de avanzar y todo queda a tu nombre. Conoce al <a href="/#nosotros">equipo</a> o <a href="https://wa.me/51900639292" target="_blank" rel="noopener">escríbenos por WhatsApp</a>.</div>
+`,
+    related: ["marketing-digital-arequipa", "paginas-web-arequipa", "blog/cuanto-cuesta-una-pagina-web-en-arequipa"],
+  },
 ];
 
 // Proyectos realizados. "featured" genera una página propia en /proyectos/<slug>/
@@ -467,8 +600,8 @@ export const projects = [
     free: "Plan gratis hasta 100 alumnos",
     featured: true,
     summary: "Aula virtual para colegios del Perú: clases, tareas, notas, asistencia con tarjeta NFC y comunicación con las familias en una sola plataforma.",
-    title: "Wasi Aula: Aula Virtual Gratis para Colegios en Perú | Proyecto de SEV Creativo",
-    description: "Wasi es el aula virtual para colegios que desarrollamos en SEV Creativo: clases, tareas, notas, asistencia con tarjeta NFC y pagos. Plan gratis hasta 100 alumnos.",
+    title: "Wasi Aula: Aula Virtual Gratis para Colegios | SEV",
+    description: "Wasi es el aula virtual para colegios que creó SEV Creativo: clases, tareas, notas, asistencia con NFC y pagos. Gratis hasta 100 alumnos.",
     h1: 'Wasi Aula: <span class="soft">el aula virtual para colegios.</span>',
     lead: "Una plataforma que conecta a docentes, estudiantes y familias. Organiza clases, tareas, notas y asistencia, y avisa a los padres al instante cuando su hijo llega al colegio.",
     problem: "Muchos colegios manejan la asistencia en cuadernos, las notas en Excel y los comunicados por grupos de WhatsApp. La información se pierde, los padres se enteran tarde y los docentes pierden horas en papeleo.",
@@ -497,7 +630,7 @@ export const projects = [
     free: "Gratis para explorar eventos",
     featured: true,
     summary: "Qué hacer hoy en Arequipa: música, bares, clubs, cultura y comida con lugar, hora y precio a primera vista, mapa y entradas con QR.",
-    title: "Patio: Qué Hacer Hoy en Arequipa, App de Eventos | Proyecto de SEV Creativo",
+    title: "Patio: Qué Hacer Hoy en Arequipa | Proyecto SEV",
     description: "Patio es la app de eventos de Arequipa que desarrollamos en SEV Creativo: música, bares, clubs, cultura y comida en un mapa, con entradas con QR en el celular.",
     h1: 'Patio: <span class="soft">qué hacer hoy en Arequipa.</span>',
     lead: "Una app para descubrir eventos, música, cultura, bares y comida en Arequipa, con el lugar, la hora y el precio a primera vista, y entradas con QR en el celular.",
@@ -524,7 +657,7 @@ export const projects = [
     free: "Registro gratis · plan de 6 meses a S/ 5",
     featured: true,
     summary: "Simulacros cronometrados para el Concurso de Nombramiento y Ascenso Docente, con revisión detallada y material de estudio.",
-    title: "Noveno Escalón: Simulacros para Nombramiento Docente | Proyecto de SEV Creativo",
+    title: "Noveno Escalón: Simulacros Docentes | Proyecto SEV",
     description: "Noveno Escalón es la plataforma de simulacros para el Concurso de Nombramiento y Ascenso Docente que desarrollamos en SEV Creativo. Regístrate gratis.",
     h1: 'Noveno Escalón: <span class="soft">simulacros para docentes.</span>',
     lead: "Una plataforma para prepararse para el Concurso de Nombramiento y Ascenso Docente con simulacros cronometrados, revisión detallada y material actualizado.",
