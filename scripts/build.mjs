@@ -2,7 +2,8 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { services, rubros, posts, projects, WA } from "../content/pages.mjs";
+import { services, rubros, posts, projects, WA, GA_ID } from "../content/pages.mjs";
+import { readFileSync } from "node:fs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://sevcrm.nom.pe";
@@ -12,6 +13,10 @@ const bySlug = Object.fromEntries(all.map((p) => [p.slug, p]));
 const projBySlug = Object.fromEntries(projects.map((p) => [p.slug, p]));
 const strip = (s) => s.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+const gaTag = () => GA_ID ? `<!-- GA:start -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","${GA_ID}");document.addEventListener("click",function(e){var a=e.target.closest("a[href*='wa.me']");if(a)gtag("event","whatsapp_click",{link_url:a.href,page_path:location.pathname});});</script>
+<!-- GA:end -->` : "<!-- GA:start --><!-- GA:end -->";
 const wa = (text) => `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
 
 const WA_ICON = `<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.2-.4.7-1.3a.4.4 0 000-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.1 5.1 0 001.1 2.7 11.6 11.6 0 004.5 3.9c1.7.7 2.3.8 3.1.7a2.6 2.6 0 001.7-1.2 2.1 2.1 0 00.2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>`;
@@ -58,6 +63,7 @@ function layout({ slug, title, description, active, schema, body, type = "websit
 <html lang="es-PE">
 <head>
 <meta charset="UTF-8">
+${gaTag()}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
@@ -438,6 +444,14 @@ function write(slug, html) {
 posts.forEach((p) => write(p.slug, postPage(p)));
 write("servicios", servicesHub());
 write("blog", blogHub());
+// Inserta (o actualiza) Google Analytics también en la página de inicio, que se edita a mano.
+{
+  const ip = join(ROOT, "index.html");
+  let ix = readFileSync(ip, "utf8");
+  if (!ix.includes("<!-- GA:start -->")) ix = ix.replace('<meta charset="UTF-8">', '<meta charset="UTF-8">\n<!-- GA:start --><!-- GA:end -->');
+  ix = ix.replace(/<!-- GA:start -->[\s\S]*?<!-- GA:end -->/, gaTag());
+  writeFileSync(ip, ix);
+}
 write("proyectos", projectsHub());
 projects.filter((p) => p.featured).forEach((p) => write(`proyectos/${p.slug}`, projectPage(p)));
 

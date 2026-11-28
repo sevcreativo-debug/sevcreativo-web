@@ -2,6 +2,9 @@
 
 export const WA = "51900639292";
 
+// ID de medición de Google Analytics 4 (formato G-XXXXXXXXXX). Vacío = sin Analytics.
+export const GA_ID = "";
+
 export const services = [
   {
     slug: "paginas-web-arequipa",
@@ -101,7 +104,7 @@ export const services = [
   },
   {
     slug: "tienda-online-arequipa",
-    showcase: "more-z-industrial",
+    showcase: "floreria-chabelita",
     nav: "servicios",
     title: "Tienda Online y Catálogo con Pedidos por WhatsApp en Arequipa | SEV Creativo",
     description: "Creamos tu tienda online o catálogo web en Arequipa: productos con fotos y precios, pedidos por WhatsApp y opción de pago en línea.",
@@ -197,7 +200,7 @@ export const services = [
 export const rubros = [
   {
     slug: "paginas-web-para-restaurantes",
-    showcase: "zavala-inox",
+    showcase: "quattro",
     nav: "rubros",
     title: "Páginas Web para Restaurantes en Arequipa: Carta y Reservas | SEV Creativo",
     description: "Página web para restaurantes, picanterías y cafeterías en Arequipa: carta digital con QR, reservas y pedidos por WhatsApp. Desde S/ 270.",
@@ -259,6 +262,7 @@ export const rubros = [
   },
   {
     slug: "paginas-web-para-clinicas",
+    showcase: "oftalmo-vittes",
     nav: "rubros",
     title: "Páginas Web para Clínicas y Consultorios en Arequipa | SEV Creativo",
     description: "Página web para clínicas, consultorios, dentistas y veterinarias en Arequipa: especialidades, médicos, horarios y citas por WhatsApp.",

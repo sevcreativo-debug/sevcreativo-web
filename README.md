@@ -11,3 +11,7 @@ Después de editar `content/pages.mjs`:
 
     node scripts/build.mjs
     git add -A && git commit -m "Actualiza contenido" && git push
+
+## Google Analytics
+
+Pega tu ID de medición (G-XXXXXXXXXX) en `GA_ID` dentro de `content/pages.mjs` y ejecuta `node scripts/build.mjs`. Se agrega a todas las páginas, incluida la de inicio, y registra los clics a WhatsApp como evento `whatsapp_click`.
