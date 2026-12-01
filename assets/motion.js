@@ -55,7 +55,7 @@
     });
     return [...el.querySelectorAll(".mw-i")];
   }
-  const titles = [...document.querySelectorAll("main h1, main h2, main h3")].filter((el) => !el.closest(".shelf, .proj-body, .w-body, .svc, .pain, .card, .step, .plan, .rel, .panel, .ex"));
+  const titles = [...document.querySelectorAll("main h1, main h2, main h3")].filter((el) => !el.closest(".shelf, .proj-body, .w-body, .svc, .pain, .card, .step, .plan, .rel, .panel, .ex, [data-nosplit]"));
   const showWords = (el) => el._words.forEach((w, i) => { w.style.transitionDelay = (i * 38 + (el._delay || 0)) + "ms"; w.classList.add("on"); });
   titles.forEach((el) => {
     el.classList.remove("rise");
@@ -123,9 +123,13 @@
   if (fine) {
     root.classList.add("has-cursor");
     addEventListener("pointermove", (e) => { pointer.x = e.clientX; pointer.y = e.clientY; }, { passive: true });
+    const curLabel = cur.querySelector(".cur-l");
     addEventListener("pointerover", (e) => {
       const t = e.target;
-      cur.classList.toggle("open", !!t.closest("[data-cursor='open']") || pointer.open);
+      const openEl = t.closest("[data-cursor='open']");
+      if (openEl) curLabel.innerHTML = openEl.dataset.cursorLabel || "VER<br>PROYECTO";
+      else if (pointer.open) curLabel.innerHTML = "VER<br>PROYECTO";
+      cur.classList.toggle("open", !!openEl || pointer.open);
       cur.classList.toggle("spine", !!t.closest(".tape") && !pointer.open);
       cur.classList.toggle("btn", !!t.closest("a, button, summary") && !t.closest("[data-cursor='open'], .tape"));
     });

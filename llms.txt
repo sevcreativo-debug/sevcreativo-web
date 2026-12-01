@@ -18,3 +18,7 @@
 
 ## Guías
 - [Blog](https://sevcrm.nom.pe/blog/)
+
+## Equipo
+- [Jefrie Barreda](https://sevcrm.nom.pe/equipo/jefrie-barreda/): cofundador y director creativo; marketing, foto, video y apps.
+- [Nikole Paliza Yañez](https://sevcrm.nom.pe/equipo/nikole-paliza/): cofundadora; marketing, Meta Ads, diseño y producción audiovisual.

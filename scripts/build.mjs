@@ -4,6 +4,8 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { services, rubros, posts, projects, WA, GA_ID } from "../content/pages.mjs";
 import { readFileSync } from "node:fs";
+import { TEAM } from "../content/team.mjs";
+import { icon, iconSprite } from "../content/icons.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://sevcrm.nom.pe";
@@ -63,6 +65,7 @@ function nav(active) {
     <nav class="nav-links" aria-label="Principal">
       ${link("/servicios/", "Servicios", "servicios")}
       ${link("/proyectos/", "Proyectos", "proyectos")}
+      ${link("/equipo/", "Equipo", "equipo")}
       ${link("/blog/", "Blog", "blog")}
       ${link("/#preguntas", "Preguntas", "faq")}
     </nav>
@@ -82,7 +85,7 @@ function footer() {
       </div>
       <div><h2>Servicios</h2><ul>${li(services)}</ul></div>
       <div><h2>Rubros</h2><ul>${li(rubros)}</ul></div>
-      <div><h2>Recursos</h2><ul><li><a href="/proyectos/">Proyectos</a></li><li><a href="/equipo/">Equipo</a></li><li><a href="/blog/">Blog</a></li>${li(posts)}</ul></div>
+      <div><h2>Recursos</h2><ul><li><a href="/proyectos/">Proyectos</a></li><li><a href="/equipo/">Equipo</a></li>${TEAM.map((m) => `<li><a href="/equipo/${m.slug}/">${m.name}</a></li>`).join("")}<li><a href="/blog/">Blog</a></li>${li(posts)}</ul></div>
     </div>
     <div class="foot-bottom">© ${TODAY.slice(0, 4)} SEV Creativo · Arequipa, Perú</div>
   </div>
@@ -90,7 +93,7 @@ function footer() {
 <a class="fab" id="fab" href="${wa("Hola SEV Creativo")}" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">${WA_ICON}</a>`;
 }
 
-function layout({ slug, title, description, active, schema, body, type = "website", image = "/og.png" }) {
+function layout({ slug, title, description, active, schema, body, type = "website", image = "/og.png", css = [], js = [] }) {
   const url = `${SITE}/${slug ? slug + "/" : ""}`;
   return `<!DOCTYPE html>
 <html lang="es-PE">
@@ -121,6 +124,7 @@ ${MOTION_HEAD}
 <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/motion.css">
+${css.map((h) => `<link rel="stylesheet" href="${h}">`).join("\n")}
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": schema })}</script>
 </head>
 <body>
@@ -132,6 +136,7 @@ ${body}
 ${footer()}
 <script src="/assets/site.js" defer></script>
 <script src="/assets/motion.js" defer></script>
+${js.map((s) => `<script src="${s}" defer></script>`).join("\n")}
 </body>
 </html>
 `;
@@ -479,96 +484,240 @@ ${finalBlock("Hola SEV Creativo, vi " + p.name + " y quiero algo similar")}`;
 }
 
 
-const TEAM = [
-  { slug: "jefrie-barreda", name: "Jefrie Barreda", role: "Cofundador · Director creativo y marketing", img: "/img/equipo/jefrie-barreda.webp", w: 720, h: 688, bg: "yellow",
-    bio: "Jefrie Barreda es cofundador y director creativo de SEV Creativo en Arequipa. Comunicador y especialista en marketing, con experiencia liderando áreas de marketing, producción audiovisual, relaciones públicas, campañas en Meta Ads y diseño web. Creó la app Patio y plataformas SaaS como Wasi Aula.",
-    skills: ["Dirección creativa y marketing", "Campañas en Meta y TikTok Ads", "Fotografía y producción de video", "Diseño web, apps y SaaS", "Relaciones públicas", "Automatizaciones con n8n y Zapier"],
-    exp: [
-      ["2026 – hoy", "SEV Creativo", "Cofundador y director creativo"],
-      ["", "Real Company (inmobiliaria)", "Jefe del área de marketing"],
-      ["2022 – 2024", "Tesis Great", "Coordinador del área de marketing"],
-      ["2021 – 2022", "Shop Creativo", "Director creativo"],
-      ["2019 – 2020", "GMD Aceros Inox", "Asistente de marketing"],
-      ["2018", "Óptica Muñoz · Grupo Dauron", "Auxiliar de marketing"],
-      ["2017 – 2018", "Panamericana TV", "Fotógrafo y productor del programa \"De Todo un Poco\""],
-    ],
-    clients: ["Gramsac (campañas para WOW y Bitel)", "Experta Grupo Inmobiliario", "Hotel Wayki", "Punto Azul", "Mi Piaci", "Microdata", "Sinalgia Consultorio Médico", "Rusmita Importadora", "Fruti Fruti", "Criollísimo Sabe a Perú", "Proyeczaa"],
-    tools: ["Photoshop", "Illustrator", "Premiere Pro", "After Effects", "Lightroom", "Audition", "Figma", "WordPress", "Meta Business Suite", "TikTok Business", "n8n", "Zapier", "Claude Code"],
-    edu: [],
-    langs: ["Español (nativo)", "Francés (intermedio)", "Inglés (básico)"],
-    sameAs: [] },
-  { slug: "nikole-paliza", name: "Nikole Paliza Yañez", role: "Cofundadora · Marketing, diseño y audiovisual", img: "/img/equipo/nikole-paliza.webp", w: 719, h: 960, bg: "dark",
-    bio: "Nikole Paliza Yañez es cofundadora de SEV Creativo en Arequipa. Profesional de marketing y publicidad multimedia con más de 4 años creando marcas, campañas y contenidos. Integra estrategia, diseño, producción audiovisual y tecnología para convertir objetivos comerciales en experiencias digitales claras y medibles.",
-    skills: ["Estrategia de marketing", "Meta Ads y segmentación", "Social media y relaciones públicas", "Diseño gráfico", "Producción audiovisual", "Diseño y desarrollo web"],
-    exp: [
-      ["Actual", "SEV Creativo · LeadGen · Mi Piaci", "Marketing, diseño, audiovisual y captación digital"],
-      ["", "GHERCOR", "Encargada del área de marketing: sitio web en código y Meta Ads"],
-      ["", "Estancia Andina", "Estrategia y desarrollo digital de un proyecto turístico en Quiscos"],
-      ["", "Minera Drilling", "Asistente de marketing y administración"],
-      ["", "Universal TV Arequipa", "Gestión audiovisual y marketing"],
-      ["", "Premium Automotriz", "Community manager, social media y relaciones públicas"],
-      ["", "GMD Aceros Inox", "Community manager y contenido digital"],
-      ["", "Conresa Tours", "Social media y relaciones públicas en hotelería y turismo"],
-    ],
-    clients: [],
-    tools: ["Photoshop", "Illustrator", "Premiere Pro", "After Effects", "Lightroom", "Audition", "Meta Business Suite", "TikTok Business", "Zapier"],
-    edu: [["2018 – 2021", "Cibertec", "Marketing"], ["2015 – 2017", "Universidad Nacional de San Agustín (UNSA)", "Ciencias de la Comunicación"], ["2014 – 2015", "Universidad La Salle", "Artes Escénicas"]],
-    langs: ["Español (nativo)", "Inglés"],
-    sameAs: ["https://www.facebook.com/NikolePaliza"] },
-];
+const teamBySlug = Object.fromEntries(TEAM.map((m) => [m.slug, m]));
+const personId = (m) => `${SITE}/equipo/${m.slug}/#persona`;
+const WA_SMALL = `<svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.2-.4.7-1.3a.4.4 0 000-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.1 5.1 0 001.1 2.7 11.6 11.6 0 004.5 3.9c1.7.7 2.3.8 3.1.7a2.6 2.6 0 001.7-1.2 2.1 2.1 0 00.2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>`;
 
-function cvBlock(m) {
-  const li = (arr) => arr.map(([y, org, role]) => `<li class="cv-item"><span class="cv-y">${y || "&nbsp;"}</span><div><b>${org}</b><span>${role}</span></div></li>`).join("");
-  return `<section class="section tight" aria-label="Currículum de ${m.name}">
-  <div class="wrap cv">
-    <div class="panel reveal">
-      <span class="label">Experiencia</span>
-      <h3>Trayectoria de ${m.name.split(" ")[0]}</h3>
-      <ul class="cv-list">${li(m.exp)}</ul>
-      ${m.clients.length ? `<p class="cv-note"><strong>Clientes y marcas:</strong> ${m.clients.join(" · ")}.</p>` : ""}
+function personSchema(m) {
+  const other = teamBySlug[m.partner];
+  const alumni = m.edu.filter((e) => e.place).map((e) => ({ "@type": "EducationalOrganization", name: e.place }));
+  return {
+    "@type": "Person",
+    "@id": personId(m),
+    name: m.name,
+    givenName: m.given,
+    familyName: m.family,
+    jobTitle: m.jobTitle,
+    description: m.lead,
+    image: SITE + m.hero.src,
+    url: `${SITE}/equipo/${m.slug}/`,
+    worksFor: { "@id": `${SITE}/#negocio` },
+    knowsAbout: [...m.specialties.map((s) => s.title), ...m.toolGroups.flatMap((g) => g.items.map((i) => i[0])), ...m.tiles.map((t) => t[0])],
+    knowsLanguage: m.langs.map((l) => l[0]),
+    homeLocation: { "@type": "City", name: "Arequipa" },
+    ...(other ? { colleague: { "@id": personId(other) } } : {}),
+    ...(alumni.length ? { alumniOf: alumni } : {}),
+    ...(m.sameAs.length ? { sameAs: m.sameAs } : {}),
+  };
+}
+
+function profilePage(m) {
+  const url = `${SITE}/equipo/${m.slug}/`;
+  const other = teamBySlug[m.partner];
+  const first = m.given;
+  const c = crumbs([{ name: "Inicio", href: "/" }, { name: "Equipo", href: "/equipo/" }, { name: m.name, href: `/equipo/${m.slug}/` }]);
+  const used = ["sparkles", "pin", "arrow", "right", "left", "check", "smile", "graduation", "globe", "award", "star", "briefcase",
+    ...m.orbit, ...m.stats.map((s) => s.icon), ...m.specialties.map((s) => s.icon), ...m.exp.map((e) => e.icon),
+    ...m.freelance.map((f) => f.icon), ...m.toolGroups.map((g) => g.icon), ...m.tech.map((t) => t.icon), ...m.highlights.map((h) => h.icon),
+    ...m.tiles.filter(([, a]) => a.startsWith("@")).map(([, a]) => a.slice(1))];
+  const archRatio = ((m.hero.w / m.hero.h) * 0.9).toFixed(3);
+  const orbs = m.orbit.map((n, i) => {
+    const a = (i / m.orbit.length) * Math.PI * 2 - Math.PI / 2;
+    return `<span class="p-orb" style="left:${(50 + 50 * Math.cos(a)).toFixed(2)}%;top:${(50 + 50 * Math.sin(a)).toFixed(2)}%"><i>${icon(n)}</i></span>`;
+  }).join("");
+  const band1 = m.specialties.map((s) => `<span>${icon(s.icon)}${s.title}</span>`).join("");
+  const band2 = m.strengths.map((s) => `<span>${icon("star")}${s}</span>`).join("");
+  const projs = m.projects.map((s) => projBySlug[s]).filter(Boolean);
+
+  const body = `${iconSprite(used)}
+<section class="phero p-hero" style="--arch:${m.arch};--blob:${m.blob}">
+  <div class="wrap p-hero-grid">
+    <div class="p-copy">
+      ${c.html}
+      <span class="eyebrow rise">${icon("sparkles")} ${m.eyebrow}</span>
+      <h1 class="p-name" data-nosplit>${m.nameLines.map((l, i) => `<span class="p-line${i ? " soft" : ""}" data-chars>${l}</span>`).join(" ")}</h1>
+      <p class="p-role rise" style="animation-delay:.25s">Soy <span class="p-rotator" data-words='${JSON.stringify(m.rotating)}'><span>${m.rotating[0]}</span></span><br>en Arequipa, Perú.</p>
+      <p class="lead rise" style="animation-delay:.33s">${m.lead}</p>
+      <div class="phero-ctas rise" style="animation-delay:.41s">
+        <a class="pill pill-black magnetic" href="${wa(m.wa)}" target="_blank" rel="noopener">${WA_SMALL} Trabajar con ${first}</a>
+        <a class="pill pill-outline magnetic" href="#trayectoria">Ver trayectoria <span class="arrow" aria-hidden="true">↓</span></a>
+      </div>
     </div>
-    <div class="panel reveal">
-      ${m.edu.length ? `<span class="label">Formación</span><ul class="cv-list">${li(m.edu)}</ul>` : ""}
-      <span class="label" style="display:block;margin-top:${m.edu.length ? "28px" : "0"}">Herramientas</span>
-      <div class="tags" style="margin-top:14px">${m.tools.map((t) => `<span class="tag">${t}</span>`).join("")}</div>
-      <span class="label" style="display:block;margin-top:28px">Idiomas</span>
-      <p style="margin-top:10px">${m.langs.join(" · ")}</p>
+    <div class="p-visual">
+      <div class="p-blob" aria-hidden="true"></div>
+      <div class="p-orbit" aria-hidden="true">${orbs}</div>
+      <div class="p-arch" data-tilt style="aspect-ratio:${archRatio}">
+        <img src="${m.hero.src}" alt="${m.name}, ${m.jobTitle.toLowerCase()} de SEV Creativo en Arequipa" width="${m.hero.w}" height="${m.hero.h}" fetchpriority="high">
+      </div>
+      <span class="p-chip p-chip-a" data-parallax=".06">${icon("pin")} Arequipa, Perú</span>
+      <span class="p-chip p-chip-b" data-parallax=".1"><i class="p-live" aria-hidden="true"></i> Disponible para proyectos</span>
+    </div>
+  </div>
+  <div class="wrap p-stats">
+    ${m.stats.map((s) => `<div class="p-stat reveal"><span class="p-stat-ic">${icon(s.icon)}</span><b data-count="${s.to}" data-prefix="${s.prefix || ""}" data-suffix="${s.suffix || ""}">${s.prefix || ""}${s.to}${s.suffix || ""}</b><span>${s.label}</span></div>`).join("\n    ")}
+  </div>
+</section>
+
+<div class="p-band" aria-hidden="true">
+  <div class="p-band-row"><div class="p-band-track">${band1}${band1}</div></div>
+  <div class="p-band-row rev"><div class="p-band-track">${band2}${band2}</div></div>
+</div>
+
+<section class="section p-about" id="sobre" aria-labelledby="t-sobre">
+  <div class="wrap p-about-grid">
+    <figure class="p-about-fig reveal" data-parallax=".05">
+      <div class="p-about-card" data-tilt>
+        <img src="${m.about.src}" alt="${m.name}, ${m.role.split(" · ")[1].toLowerCase()} en SEV Creativo" width="${m.about.w}" height="${m.about.h}" loading="lazy">
+      </div>
+      <figcaption class="p-about-cap"><span class="p-about-ic">${icon("award")}</span><span><b>${m.name}</b><span>${m.role}</span></span></figcaption>
+    </figure>
+    <div class="p-about-copy">
+      <span class="label">${icon("smile")} Sobre mí</span>
+      <h2 id="t-sobre">Hola, soy ${first}.</h2>
+      <p class="p-quote" data-scrub>${m.quote}</p>
+      ${m.bio.map((p) => `<p class="p-bio reveal">${p}</p>`).join("\n      ")}
+      <ul class="p-strengths reveal">${m.strengths.map((s) => `<li>${icon("check")}${s}</li>`).join("")}</ul>
+    </div>
+  </div>
+</section>
+
+<section class="section tight" aria-labelledby="t-hago">
+  <div class="wrap">
+    <div class="head reveal"><div><span class="label">Especialidades</span><h2 id="t-hago">Lo que <span class="dim">hago mejor.</span></h2></div><p>Las seis áreas en las que trabajo todos los días con los clientes de SEV Creativo.</p></div>
+    <div class="p-specs">
+      ${m.specialties.map((s, i) => `<article class="reveal"><div class="p-spec"><span class="p-spec-n">${String(i + 1).padStart(2, "0")}</span><span class="p-spec-ic">${icon(s.icon)}</span><h3>${s.title}</h3><p>${s.text}</p></div></article>`).join("\n      ")}
+    </div>
+  </div>
+</section>
+
+<section class="section tight" aria-labelledby="t-hl">
+  <div class="wrap">
+    <div class="p-hl reveal">
+      <div class="p-hl-head"><span class="label">Destacados</span><h2 id="t-hl">Lo que más <span class="dim">me enorgullece.</span></h2></div>
+      <div class="p-hl-grid">${m.highlights.map((h) => `<div class="p-hl-item"><span class="p-hl-ic">${icon(h.icon)}</span><b>${h.title}</b><span>${h.text}</span></div>`).join("")}</div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight" id="trayectoria" aria-labelledby="t-tray">
+  <div class="wrap">
+    <div class="head reveal"><div><span class="label">Trayectoria</span><h2 id="t-tray">Mi camino <span class="dim">hasta hoy.</span></h2></div><p>${m.exp.length} experiencias en marketing, comunicación, diseño y producción audiovisual.</p></div>
+    <div class="tl-wrap" data-tl>
+      <span class="tl-line" aria-hidden="true"><i></i></span>
+      <ol class="tl">
+        ${m.exp.map((e) => `<li class="tl-item"><span class="tl-node">${icon(e.icon)}</span><div class="tl-card reveal"><span class="tl-y">${e.years}</span><h3>${e.org}</h3><b>${e.role}</b><p>${e.text}</p></div></li>`).join("\n        ")}
+      </ol>
+    </div>
+  </div>
+</section>
+${m.freelance.length ? `
+<section class="section tight" aria-labelledby="t-free">
+  <div class="wrap">
+    <div class="head reveal"><div><span class="label">Trabajo independiente</span><h2 id="t-free">Marcas con las <span class="dim">que trabajé.</span></h2></div><p>Proyectos de marketing, contenido y web para empresas de distintos rubros.</p></div>
+    <div class="p-free reveal">${m.freelance.map((f) => `<div class="p-free-item"><span class="p-free-ic">${icon(f.icon)}</span><b>${f.org}</b><span>${f.text}</span></div>`).join("")}</div>
+  </div>
+</section>` : ""}
+
+<section class="section tight" aria-labelledby="t-tools">
+  <div class="wrap">
+    <div class="head reveal"><div><span class="label">Herramientas</span><h2 id="t-tools">Con qué <span class="dim">trabajo.</span></h2></div><p>${m.toolGroups.length ? "Nivel de dominio de cada herramienta, según mi currículum." : "Programas y tecnología que uso en cada proyecto."}</p></div>
+    ${m.toolGroups.length ? `<div class="p-tools">${m.toolGroups.map((g) => `<div class="p-tool reveal"><div class="p-tool-h"><span>${icon(g.icon)}</span><b>${g.title}</b></div>${g.items.map(([n, v]) => `<div class="bar" style="--v:${v}"><span>${n}</span><b data-count="${v}" data-suffix="%">${v}%</b><i><em></em></i></div>`).join("")}</div>`).join("")}</div>` : ""}
+    ${m.tiles.length ? `<div class="p-tiles reveal">${m.tiles.map(([n, a]) => `<div class="p-tile">${a.startsWith("@") ? `<span class="p-tile-ic">${icon(a.slice(1))}</span>` : `<span class="p-tile-ic mono">${a}</span>`}<b>${n}</b></div>`).join("")}</div>` : ""}
+    ${m.tech.length ? `<div class="p-tech reveal">${m.tech.map((t) => `<div class="p-tech-item"><span>${icon(t.icon)}</span><b>${t.title}</b></div>`).join("")}</div>` : ""}
+  </div>
+</section>
+
+<section class="section tight" aria-label="Formación e idiomas">
+  <div class="wrap p-edu-grid">
+    <div class="p-box reveal">
+      <span class="label">${icon("graduation")} Formación</span>
+      <h2>Mi <span class="dim">formación.</span></h2>
+      <ul class="p-edu-list">${m.edu.map((e) => `<li><span class="p-edu-ic">${icon("graduation")}</span><div>${e.years ? `<em>${e.years}</em>` : ""}<b>${e.title}</b><span>${e.place || e.note}</span></div></li>`).join("")}</ul>
+    </div>
+    <div class="p-box reveal">
+      <span class="label">${icon("globe")} Idiomas</span>
+      <h2>Hablo <span class="dim">${m.langs.length} idiomas.</span></h2>
+      <ul class="p-lang-list">${m.langs.map(([l, lv, d]) => `<li><b>${l}</b>${lv ? `<span>${lv}</span>` : ""}${d ? `<i class="dots" aria-label="${lv}">${Array.from({ length: 5 }, (_, k) => `<s class="${k < d ? "f" : ""}" style="transition-delay:${k * 120}ms"></s>`).join("")}</i>` : ""}</li>`).join("")}</ul>
+    </div>
+  </div>
+</section>
+
+<section class="section tight" aria-labelledby="t-proj">
+  <div class="wrap">
+    <div class="head reveal"><div><span class="label">Proyectos</span><h2 id="t-proj">Lo que creamos <span class="dim">en SEV Creativo.</span></h2></div><p class="p-strip-ctl"><button class="shelf-btn" type="button" data-left aria-label="Proyectos anteriores">${icon("left")}</button><button class="shelf-btn" type="button" data-right aria-label="Más proyectos">${icon("right")}</button></p></div>
+    <div class="p-strip-wrap" data-strip><div class="p-strip">${projs.map((p) => projCard(p, 9)).join("")}</div></div>
+  </div>
+</section>
+${other ? `
+<section class="section tight" aria-label="Equipo">
+  <div class="wrap">
+    <a class="p-partner reveal" href="/equipo/${other.slug}/" data-cursor="open" data-cursor-label="VER<br>PERFIL">
+      <span class="p-partner-img" style="--bg:${other.arch === "#FFFFFF" ? "#FDE047" : "#FDE047"}"><img src="${other.card.src}" alt="${other.name}" width="${other.card.w}" height="${other.card.h}" loading="lazy"></span>
+      <span class="p-partner-txt"><span class="label">Trabajo en equipo con</span><b>${other.name}</b><em>${other.role}</em></span>
+      <span class="p-partner-go">${icon("arrow")}</span>
+    </a>
+  </div>
+</section>` : ""}
+
+<section class="final" aria-labelledby="t-final">
+  <div class="wrap reveal">
+    <h2 id="t-final">¿Trabajamos<br><em>juntos?</em></h2>
+    <div class="final-row">
+      <p>Escríbeme por WhatsApp con el nombre de tu negocio y te respondo con una propuesta el mismo día.</p>
+      <a class="pill pill-yellow magnetic" href="${wa(m.wa)}" target="_blank" rel="noopener">Escribir a ${first} <span class="arrow" aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>`;
+
+  const page = { "@type": "ProfilePage", "@id": `${url}#pagina`, url, name: m.title, inLanguage: "es-PE", dateModified: TODAY, mainEntity: { "@id": personId(m) }, isPartOf: { "@id": `${SITE}/#web` } };
+  return layout({ slug: `equipo/${m.slug}`, title: m.title, description: m.description, active: "equipo", schema: [business, c.schema, page, personSchema(m)], body, type: "profile", image: m.hero.src, css: ["/assets/profile.css"], js: ["/assets/profile.js"] });
 }
 
 function teamPage() {
   const c = crumbs([{ name: "Inicio", href: "/" }, { name: "Equipo", href: "/equipo/" }]);
-  const body = `<section class="phero">
+  const joint = [
+    ["layout", "Páginas web", "/paginas-web-arequipa/"],
+    ["phone", "Apps", "/aplicaciones-moviles-arequipa/"],
+    ["code", "Software", "/software-a-medida-arequipa/"],
+    ["layers", "Tiendas online", "/tienda-online-arequipa/"],
+    ["camera", "Foto y video", "/fotografia-y-video-arequipa/"],
+    ["megaphone", "Marketing", "/marketing-digital-arequipa/"],
+  ];
+  const used = ["arrow", "sparkles", ...joint.map((j) => j[0]), ...TEAM.flatMap((m) => m.specialties.slice(0, 4).map((s) => s.icon))];
+  const body = `${iconSprite(used)}
+<section class="phero">
   <div class="blob" aria-hidden="true"></div>
   <div class="wrap">
     ${c.html}
     <span class="eyebrow rise">Equipo · SEV Creativo</span>
     <h1 class="rise" style="animation-delay:.08s">Jefrie Barreda <span class="soft">y Nikole Paliza Yañez.</span></h1>
-    <p class="lead rise" style="animation-delay:.16s">Los fundadores de SEV Creativo, el estudio creativo de Arequipa detrás de Wasi Aula, Patio, Noveno Escalón y las webs de nuestros clientes. Conoce su trayectoria.</p>
+    <p class="lead rise" style="animation-delay:.16s">Los fundadores de SEV Creativo, el estudio creativo de Arequipa detrás de Wasi Aula, Patio, Noveno Escalón y las webs de nuestros clientes. Conoce el perfil completo de cada uno.</p>
   </div>
 </section>
-${TEAM.map((m, i) => `<section class="section${i ? " tight" : ""}" id="${m.slug}" aria-labelledby="t-${m.slug}">
-  <div class="wrap split">
-    <figure class="panel reveal" style="padding:0;overflow:hidden;background:${m.bg === "yellow" ? "#FDE047" : "#262626"};border:0;display:flex;align-items:flex-end;justify-content:center;min-height:420px;margin:0">
-      <img src="${m.img}" alt="${m.name}, ${m.role.split(" · ")[0].toLowerCase()} de SEV Creativo" width="${m.w}" height="${m.h}" style="width:100%;max-height:560px;object-fit:contain;object-position:bottom">
-    </figure>
-    <div class="panel reveal">
-      <span class="label">${m.role}</span>
-      <h2 id="t-${m.slug}">${m.name}</h2>
-      <p>${m.bio}</p>
-      <ul class="incl">${m.skills.map((s) => `<li>${s}</li>`).join("")}</ul>
-      ${m.sameAs.length ? `<p style="margin-top:22px"><a class="pill pill-ghost" href="${m.sameAs[0]}" target="_blank" rel="noopener me">Ver su perfil <span class="arrow" aria-hidden="true">↗</span></a></p>` : ""}
-    </div>
+<section class="section" aria-label="Fundadores">
+  <div class="wrap p-duo">
+    ${TEAM.map((m) => `<a class="p-card reveal" href="/equipo/${m.slug}/" data-cursor="open" data-cursor-label="VER<br>PERFIL">
+      <span class="p-card-media" style="--arch:${m.arch === "#FFFFFF" ? "#FFFFFF" : "#0A0A0A"}"><img src="${m.card.src}" alt="${m.name}, ${m.jobTitle.toLowerCase()} de SEV Creativo" width="${m.card.w}" height="${m.card.h}" loading="lazy"></span>
+      <span class="p-card-body">
+        <span class="label">${m.role}</span>
+        <h2 class="p-card-name">${m.name}</h2>
+        <span class="p-card-lead">${m.lead}</span>
+        <span class="p-card-tags">${m.specialties.slice(0, 4).map((s) => `<span class="tag">${icon(s.icon)}${s.title}</span>`).join("")}</span>
+        <span class="p-card-go">Ver perfil completo ${icon("arrow")}</span>
+      </span>
+    </a>`).join("\n    ")}
   </div>
 </section>
-${cvBlock(m)}`).join("\n")}
-${relatedBlock(["blog/como-elegir-agencia-de-marketing-en-arequipa", "fotografia-y-video-arequipa", "paginas-web-arequipa"], "Conoce lo que hacemos")}
+<section class="section tight" aria-labelledby="t-juntos">
+  <div class="wrap">
+    <div class="head reveal"><div><span class="label">Juntos</span><h2 id="t-juntos">Lo que hacemos <span class="dim">en equipo.</span></h2></div><p>Estrategia, diseño, desarrollo y contenido en un mismo estudio, sin intermediarios.</p></div>
+    <div class="p-joint reveal">${joint.map(([ic, t, href]) => `<a href="${href}"><span>${icon(ic)}</span>${t}</a>`).join("")}</div>
+  </div>
+</section>
 ${finalBlock("Hola Jefrie y Nikole, quiero cotizar con SEV Creativo")}`;
-  const people = TEAM.map((m) => ({ "@type": "Person", "@id": `${SITE}/equipo/#${m.slug}`, name: m.name, jobTitle: m.role.split(" · ")[0], description: m.bio, image: SITE + m.img, url: `${SITE}/equipo/#${m.slug}`, worksFor: { "@id": `${SITE}/#negocio` }, knowsAbout: [...m.skills, ...m.tools], knowsLanguage: m.langs.map((l) => l.split(" (")[0]), homeLocation: { "@type": "City", name: "Arequipa" }, ...(m.edu.length ? { alumniOf: m.edu.map(([, org]) => ({ "@type": "EducationalOrganization", name: org })) } : {}), ...(m.sameAs.length ? { sameAs: m.sameAs } : {}) }));
-  const schema = [business, c.schema, { "@type": "AboutPage", name: "Equipo de SEV Creativo", url: `${SITE}/equipo/`, mainEntity: people }, ...people];
-  return layout({ slug: "equipo", title: "Jefrie Barreda y Nikole Paliza Yañez | SEV Creativo", description: "Trayectoria de Jefrie Barreda y Nikole Paliza Yañez, fundadores de SEV Creativo en Arequipa: marketing, diseño web, apps, fotografía y video.", active: "equipo", schema, body, image: "/img/equipo/nikole-paliza.webp" });
+  const people = TEAM.map(personSchema);
+  const schema = [business, c.schema, { "@type": "AboutPage", name: "Equipo de SEV Creativo", url: `${SITE}/equipo/`, inLanguage: "es-PE", mainEntity: { "@type": "ItemList", itemListElement: TEAM.map((m, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE}/equipo/${m.slug}/`, item: { "@id": personId(m) } })) } }, ...people];
+  return layout({ slug: "equipo", title: "Equipo: Jefrie Barreda y Nikole Paliza Yañez | SEV", description: "Conoce a Jefrie Barreda y Nikole Paliza Yañez, fundadores de SEV Creativo en Arequipa: marketing, diseño web, apps, fotografía y video.", active: "equipo", schema, body, image: "/img/equipo/nikole-paliza.webp", css: ["/assets/profile.css"], js: ["/assets/profile.js"] });
 }
 
 function write(slug, html) {
@@ -582,6 +731,7 @@ posts.forEach((p) => write(p.slug, postPage(p)));
 write("servicios", servicesHub());
 write("blog", blogHub());
 write("equipo", teamPage());
+TEAM.forEach((m) => write(`equipo/${m.slug}`, profilePage(m)));
 // Inserta (o actualiza) Google Analytics también en la página de inicio, que se edita a mano.
 {
   const ip = join(ROOT, "index.html");
@@ -607,6 +757,7 @@ const urls = [
   { loc: "/proyectos/", pr: "0.9" },
   ...projects.filter((p) => p.featured).map((p) => ({ loc: `/proyectos/${p.slug}/`, pr: "0.8" })),
   { loc: "/equipo/", pr: "0.7" },
+  ...TEAM.map((m) => ({ loc: `/equipo/${m.slug}/`, pr: "0.7" })),
   { loc: "/blog/", pr: "0.6" },
   ...posts.map((p) => ({ loc: `/${p.slug}/`, pr: "0.7" })),
 ];
@@ -615,4 +766,4 @@ writeFileSync(join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 ${urls.map((u) => `  <url><loc>${SITE}${u.loc}</loc><lastmod>${TODAY}</lastmod><priority>${u.pr}</priority></url>`).join("\n")}
 </urlset>
 `);
-console.log(`Generadas ${services.length + rubros.length + posts.length + 3 + projects.filter((p) => p.featured).length} páginas y sitemap con ${urls.length} URLs.`);
+console.log(`Generadas ${services.length + rubros.length + posts.length + 3 + TEAM.length + projects.filter((p) => p.featured).length} páginas y sitemap con ${urls.length} URLs.`);
