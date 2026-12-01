@@ -276,3 +276,16 @@ footer .logo .mk2 { fill: var(--onyx); }
 
 .logo-mark { display: inline-block; width: 38px; height: 38px; flex: none; background: currentColor; -webkit-mask: url(/assets/logo/sev-mark.png) center / contain no-repeat; mask: url(/assets/logo/sev-mark.png) center / contain no-repeat; transition: background-color .5s; }
 footer .logo-mark { color: #FDE047; }
+
+/* currículum */
+.cv { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; }
+.cv h3 { font-size: clamp(24px, 2.4vw, 32px); font-weight: 700; letter-spacing: -.04em; margin: 12px 0 18px; }
+.cv-list { list-style: none; display: grid; gap: 14px; margin-top: 14px; }
+.cv-item { display: grid; grid-template-columns: 110px 1fr; gap: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.cv-item:last-child { border-bottom: 0; }
+.cv-y { font-size: 13px; color: var(--yellow); font-weight: 600; padding-top: 2px; }
+.cv-item b { display: block; font-size: 16px; letter-spacing: -.02em; }
+.cv-item div span { font-size: 14px; color: var(--mute); line-height: 1.5; }
+.cv-note { margin-top: 20px; font-size: 14px; line-height: 1.7; color: var(--mute); }
+@media (max-width: 1080px) { .cv { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .cv-item { grid-template-columns: 1fr; gap: 4px; } }

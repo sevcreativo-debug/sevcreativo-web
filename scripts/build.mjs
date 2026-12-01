@@ -480,13 +480,63 @@ ${finalBlock("Hola SEV Creativo, vi " + p.name + " y quiero algo similar")}`;
 
 
 const TEAM = [
-  { slug: "jefrie-barreda", name: "Jefrie Barreda", role: "Cofundador · Desarrollo, apps y video", img: "/img/equipo/jefrie-barreda.webp", w: 720, h: 688, bg: "yellow",
-    bio: "Jefrie Barreda es cofundador de SEV Creativo en Arequipa. Programa las webs, apps y sistemas del estudio, y graba y edita video para negocios. Junto a Nikole Paliza Yañez creó Wasi Aula, Patio, Noveno Escalón y todas las webs del portafolio.",
-    skills: ["Desarrollo web y apps", "Software a medida", "Video y edición", "SEO técnico"], sameAs: [] },
-  { slug: "nikole-paliza", name: "Nikole Paliza Yañez", role: "Cofundadora · Diseño, marketing y fotografía", img: "/img/equipo/nikole-paliza.webp", w: 719, h: 960, bg: "dark",
-    bio: "Nikole Paliza Yañez, conocida como “La Niky”, es cofundadora de SEV Creativo en Arequipa. Marketera, fotógrafa y creadora de contenido digital, lidera el diseño, las redes y la fotografía del estudio. Junto a Jefrie Barreda creó todos los proyectos del portafolio.",
-    skills: ["Marketing digital", "Fotografía", "Creación de contenido", "Diseño y marca"], sameAs: ["https://www.facebook.com/NikolePaliza"] },
+  { slug: "jefrie-barreda", name: "Jefrie Barreda", role: "Cofundador · Director creativo y marketing", img: "/img/equipo/jefrie-barreda.webp", w: 720, h: 688, bg: "yellow",
+    bio: "Jefrie Barreda es cofundador y director creativo de SEV Creativo en Arequipa. Comunicador y especialista en marketing, con experiencia liderando áreas de marketing, producción audiovisual, relaciones públicas, campañas en Meta Ads y diseño web. Creó la app Patio y plataformas SaaS como Wasi Aula.",
+    skills: ["Dirección creativa y marketing", "Campañas en Meta y TikTok Ads", "Fotografía y producción de video", "Diseño web, apps y SaaS", "Relaciones públicas", "Automatizaciones con n8n y Zapier"],
+    exp: [
+      ["2026 – hoy", "SEV Creativo", "Cofundador y director creativo"],
+      ["", "Real Company (inmobiliaria)", "Jefe del área de marketing"],
+      ["2022 – 2024", "Tesis Great", "Coordinador del área de marketing"],
+      ["2021 – 2022", "Shop Creativo", "Director creativo"],
+      ["2019 – 2020", "GMD Aceros Inox", "Asistente de marketing"],
+      ["2018", "Óptica Muñoz · Grupo Dauron", "Auxiliar de marketing"],
+      ["2017 – 2018", "Panamericana TV", "Fotógrafo y productor del programa \"De Todo un Poco\""],
+    ],
+    clients: ["Gramsac (campañas para WOW y Bitel)", "Experta Grupo Inmobiliario", "Hotel Wayki", "Punto Azul", "Mi Piaci", "Microdata", "Sinalgia Consultorio Médico", "Rusmita Importadora", "Fruti Fruti", "Criollísimo Sabe a Perú", "Proyeczaa"],
+    tools: ["Photoshop", "Illustrator", "Premiere Pro", "After Effects", "Lightroom", "Audition", "Figma", "WordPress", "Meta Business Suite", "TikTok Business", "n8n", "Zapier", "Claude Code"],
+    edu: [],
+    langs: ["Español (nativo)", "Francés (intermedio)", "Inglés (básico)"],
+    sameAs: [] },
+  { slug: "nikole-paliza", name: "Nikole Paliza Yañez", role: "Cofundadora · Marketing, diseño y audiovisual", img: "/img/equipo/nikole-paliza.webp", w: 719, h: 960, bg: "dark",
+    bio: "Nikole Paliza Yañez es cofundadora de SEV Creativo en Arequipa. Profesional de marketing y publicidad multimedia con más de 4 años creando marcas, campañas y contenidos. Integra estrategia, diseño, producción audiovisual y tecnología para convertir objetivos comerciales en experiencias digitales claras y medibles.",
+    skills: ["Estrategia de marketing", "Meta Ads y segmentación", "Social media y relaciones públicas", "Diseño gráfico", "Producción audiovisual", "Diseño y desarrollo web"],
+    exp: [
+      ["Actual", "SEV Creativo · LeadGen · Mi Piaci", "Marketing, diseño, audiovisual y captación digital"],
+      ["", "GHERCOR", "Encargada del área de marketing: sitio web en código y Meta Ads"],
+      ["", "Estancia Andina", "Estrategia y desarrollo digital de un proyecto turístico en Quiscos"],
+      ["", "Minera Drilling", "Asistente de marketing y administración"],
+      ["", "Universal TV Arequipa", "Gestión audiovisual y marketing"],
+      ["", "Premium Automotriz", "Community manager, social media y relaciones públicas"],
+      ["", "GMD Aceros Inox", "Community manager y contenido digital"],
+      ["", "Conresa Tours", "Social media y relaciones públicas en hotelería y turismo"],
+    ],
+    clients: [],
+    tools: ["Photoshop", "Illustrator", "Premiere Pro", "After Effects", "Lightroom", "Audition", "Meta Business Suite", "TikTok Business", "Zapier"],
+    edu: [["2018 – 2021", "Cibertec", "Marketing"], ["2015 – 2017", "Universidad Nacional de San Agustín (UNSA)", "Ciencias de la Comunicación"], ["2014 – 2015", "Universidad La Salle", "Artes Escénicas"]],
+    langs: ["Español (nativo)", "Inglés"],
+    sameAs: ["https://www.facebook.com/NikolePaliza"] },
 ];
+
+function cvBlock(m) {
+  const li = (arr) => arr.map(([y, org, role]) => `<li class="cv-item"><span class="cv-y">${y || "&nbsp;"}</span><div><b>${org}</b><span>${role}</span></div></li>`).join("");
+  return `<section class="section tight" aria-label="Currículum de ${m.name}">
+  <div class="wrap cv">
+    <div class="panel reveal">
+      <span class="label">Experiencia</span>
+      <h3>Trayectoria de ${m.name.split(" ")[0]}</h3>
+      <ul class="cv-list">${li(m.exp)}</ul>
+      ${m.clients.length ? `<p class="cv-note"><strong>Clientes y marcas:</strong> ${m.clients.join(" · ")}.</p>` : ""}
+    </div>
+    <div class="panel reveal">
+      ${m.edu.length ? `<span class="label">Formación</span><ul class="cv-list">${li(m.edu)}</ul>` : ""}
+      <span class="label" style="display:block;margin-top:${m.edu.length ? "28px" : "0"}">Herramientas</span>
+      <div class="tags" style="margin-top:14px">${m.tools.map((t) => `<span class="tag">${t}</span>`).join("")}</div>
+      <span class="label" style="display:block;margin-top:28px">Idiomas</span>
+      <p style="margin-top:10px">${m.langs.join(" · ")}</p>
+    </div>
+  </div>
+</section>`;
+}
 
 function teamPage() {
   const c = crumbs([{ name: "Inicio", href: "/" }, { name: "Equipo", href: "/equipo/" }]);
@@ -496,7 +546,7 @@ function teamPage() {
     ${c.html}
     <span class="eyebrow rise">Equipo · SEV Creativo</span>
     <h1 class="rise" style="animation-delay:.08s">Jefrie Barreda <span class="soft">y Nikole Paliza Yañez.</span></h1>
-    <p class="lead rise" style="animation-delay:.16s">Los fundadores de SEV Creativo, el estudio creativo de Arequipa detrás de Wasi Aula, Patio, Noveno Escalón y las webs de nuestros clientes.</p>
+    <p class="lead rise" style="animation-delay:.16s">Los fundadores de SEV Creativo, el estudio creativo de Arequipa detrás de Wasi Aula, Patio, Noveno Escalón y las webs de nuestros clientes. Conoce su trayectoria.</p>
   </div>
 </section>
 ${TEAM.map((m, i) => `<section class="section${i ? " tight" : ""}" id="${m.slug}" aria-labelledby="t-${m.slug}">
@@ -512,12 +562,13 @@ ${TEAM.map((m, i) => `<section class="section${i ? " tight" : ""}" id="${m.slug}
       ${m.sameAs.length ? `<p style="margin-top:22px"><a class="pill pill-ghost" href="${m.sameAs[0]}" target="_blank" rel="noopener me">Ver su perfil <span class="arrow" aria-hidden="true">↗</span></a></p>` : ""}
     </div>
   </div>
-</section>`).join("\n")}
+</section>
+${cvBlock(m)}`).join("\n")}
 ${relatedBlock(["blog/como-elegir-agencia-de-marketing-en-arequipa", "fotografia-y-video-arequipa", "paginas-web-arequipa"], "Conoce lo que hacemos")}
 ${finalBlock("Hola Jefrie y Nikole, quiero cotizar con SEV Creativo")}`;
-  const people = TEAM.map((m) => ({ "@type": "Person", "@id": `${SITE}/equipo/#${m.slug}`, name: m.name, jobTitle: m.role.split(" · ")[0], description: m.bio, image: SITE + m.img, url: `${SITE}/equipo/#${m.slug}`, worksFor: { "@id": `${SITE}/#negocio` }, knowsAbout: m.skills, homeLocation: { "@type": "City", name: "Arequipa" }, ...(m.sameAs.length ? { sameAs: m.sameAs } : {}) }));
+  const people = TEAM.map((m) => ({ "@type": "Person", "@id": `${SITE}/equipo/#${m.slug}`, name: m.name, jobTitle: m.role.split(" · ")[0], description: m.bio, image: SITE + m.img, url: `${SITE}/equipo/#${m.slug}`, worksFor: { "@id": `${SITE}/#negocio` }, knowsAbout: [...m.skills, ...m.tools], knowsLanguage: m.langs.map((l) => l.split(" (")[0]), homeLocation: { "@type": "City", name: "Arequipa" }, ...(m.edu.length ? { alumniOf: m.edu.map(([, org]) => ({ "@type": "EducationalOrganization", name: org })) } : {}), ...(m.sameAs.length ? { sameAs: m.sameAs } : {}) }));
   const schema = [business, c.schema, { "@type": "AboutPage", name: "Equipo de SEV Creativo", url: `${SITE}/equipo/`, mainEntity: people }, ...people];
-  return layout({ slug: "equipo", title: "Jefrie Barreda y Nikole Paliza Yañez | SEV Creativo", description: "Conoce a Jefrie Barreda y Nikole Paliza Yañez, fundadores de SEV Creativo en Arequipa: desarrollo, diseño, marketing, fotografía y video.", active: "equipo", schema, body, image: "/img/equipo/nikole-paliza.webp" });
+  return layout({ slug: "equipo", title: "Jefrie Barreda y Nikole Paliza Yañez | SEV Creativo", description: "Trayectoria de Jefrie Barreda y Nikole Paliza Yañez, fundadores de SEV Creativo en Arequipa: marketing, diseño web, apps, fotografía y video.", active: "equipo", schema, body, image: "/img/equipo/nikole-paliza.webp" });
 }
 
 function write(slug, html) {
