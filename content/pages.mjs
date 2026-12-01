@@ -8,6 +8,21 @@ export const GA_ID = "";
 export const services = [
   {
     slug: "paginas-web-arequipa",
+    extra: `
+<h2>Diseño de páginas web en Arequipa, hecho por un equipo de Arequipa</h2>
+<p>SEV Creativo es un estudio de <strong>diseño de páginas web en Arequipa</strong> fundado por Jefrie Barreda y Nikole Paliza Yañez. Diseñamos, programamos y publicamos webs para negocios de toda la ciudad: Cercado, Cayma, Yanahuara, Cerro Colorado, José Luis Bustamante y Rivero, Paucarpata, Sachaca y Mariano Melgar. Nos reunimos contigo en persona si lo prefieres, o avanzamos todo por WhatsApp.</p>
+<h3>Por qué elegir un estudio local</h3>
+<ul>
+<li><strong>Conocemos a tus clientes:</strong> sabemos cómo buscan en Arequipa y qué esperan ver en una web.</li>
+<li><strong>SEO local:</strong> configuramos tu web y tu perfil de Google Maps para búsquedas como "restaurante en Yanahuara" o "abogado en Arequipa".</li>
+<li><strong>Trabajos reales:</strong> hicimos Wasi Aula, Patio, Viajes Angel, Quattro, Oftalmo Vittes y más. Puedes abrirlos en <a href="/proyectos/">proyectos</a>.</li>
+<li><strong>Precio claro:</strong> páginas web desde S/ 270, con la maqueta antes de avanzar.</li>
+</ul>
+<h3>Tipos de páginas web que hacemos en Arequipa</h3>
+<p>Landing pages para campañas, webs corporativas para empresas, catálogos con pedidos por WhatsApp, <a href="/tienda-online-arequipa/">tiendas online</a> y webs por rubro: <a href="/paginas-web-para-restaurantes/">restaurantes</a>, <a href="/paginas-web-para-inmobiliarias/">inmobiliarias</a>, <a href="/paginas-web-para-clinicas/">clínicas</a> y <a href="/software-para-colegios/">colegios</a>.</p>
+<h3>Qué hace que una web aparezca primero en Google</h3>
+<p>Una web rápida, adaptada a celular, con títulos claros, contenido útil sobre tu servicio y tu zona, datos estructurados de negocio local y un perfil de Google Maps completo con reseñas reales. Todo eso lo dejamos configurado al entregar tu página. Lee más en nuestra guía <a href="/blog/como-aparecer-en-google-maps/">cómo aparecer en Google Maps</a> o revisa <a href="/blog/cuanto-cuesta-una-pagina-web-en-arequipa/">cuánto cuesta una página web en Arequipa</a>.</p>
+`,
     showcase: "viajes-angel",
     nav: "servicios",
     title: "Diseño de Páginas Web en Arequipa desde S/ 270 | SEV",
@@ -35,6 +50,9 @@ export const services = [
       ["¿El dominio y el hosting están incluidos?", "Te asesoramos para elegir y registrar tu dominio (.pe o .com). Te explicamos el costo anual del dominio y del alojamiento antes de cotizar, para que no haya sorpresas."],
       ["¿En cuánto tiempo está lista?", "Una web sencilla suele estar lista en una a dos semanas desde que nos envías tus textos y fotos."],
       ["¿Puedo cambiar el contenido después?", "Sí. Te enseñamos a editar textos, fotos y precios, y si prefieres lo hacemos por ti."],
+      ["¿Atienden en todo Arequipa?", "Sí. Trabajamos con negocios de Cercado, Cayma, Yanahuara, Cerro Colorado, Bustamante y Rivero, Paucarpata y todo Arequipa, en persona o por WhatsApp. También atendemos al resto del Perú."],
+      ["¿Mi web aparecerá en Google Maps?", "Te ayudamos a crear u optimizar tu Perfil de Empresa en Google y lo conectamos con tu web, que es lo que más ayuda en búsquedas locales."],
+      ["¿Quién hace mi página web?", "Jefrie Barreda y Nikole Paliza Yañez, los fundadores de SEV Creativo. Hablas directo con ellos durante todo el proyecto."],
     ],
     related: ["tienda-online-arequipa", "paginas-web-para-restaurantes", "blog/cuanto-cuesta-una-pagina-web-en-arequipa"],
   },

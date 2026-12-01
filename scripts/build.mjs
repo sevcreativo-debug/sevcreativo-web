@@ -245,6 +245,7 @@ function offerPage(p) {
   </div>
 </section>
 
+${p.extra ? `<section class="section tight"><div class="wrap"><article class="prose reveal" style="max-width:860px">${p.extra}</article></div></section>` : ""}
 ${p.showcase ? showcaseBlock(projBySlug[p.showcase]) : ""}
 ${f.html}
 ${relatedBlock(p.related)}
@@ -479,11 +480,11 @@ ${finalBlock("Hola SEV Creativo, vi " + p.name + " y quiero algo similar")}`;
 
 
 const TEAM = [
-  { slug: "jefrie-barreda", name: "Jefrie Barreda Varón", role: "Cofundador · Desarrollo, apps y video", img: "/img/equipo/jefrie-barreda.webp", w: 720, h: 688, bg: "yellow",
-    bio: "Jefrie Barreda Varón es cofundador de SEV Creativo en Arequipa. Programa las webs, apps y sistemas del estudio, y graba y edita video para negocios. Junto a Nikole Paliza Yañez creó Wasi Aula, Patio, Noveno Escalón y todas las webs del portafolio.",
+  { slug: "jefrie-barreda", name: "Jefrie Barreda", role: "Cofundador · Desarrollo, apps y video", img: "/img/equipo/jefrie-barreda.webp", w: 720, h: 688, bg: "yellow",
+    bio: "Jefrie Barreda es cofundador de SEV Creativo en Arequipa. Programa las webs, apps y sistemas del estudio, y graba y edita video para negocios. Junto a Nikole Paliza Yañez creó Wasi Aula, Patio, Noveno Escalón y todas las webs del portafolio.",
     skills: ["Desarrollo web y apps", "Software a medida", "Video y edición", "SEO técnico"], sameAs: [] },
   { slug: "nikole-paliza", name: "Nikole Paliza Yañez", role: "Cofundadora · Diseño, marketing y fotografía", img: "/img/equipo/nikole-paliza.webp", w: 719, h: 960, bg: "dark",
-    bio: "Nikole Paliza Yañez, conocida como “La Niky”, es cofundadora de SEV Creativo en Arequipa. Marketera, fotógrafa y creadora de contenido digital, lidera el diseño, las redes y la fotografía del estudio. Junto a Jefrie Barreda Varón creó todos los proyectos del portafolio.",
+    bio: "Nikole Paliza Yañez, conocida como “La Niky”, es cofundadora de SEV Creativo en Arequipa. Marketera, fotógrafa y creadora de contenido digital, lidera el diseño, las redes y la fotografía del estudio. Junto a Jefrie Barreda creó todos los proyectos del portafolio.",
     skills: ["Marketing digital", "Fotografía", "Creación de contenido", "Diseño y marca"], sameAs: ["https://www.facebook.com/NikolePaliza"] },
 ];
 
@@ -494,7 +495,7 @@ function teamPage() {
   <div class="wrap">
     ${c.html}
     <span class="eyebrow rise">Equipo · SEV Creativo</span>
-    <h1 class="rise" style="animation-delay:.08s">Jefrie Barreda Varón <span class="soft">y Nikole Paliza Yañez.</span></h1>
+    <h1 class="rise" style="animation-delay:.08s">Jefrie Barreda <span class="soft">y Nikole Paliza Yañez.</span></h1>
     <p class="lead rise" style="animation-delay:.16s">Los fundadores de SEV Creativo, el estudio creativo de Arequipa detrás de Wasi Aula, Patio, Noveno Escalón y las webs de nuestros clientes.</p>
   </div>
 </section>
@@ -516,7 +517,7 @@ ${relatedBlock(["blog/como-elegir-agencia-de-marketing-en-arequipa", "fotografia
 ${finalBlock("Hola Jefrie y Nikole, quiero cotizar con SEV Creativo")}`;
   const people = TEAM.map((m) => ({ "@type": "Person", "@id": `${SITE}/equipo/#${m.slug}`, name: m.name, jobTitle: m.role.split(" · ")[0], description: m.bio, image: SITE + m.img, url: `${SITE}/equipo/#${m.slug}`, worksFor: { "@id": `${SITE}/#negocio` }, knowsAbout: m.skills, homeLocation: { "@type": "City", name: "Arequipa" }, ...(m.sameAs.length ? { sameAs: m.sameAs } : {}) }));
   const schema = [business, c.schema, { "@type": "AboutPage", name: "Equipo de SEV Creativo", url: `${SITE}/equipo/`, mainEntity: people }, ...people];
-  return layout({ slug: "equipo", title: "Jefrie Barreda Varón y Nikole Paliza Yañez | SEV Creativo", description: "Conoce a Jefrie Barreda Varón y Nikole Paliza Yañez, fundadores de SEV Creativo en Arequipa: desarrollo, diseño, marketing, fotografía y video.", active: "equipo", schema, body, image: "/img/equipo/nikole-paliza.webp" });
+  return layout({ slug: "equipo", title: "Jefrie Barreda y Nikole Paliza Yañez | SEV Creativo", description: "Conoce a Jefrie Barreda y Nikole Paliza Yañez, fundadores de SEV Creativo en Arequipa: desarrollo, diseño, marketing, fotografía y video.", active: "equipo", schema, body, image: "/img/equipo/nikole-paliza.webp" });
 }
 
 function write(slug, html) {
