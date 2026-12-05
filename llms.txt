@@ -16,6 +16,18 @@
 - [Noveno Escalón](https://sevcrm.nom.pe/proyectos/noveno-escalon/): simulacros para el nombramiento docente.
 - [Todos los proyectos](https://sevcrm.nom.pe/proyectos/)
 
+## Clientes (webs hechas por SEV Creativo)
+- [Oftalmo Vittes](https://oftalmovittes.com.pe/cataratas.html): web de clínica oftalmológica en Huancayo.
+- [Quattro Restaurante](https://quattrorestaurante.com/): web bilingüe de restaurante con carta y reservas.
+- [Multiservicios Qampac](https://multiserviciosqampaq.com/): tienda online con carrito y delivery.
+- [Viajes Angel](https://www.viajesangel.net.pe/): web de agencia de turismo.
+- [Romerito Construcciones](https://www.romeritoconstruccion.net.pe/): web de casas prefabricadas con configurador.
+- [Industrias Zavala Inox](https://www.zavalainox.net.pe/): web industrial con catálogo.
+- [More Z Industrial](https://morezindustrial.com/): catálogo de uniformes industriales.
+- [Mantaro](https://mantaro.net.pe/): web de marca de fragancias.
+- [Florería Chabelita](https://floreria-lovat.vercel.app/): catálogo de flores con pedidos por WhatsApp.
+- [SR&V Estudio Contable](https://chic-phoenix-34497b.netlify.app/): web de estudio contable en Arequipa.
+
 ## Guías
 - [Blog](https://sevcrm.nom.pe/blog/)
 

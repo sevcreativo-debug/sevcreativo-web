@@ -576,6 +576,24 @@
     .hero-meta { gap: 20px; }
     .chat { width: 220px; }
   }
+  .clients { padding: 64px 0 8px; }
+  .clients-t { font-size: 13px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); text-align: center; margin-bottom: 30px; }
+  .clients-t b { color: var(--white); font-weight: 600; }
+  .clients-row { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+  .clients-track { display: flex; width: max-content; animation: clients-move 48s linear infinite; }
+  .clients-row:hover .clients-track, .clients-row:focus-within .clients-track { animation-play-state: paused; }
+  .clients-list { display: flex; align-items: center; gap: 64px; padding-right: 64px; list-style: none; }
+  .clients-list a { display: flex; align-items: center; height: 56px; }
+  .clients-list img { display: block; max-height: 48px; max-width: 150px; width: auto; height: auto; opacity: .55; transition: opacity .3s; }
+  .clients-list a:hover img, .clients-list a:focus-visible img { opacity: 1; }
+  @keyframes clients-move { to { transform: translateX(-50%); } }
+  @media (max-width: 760px) { .clients { padding-top: 48px; } .clients-list { gap: 44px; padding-right: 44px; } .clients-list img { max-height: 40px; max-width: 120px; } }
+  @media (prefers-reduced-motion: reduce) {
+    .clients-row { -webkit-mask-image: none; mask-image: none; }
+    .clients-track { animation: none; width: auto; }
+    .clients-list { flex-wrap: wrap; justify-content: center; gap: 32px 48px; padding: 0 20px; }
+    .clients-list[aria-hidden] { display: none; }
+  }
 </style>
 <link rel="stylesheet" href="/assets/motion.css">
 </head>
@@ -657,6 +675,48 @@
       <span class="tbadge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a8 8 0 00-8 8c0 6 8 12 8 12s8-6 8-12a8 8 0 00-8-8zm0 11a3 3 0 110-6 3 3 0 010 6z"/></svg>Equipo en Arequipa</span>
     </div>
   </div>
+
+  <!-- CLIENTES:start -->
+  <section class="clients" aria-labelledby="t-clientes">
+    <div class="wrap">
+      <h2 id="t-clientes" class="clients-t">Empresas que ya confiaron en <b>SEV Creativo</b></h2>
+    </div>
+    <div class="clients-row">
+      <div class="clients-track">
+        <ul class="clients-list">
+          <li><a href="/proyectos/wasi-aula/" title="Wasi Aula"><img src="/img/clientes/wasi-aula.webp" alt="Logo de Wasi Aula, cliente de SEV Creativo" width="231" height="110" loading="lazy" decoding="async"></a></li>
+          <li><a href="/proyectos/patio/" title="Patio"><img src="/img/clientes/patio.webp" alt="Logo de Patio, cliente de SEV Creativo" width="202" height="110" loading="lazy" decoding="async"></a></li>
+          <li><a href="/proyectos/noveno-escalon/" title="Noveno Escalón"><img src="/img/clientes/noveno-escalon.webp" alt="Logo de Noveno Escalón, cliente de SEV Creativo" width="276" height="110" loading="lazy" decoding="async"></a></li>
+          <li><a href="https://oftalmovittes.com.pe/cataratas.html" target="_blank" rel="noopener" title="Oftalmo Vittes"><img src="/img/clientes/oftalmo-vittes.webp" alt="Logo de Oftalmo Vittes, cliente de SEV Creativo" width="251" height="110" loading="lazy" decoding="async"></a></li>
+          <li><a href="https://www.viajesangel.net.pe/" target="_blank" rel="noopener" title="Viajes Angel"><img src="/img/clientes/viajes-angel.webp" alt="Logo de Viajes Angel, cliente de SEV Creativo" width="320" height="53" loading="lazy" decoding="async"></a></li>
+          <li><a href="https://www.romeritoconstruccion.net.pe/" target="_blank" rel="noopener" title="Romerito Construcciones"><img src="/img/clientes/romerito.webp" alt="Logo de Romerito Construcciones, cliente de SEV Creativo" width="264" height="110" loading="lazy" decoding="async"></a></li>
+          <li><a href="https://www.zavalainox.net.pe/" target="_blank" rel="noopener" title="Industrias Zavala Inox"><img src="/img/clientes/zavala-inox.webp" alt="Logo de Industrias Zavala Inox, cliente de SEV Creativo" width="170" height="110" loading="lazy" decoding="async"></a></li>
+          <li><a href="https://morezindustrial.com/" target="_blank" rel="noopener" title="More Z Industrial"><img src="/img/clientes/more-z-industrial.webp" alt="Logo de More Z Industrial, cliente de SEV Creativo" width="99" height="110" loading="lazy" decoding="async"></a></li>
+          <li><a href="https://quattrorestaurante.com/" target="_blank" rel="noopener" title="Quattro Restaurante"><img src="/img/clientes/quattro.webp" alt="Logo de Quattro Restaurante, cliente de SEV Creativo" width="97" height="110" loading="lazy" decoding="async"></a></li>
+          <li><a href="https://multiserviciosqampaq.com/" target="_blank" rel="noopener" title="Multiservicios Qampac"><img src="/img/clientes/qampac.webp" alt="Logo de Multiservicios Qampac, cliente de SEV Creativo" width="320" height="79" loading="lazy" decoding="async"></a></li>
+          <li><a href="https://mantaro.net.pe/" target="_blank" rel="noopener" title="Mantaro"><img src="/img/clientes/mantaro.webp" alt="Logo de Mantaro, cliente de SEV Creativo" width="320" height="36" loading="lazy" decoding="async"></a></li>
+          <li><a href="https://floreria-lovat.vercel.app/" target="_blank" rel="noopener" title="Florería Chabelita"><img src="/img/clientes/floreria-chabelita.webp" alt="Logo de Florería Chabelita, cliente de SEV Creativo" width="302" height="109" loading="lazy" decoding="async"></a></li>
+          <li><a href="https://chic-phoenix-34497b.netlify.app/" target="_blank" rel="noopener" title="SR&amp;V Estudio Contable"><img src="/img/clientes/srv-contable.webp" alt="Logo de SR&amp;V Estudio Contable, cliente de SEV Creativo" width="100" height="110" loading="lazy" decoding="async"></a></li>
+        </ul>
+        <ul class="clients-list" aria-hidden="true">
+          <li><a href="/proyectos/wasi-aula/" tabindex="-1" title="Wasi Aula"><img src="/img/clientes/wasi-aula.webp" alt="" width="231" height="110" loading="lazy" decoding="async"></a></li>
+          <li><a href="/proyectos/patio/" tabindex="-1" title="Patio"><img src="/img/clientes/patio.webp" alt="" width="202" height="110" loading="lazy" decoding="async"></a></li>
+          <li><a href="/proyectos/noveno-escalon/" tabindex="-1" title="Noveno Escalón"><img src="/img/clientes/noveno-escalon.webp" alt="" width="276" height="110" loading="lazy" decoding="async"></a></li>
+          <li><a href="https://oftalmovittes.com.pe/cataratas.html" target="_blank" rel="noopener" tabindex="-1" title="Oftalmo Vittes"><img src="/img/clientes/oftalmo-vittes.webp" alt="" width="251" height="110" loading="lazy" decoding="async"></a></li>
+          <li><a href="https://www.viajesangel.net.pe/" target="_blank" rel="noopener" tabindex="-1" title="Viajes Angel"><img src="/img/clientes/viajes-angel.webp" alt="" width="320" height="53" loading="lazy" decoding="async"></a></li>
+          <li><a href="https://www.romeritoconstruccion.net.pe/" target="_blank" rel="noopener" tabindex="-1" title="Romerito Construcciones"><img src="/img/clientes/romerito.webp" alt="" width="264" height="110" loading="lazy" decoding="async"></a></li>
+          <li><a href="https://www.zavalainox.net.pe/" target="_blank" rel="noopener" tabindex="-1" title="Industrias Zavala Inox"><img src="/img/clientes/zavala-inox.webp" alt="" width="170" height="110" loading="lazy" decoding="async"></a></li>
+          <li><a href="https://morezindustrial.com/" target="_blank" rel="noopener" tabindex="-1" title="More Z Industrial"><img src="/img/clientes/more-z-industrial.webp" alt="" width="99" height="110" loading="lazy" decoding="async"></a></li>
+          <li><a href="https://quattrorestaurante.com/" target="_blank" rel="noopener" tabindex="-1" title="Quattro Restaurante"><img src="/img/clientes/quattro.webp" alt="" width="97" height="110" loading="lazy" decoding="async"></a></li>
+          <li><a href="https://multiserviciosqampaq.com/" target="_blank" rel="noopener" tabindex="-1" title="Multiservicios Qampac"><img src="/img/clientes/qampac.webp" alt="" width="320" height="79" loading="lazy" decoding="async"></a></li>
+          <li><a href="https://mantaro.net.pe/" target="_blank" rel="noopener" tabindex="-1" title="Mantaro"><img src="/img/clientes/mantaro.webp" alt="" width="320" height="36" loading="lazy" decoding="async"></a></li>
+          <li><a href="https://floreria-lovat.vercel.app/" target="_blank" rel="noopener" tabindex="-1" title="Florería Chabelita"><img src="/img/clientes/floreria-chabelita.webp" alt="" width="302" height="109" loading="lazy" decoding="async"></a></li>
+          <li><a href="https://chic-phoenix-34497b.netlify.app/" target="_blank" rel="noopener" tabindex="-1" title="SR&amp;V Estudio Contable"><img src="/img/clientes/srv-contable.webp" alt="" width="100" height="110" loading="lazy" decoding="async"></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <!-- CLIENTES:end -->
 
   <section class="section" aria-labelledby="t-problemas">
     <div class="wrap">
