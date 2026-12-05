@@ -3,7 +3,7 @@
 export const WA = "51900639292";
 
 // ID de medición de Google Analytics 4 (formato G-XXXXXXXXXX). Vacío = sin Analytics.
-export const GA_ID = "";
+export const GA_ID = "G-YZKVQJ8F29";
 
 export const services = [
   {
