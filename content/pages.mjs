@@ -86,7 +86,89 @@ export const services = [
       ["¿Se publica en Play Store y App Store?", "Podemos ayudarte a publicarla. Las tiendas cobran sus propias cuentas de desarrollador, y te explicamos ese costo antes de empezar."],
       ["¿Necesito una app o me basta una web?", "Si tus clientes solo necesitan informarse y escribirte, una web basta. Si van a usarla seguido (pedir, reservar, consultar), una app tiene más sentido. Te ayudamos a decidir."],
     ],
-    related: ["software-a-medida-arequipa", "software-para-colegios", "blog/pagina-web-o-solo-redes-sociales"],
+    related: ["desarrollo-de-aplicaciones-web-arequipa", "software-a-medida-arequipa", "software-para-colegios"],
+  },
+  {
+    slug: "desarrollo-de-aplicaciones-web-arequipa",
+    extra: `
+<h2>Creación de aplicaciones web en Arequipa, con apps reales que puedes abrir hoy</h2>
+<p>En SEV Creativo hacemos <strong>desarrollo de aplicaciones web en Arequipa</strong> para empresas, colegios, emprendedores e instituciones. No te mostramos maquetas de ejemplo: las aplicaciones que creamos están en línea y tienen usuarios. Puedes entrar a <a href="/proyectos/wasi-aula/">Wasi Aula</a>, <a href="/proyectos/patio/">Patio</a> o <a href="/proyectos/noveno-escalon/">Noveno Escalón</a> antes de hablar con nosotros y ver cómo trabajamos.</p>
+
+<h2>Qué es una aplicación web y cuándo te conviene</h2>
+<p>Una aplicación web es un programa que se usa desde el navegador del celular o de la computadora, sin instalar nada desde una tienda. A diferencia de una página web informativa, una aplicación <strong>hace cosas</strong>: registra usuarios, guarda datos, calcula, cobra, envía avisos y muestra reportes. Si además se puede instalar en la pantalla del celular (PWA), se ve y se usa como una app.</p>
+<p>Te conviene una aplicación web cuando:</p>
+<ul>
+<li>Tus clientes o tu equipo van a entrar <strong>seguido</strong> para pedir, reservar, consultar o registrar algo.</li>
+<li>Hoy haces ese trabajo en <strong>Excel, cuadernos o grupos de WhatsApp</strong> y la información se pierde.</li>
+<li>Quieres <strong>cobrar una suscripción</strong> o vender un servicio digital (un SaaS).</li>
+<li>Necesitas que funcione en Android, iPhone y computadora <strong>con un solo desarrollo</strong>, sin pagar tres versiones.</li>
+</ul>
+<p>Si solo necesitas que te encuentren y te escriban, una <a href="/paginas-web-arequipa/">página web</a> es suficiente y más barata. Si tu app necesita cámara, GPS en segundo plano o estar en Play Store, mira nuestro servicio de <a href="/aplicaciones-moviles-arequipa/">apps móviles</a>. Te ayudamos a decidir sin cobrar.</p>
+
+<h2>Aplicaciones web que ya creamos en SEV Creativo</h2>
+<h3>Wasi Aula: aula virtual para colegios del Perú</h3>
+<p>Una plataforma SaaS con paneles para el colegio, los docentes y las familias: clases por unidades, tareas, exámenes en línea, notas, matrícula, pensiones y <strong>asistencia con tarjeta NFC</strong> que avisa a los padres cuando su hijo llega. Es una aplicación web instalable (PWA) con planes por alumno y un plan gratis hasta 100 alumnos. <a href="https://wasiaula.com/" target="_blank" rel="noopener">Abrir wasiaula.com</a>.</p>
+<h3>Patio: la app de eventos de Arequipa</h3>
+<p>Cartelera de qué hacer hoy en Arequipa: música, bares, clubs, cultura y comida, con <strong>mapa interactivo</strong> de la ciudad y <strong>entradas con código QR</strong> guardadas en el celular. Funciona como app desde el navegador, sin instalar nada. <a href="https://patio.net.pe/" target="_blank" rel="noopener">Abrir patio.net.pe</a>.</p>
+<h3>Noveno Escalón: simulacros para el nombramiento docente</h3>
+<p>Plataforma con <strong>cuentas de usuario, suscripciones</strong> y exámenes cronometrados con corrección automática y explicación de cada respuesta, para que los docentes practiquen desde cualquier dispositivo. <a href="https://www.novenoescalon.net.pe/" target="_blank" rel="noopener">Abrir novenoescalon.net.pe</a>.</p>
+<p>Además creamos webs y tiendas para empresas como Oftalmo Vittes, Quattro Restaurante, Multiservicios Qampac, Viajes Angel y Zavala Inox. Revisa todo en <a href="/proyectos/">proyectos</a>.</p>
+
+<h2>Tipos de aplicaciones web que desarrollamos</h2>
+<ul>
+<li><strong>Plataformas SaaS:</strong> productos digitales con planes y suscripciones, como Wasi Aula.</li>
+<li><strong>Sistemas de gestión:</strong> inventario, ventas, cotizaciones, asistencia y clientes. Lo vemos en <a href="/software-a-medida-arequipa/">software a medida</a>.</li>
+<li><strong>Portales de clientes:</strong> tus clientes entran con su cuenta para ver pedidos, pagos, citas o documentos.</li>
+<li><strong>Reservas y turnos:</strong> para clínicas, consultorios, canchas, salones y restaurantes.</li>
+<li><strong>Marketplaces y directorios:</strong> varios negocios en una sola app, como Patio.</li>
+<li><strong>Plataformas educativas:</strong> aulas virtuales, cursos, exámenes y certificados.</li>
+<li><strong>Tiendas y catálogos con carrito:</strong> ver <a href="/tienda-online-arequipa/">tienda online</a>.</li>
+</ul>
+
+<h2>Cuánto cuesta desarrollar una aplicación web en Arequipa</h2>
+<p>Con nosotros, una aplicación web con sus funciones principales y su panel de administración empieza <strong>desde S/ 800</strong>. El precio final depende de cuántos tipos de usuario hay, cuántas pantallas, si cobra en línea y si se conecta con otros sistemas. Por eso primero hacemos un diagnóstico gratis y luego te damos un <strong>presupuesto cerrado por etapas</strong>: empiezas con lo que más necesitas y lo amplías cuando ya funciona. Para tener una idea de precios en el mercado peruano, lee <a href="/blog/cuanto-cuesta-una-app-en-peru/">cuánto cuesta una app en Perú</a>.</p>
+
+<h2>Por qué elegir un equipo de desarrollo en Arequipa</h2>
+<ul>
+<li><strong>Hablas con quien la construye:</strong> Jefrie Barreda y Nikole Paliza Yañez, fundadores de SEV Creativo, te atienden durante todo el proyecto.</li>
+<li><strong>Nos reunimos en persona</strong> en Cercado, Cayma, Yanahuara, Cerro Colorado, José Luis Bustamante y Rivero, Paucarpata, Sachaca o donde estés, o avanzamos por WhatsApp. También trabajamos con todo el Perú.</li>
+<li><strong>Ves la maqueta antes de pagar el desarrollo</strong>, con las pantallas reales de tu aplicación.</li>
+<li><strong>El código y los datos son tuyos.</strong> La app queda en la nube con copias de seguridad y puedes exportar tu información.</li>
+<li><strong>Diseño y marketing en el mismo equipo:</strong> además de programar, hacemos fotos, videos y campañas para que tu app consiga usuarios.</li>
+</ul>
+`,
+    showcase: "wasi-aula",
+    nav: "servicios",
+    title: "Desarrollo de Aplicaciones Web en Arequipa | SEV Creativo",
+    description: "Desarrollo y creación de aplicaciones web en Arequipa desde S/ 800: plataformas, sistemas y apps reales como Wasi Aula y Patio. Ves la maqueta antes de pagar.",
+    short: "Aplicaciones web",
+    eyebrow: "Servicio · Aplicaciones web",
+    h1: 'Desarrollo de aplicaciones web <span class="soft">en Arequipa.</span>',
+    lead: "Creamos aplicaciones web que funcionan en celular y computadora: plataformas, sistemas, portales de clientes y apps con suscripción. Las nuestras ya están en línea y puedes probarlas.",
+    price: { from: "S/ 800", note: "Aplicación web con sus funciones principales y panel de administración." },
+    serviceType: "Desarrollo de aplicaciones web",
+    benefits: [
+      ["Una app, todos los dispositivos", "Funciona en Android, iPhone y computadora desde el navegador, y se puede instalar en la pantalla del celular."],
+      ["Apps reales, no promesas", "Wasi Aula, Patio y Noveno Escalón están en línea. Puedes usarlas antes de contratarnos."],
+      ["Crece contigo", "Empiezas con lo esencial y agregas módulos, pagos o usuarios cuando lo necesites."],
+    ],
+    includesTitle: "Qué incluye tu aplicación web",
+    includes: ["Diseño a medida de tu marca, con maqueta previa", "Registro e inicio de sesión de usuarios", "Panel de administración", "Roles y permisos (admin, equipo, cliente)", "Base de datos en la nube con copias de seguridad", "Instalable en el celular (PWA)", "Pagos en línea o suscripciones, si los necesitas", "Capacitación y soporte después de la entrega"],
+    types: [
+      ["Plataforma o SaaS", "Un producto digital con planes y usuarios, como Wasi Aula."],
+      ["Sistema para tu empresa", "Inventario, ventas, cotizaciones o asistencia en un solo lugar."],
+      ["Portal o app para clientes", "Reservas, pedidos, entradas con QR o seguimiento, como Patio."],
+    ],
+    faq: [
+      ["¿Cuánto cuesta crear una aplicación web en Arequipa?", "Con SEV Creativo, desde S/ 800 para una aplicación con sus funciones principales y panel de administración. Las plataformas con pagos, varios tipos de usuario o integraciones se cotizan después de un diagnóstico gratis, con presupuesto cerrado por etapas."],
+      ["¿Cuánto tiempo toma desarrollar una aplicación web?", "Una aplicación sencilla suele estar lista en tres a seis semanas. Una plataforma más grande se entrega por etapas, para que empieces a usar la primera versión cuanto antes."],
+      ["¿Qué diferencia hay entre una aplicación web y una app móvil?", "La aplicación web se usa desde el navegador y funciona en cualquier dispositivo con un solo desarrollo. La app móvil se descarga desde Play Store o App Store y puede usar más funciones del teléfono. Muchas veces una aplicación web instalable (PWA) es suficiente y más económica."],
+      ["¿Qué aplicaciones han desarrollado?", "Wasi Aula (aula virtual para colegios con asistencia NFC), Patio (app de eventos de Arequipa con entradas QR) y Noveno Escalón (simulacros para docentes con suscripción), además de webs y tiendas para clientes como Oftalmo Vittes, Quattro y Qampac."],
+      ["¿La aplicación y el código son míos?", "Sí. Al terminar te entregamos los accesos y tu información queda a tu nombre. Puedes exportar tus datos cuando quieras."],
+      ["¿Pueden cobrar pagos o suscripciones dentro de la app?", "Sí. Integramos pagos con tarjeta, Yape o transferencias, y planes de suscripción mensuales o anuales."],
+      ["¿Atienden fuera de Arequipa?", "Sí. Nuestro equipo está en Arequipa y trabajamos con empresas de todo el Perú por videollamada y WhatsApp."],
+    ],
+    related: ["aplicaciones-moviles-arequipa", "software-a-medida-arequipa", "blog/cuanto-cuesta-una-app-en-peru"],
   },
   {
     slug: "software-a-medida-arequipa",
@@ -118,7 +200,7 @@ export const services = [
       ["¿Dónde se guardan mis datos?", "En servidores en la nube con copias de seguridad. Tú eres dueño de tu información y puedes exportarla."],
       ["¿Funciona en el celular?", "Sí. Los sistemas son web y se adaptan a celular, tablet y computadora."],
     ],
-    related: ["aplicaciones-moviles-arequipa", "paginas-web-para-inmobiliarias", "software-para-colegios"],
+    related: ["desarrollo-de-aplicaciones-web-arequipa", "aplicaciones-moviles-arequipa", "paginas-web-para-inmobiliarias"],
   },
   {
     slug: "tienda-online-arequipa",
