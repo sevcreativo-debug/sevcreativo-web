@@ -1,0 +1,23 @@
+/* Paquetes de páginas web (#paquetes). Lo usan el inicio y las páginas con plans: true */
+.plans-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
+.plan { position: relative; display: flex; flex-direction: column; padding: 34px 30px 30px; border-radius: 32px; background: var(--charcoal, #171717); border: 1px solid var(--line, rgba(255,255,255,.08)); color: var(--white, #fff); }
+.plan.hot { background: var(--yellow, #FDE047); color: var(--onyx, #0A0A0A); border-color: transparent; border-radius: 80px 32px 32px 32px; }
+.plan-tag { align-self: flex-start; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 7px 13px; border-radius: 99px; background: rgba(255,255,255,.08); }
+.plan.hot .plan-tag { background: var(--onyx, #0A0A0A); color: var(--yellow, #FDE047); }
+.plan h3 { font-size: 24px; font-weight: 700; letter-spacing: -.03em; line-height: 1.1; margin: 18px 0 8px; }
+.plan-desc { font-size: 14.5px; line-height: 1.6; opacity: .72; }
+.plan-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin: 24px 0 6px; }
+.plan-price strong { font-size: 54px; font-weight: 700; letter-spacing: -.05em; line-height: 1; }
+.plan-price span { font-size: 14px; opacity: .7; }
+.plan-monthly { font-size: 15px; font-weight: 600; }
+.plan ul { list-style: none; display: grid; gap: 10px; margin: 22px 0 22px; padding: 0; font-size: 14.5px; }
+.plan li { display: flex; gap: 10px; align-items: flex-start; line-height: 1.45; }
+.plan li::before { content: ""; width: 18px; height: 18px; flex: none; margin-top: 1px; border-radius: 99px; background: var(--yellow, #FDE047) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230A0A0A' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/11px no-repeat; }
+.plan.hot li::before { background-color: var(--onyx, #0A0A0A); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FDE047' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E"); }
+.plan-note { font-size: 12.5px; line-height: 1.55; padding: 12px 14px; margin-bottom: 22px; border-radius: 16px; background: rgba(255,255,255,.05); opacity: .85; }
+.plan.hot .plan-note { background: rgba(10,10,10,.08); opacity: 1; }
+.plan .pill { margin-top: auto; justify-content: center; }
+.plan-more { display: block; margin-top: 14px; font-size: 13px; text-align: center; color: inherit; opacity: .7; text-decoration: underline; text-underline-offset: 3px; }
+.plan-more:hover { opacity: 1; }
+.plans-foot { margin-top: 22px; text-align: center; font-size: 14px; color: var(--mute, rgba(255,255,255,.62)); }
+@media (max-width: 1000px) { .plans-grid { grid-template-columns: 1fr; max-width: 540px; margin-inline: auto; } .plan.hot { border-radius: 56px 32px 32px 32px; } }

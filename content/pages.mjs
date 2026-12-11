@@ -5,6 +5,57 @@ export const WA = "51900639292";
 // ID de medición de Google Analytics 4 (formato G-XXXXXXXXXX). Vacío = sin Analytics.
 export const GA_ID = "G-YZKVQJ8F29";
 
+// Paquetes de páginas web. Se muestran en el inicio (#paquetes), en /paginas-web-arequipa/
+// y en /pagina-web-barata-con-hosting-y-dominio/. Edita aquí y ejecuta: node scripts/build.mjs
+export const PLANS = [
+  {
+    id: "express",
+    name: "Web Express",
+    tag: "Promoción",
+    hot: true,
+    price: "S/ 100",
+    priceLabel: "pago inicial",
+    monthly: "+ S/ 40 al mes de mantenimiento",
+    desc: "Tu página web lista en días, con hosting y dominio incluidos. Ideal para empezar a vender por internet gastando poco.",
+    features: ["Página web de una sección, adaptada a celular", "Hosting incluido", "Dominio propio incluido", "Certificado de seguridad (HTTPS)", "Botón de WhatsApp y ubicación en Google Maps", "Cambios de textos y fotos cada mes", "Soporte por WhatsApp"],
+    note: "El mantenimiento de S/ 40 al mes cubre hosting, dominio y soporte. Si el mantenimiento no se paga, la página web se suspende hasta ponerse al día.",
+    cta: "Quiero la web de S/ 100",
+    wa: "Hola SEV Creativo, quiero la página web de S/ 100 con hosting y dominio",
+    href: "/pagina-web-barata-con-hosting-y-dominio/",
+    more: "Ver detalle del plan",
+  },
+  {
+    id: "negocio",
+    name: "Web Negocio",
+    tag: "Pago único",
+    price: "S/ 300",
+    priceLabel: "pago único",
+    monthly: "Sin mensualidad",
+    desc: "Una página web a medida para tu negocio, sin pagos mensuales con nosotros. Ves la maqueta antes de avanzar.",
+    features: ["Diseño a medida de tu marca", "Adaptada a celular, tablet y computadora", "Botón de WhatsApp y formulario de contacto", "Ubicación en Google Maps", "SEO básico y registro en Google Search Console", "Certificado de seguridad (HTTPS)", "Te enseñamos a editarla"],
+    note: "El dominio y el hosting se pagan aparte cada año; te asesoramos y te decimos el costo exacto antes de empezar.",
+    cta: "Cotizar Web Negocio",
+    wa: "Hola SEV Creativo, quiero la página web de S/ 300",
+    href: "/paginas-web-arequipa/",
+    more: "Ver diseño de páginas web",
+  },
+  {
+    id: "pro",
+    name: "Web Profesional + Sistema",
+    tag: "Para empresas",
+    price: "S/ 800",
+    priceLabel: "pago único",
+    monthly: "Web + sistema de gestión",
+    desc: "Una página web profesional con un sistema para tu empresa: gestiona clientes, cotizaciones, pedidos o reservas desde un panel.",
+    features: ["Web profesional de varias secciones", "Sistema para empresas con panel de administración", "Usuarios con distintos permisos", "Reportes de tu negocio", "Adaptada a celular y computadora", "SEO básico y Google Search Console", "Capacitación para tu equipo"],
+    note: "Si tu sistema necesita más módulos o integraciones, te damos un presupuesto cerrado antes de empezar.",
+    cta: "Cotizar Web + Sistema",
+    wa: "Hola SEV Creativo, quiero la página web profesional con sistema de S/ 800",
+    href: "/software-a-medida-arequipa/",
+    more: "Ver software a medida",
+  },
+];
+
 export const services = [
   {
     slug: "paginas-web-arequipa",
@@ -16,22 +67,23 @@ export const services = [
 <li><strong>Conocemos a tus clientes:</strong> sabemos cómo buscan en Arequipa y qué esperan ver en una web.</li>
 <li><strong>SEO local:</strong> configuramos tu web y tu perfil de Google Maps para búsquedas como "restaurante en Yanahuara" o "abogado en Arequipa".</li>
 <li><strong>Trabajos reales:</strong> hicimos Wasi Aula, Patio, Viajes Angel, Quattro, Oftalmo Vittes y más. Puedes abrirlos en <a href="/proyectos/">proyectos</a>.</li>
-<li><strong>Precio claro:</strong> páginas web desde S/ 270, con la maqueta antes de avanzar.</li>
+<li><strong>Precio claro:</strong> tres paquetes de páginas web: <a href="/pagina-web-barata-con-hosting-y-dominio/">Web Express a S/ 100 con hosting y dominio</a>, Web Negocio a S/ 300 y Web Profesional con sistema a S/ 800.</li>
 </ul>
 <h3>Tipos de páginas web que hacemos en Arequipa</h3>
 <p>Landing pages para campañas, webs corporativas para empresas, catálogos con pedidos por WhatsApp, <a href="/tienda-online-arequipa/">tiendas online</a> y webs por rubro: <a href="/paginas-web-para-restaurantes/">restaurantes</a>, <a href="/paginas-web-para-inmobiliarias/">inmobiliarias</a>, <a href="/paginas-web-para-clinicas/">clínicas</a> y <a href="/software-para-colegios/">colegios</a>.</p>
 <h3>Qué hace que una web aparezca primero en Google</h3>
 <p>Una web rápida, adaptada a celular, con títulos claros, contenido útil sobre tu servicio y tu zona, datos estructurados de negocio local y un perfil de Google Maps completo con reseñas reales. Todo eso lo dejamos configurado al entregar tu página. Lee más en nuestra guía <a href="/blog/como-aparecer-en-google-maps/">cómo aparecer en Google Maps</a> o revisa <a href="/blog/cuanto-cuesta-una-pagina-web-en-arequipa/">cuánto cuesta una página web en Arequipa</a>.</p>
 `,
+    plans: true,
     showcase: "viajes-angel",
     nav: "servicios",
-    title: "Diseño de Páginas Web en Arequipa desde S/ 270 | SEV",
-    description: "Diseño de páginas web en Arequipa desde S/ 270: rápidas, adaptadas a celular, con botón de WhatsApp y listas para Google. Ves la maqueta antes de avanzar.",
+    title: "Diseño de Páginas Web en Arequipa desde S/ 100 | SEV",
+    description: "Diseño de páginas web en Arequipa: S/ 100 con hosting y dominio, S/ 300 pago único o S/ 800 con sistema para empresas. Adaptadas a celular y listas para Google.",
     short: "Páginas web",
     eyebrow: "Servicio · Páginas web",
     h1: 'Diseño de páginas web <span class="soft">en Arequipa.</span>',
     lead: "Webs rápidas, adaptadas a celular y preparadas para aparecer en Google, con botón de WhatsApp para que tus clientes te escriban en un clic.",
-    price: { from: "S/ 270", note: "Web de una página con WhatsApp, formulario y Google Maps." },
+    price: { from: "S/ 100", note: "Web Express con hosting y dominio (+ S/ 40 al mes). Web a medida desde S/ 300." },
     serviceType: "Diseño de páginas web",
     benefits: [
       ["Te encuentran en Google", "Cada página sale con títulos, descripciones y datos estructurados para que Google entienda qué haces y dónde estás."],
@@ -46,7 +98,7 @@ export const services = [
       ["Web catálogo", "Tus productos con fotos y precios, y pedido directo por WhatsApp."],
     ],
     faq: [
-      ["¿Cuánto cuesta una página web en Arequipa?", "Con nosotros, desde S/ 270 para una web de una página. Una web de varias secciones o con catálogo cuesta más; te damos el precio exacto antes de empezar."],
+      ["¿Cuánto cuesta una página web en Arequipa?", "Tenemos tres paquetes: Web Express a S/ 100 con hosting y dominio incluidos (más S/ 40 al mes de mantenimiento), Web Negocio a S/ 300 en un solo pago y Web Profesional con sistema para empresas a S/ 800. Te damos el precio exacto antes de empezar."],
       ["¿El dominio y el hosting están incluidos?", "Te asesoramos para elegir y registrar tu dominio (.pe o .com). Te explicamos el costo anual del dominio y del alojamiento antes de cotizar, para que no haya sorpresas."],
       ["¿En cuánto tiempo está lista?", "Una web sencilla suele estar lista en una a dos semanas desde que nos envías tus textos y fotos."],
       ["¿Puedo cambiar el contenido después?", "Sí. Te enseñamos a editar textos, fotos y precios, y si prefieres lo hacemos por ti."],
@@ -55,6 +107,82 @@ export const services = [
       ["¿Quién hace mi página web?", "Jefrie Barreda y Nikole Paliza Yañez, los fundadores de SEV Creativo. Hablas directo con ellos durante todo el proyecto."],
     ],
     related: ["tienda-online-arequipa", "paginas-web-para-restaurantes", "blog/cuanto-cuesta-una-pagina-web-en-arequipa"],
+  },
+  {
+    slug: "pagina-web-barata-con-hosting-y-dominio",
+    plans: true,
+    extra: `
+<h2>Página web barata con hosting y dominio incluidos</h2>
+<p>Si buscas una <strong>página web barata</strong> pero que se vea profesional, la <strong>Web Express de SEV Creativo</strong> cuesta <strong>S/ 100</strong> de pago inicial y <strong>S/ 40 al mes</strong> de mantenimiento. En ese precio ya están incluidos el <strong>hosting</strong>, el <strong>dominio</strong>, el certificado de seguridad y el soporte. No tienes que contratar nada por separado ni entender términos técnicos: nosotros la publicamos y la mantenemos funcionando.</p>
+
+<h2>Cuánto cuesta una página web económica con hosting y dominio</h2>
+<p>Una página web con hosting y dominio suele tener tres costos: el diseño, el dominio (cada año) y el alojamiento o hosting (cada mes o cada año). Muchas ofertas de "web barata" solo cobran el diseño y luego te piden pagar el dominio y el hosting por tu cuenta. Con la Web Express pagas un solo monto inicial y una mensualidad fija:</p>
+<table>
+<thead><tr><th>Concepto</th><th>Web Express</th></tr></thead>
+<tbody>
+<tr><td>Diseño y publicación de la web</td><td>S/ 100 (una vez)</td></tr>
+<tr><td>Hosting</td><td>Incluido en el mantenimiento</td></tr>
+<tr><td>Dominio propio</td><td>Incluido en el mantenimiento</td></tr>
+<tr><td>Certificado HTTPS y soporte</td><td>Incluido en el mantenimiento</td></tr>
+<tr><td>Mantenimiento mensual</td><td>S/ 40 al mes</td></tr>
+</tbody>
+</table>
+<p>Si prefieres pagar una sola vez y manejar tú el dominio y el hosting, elige la <a href="/paginas-web-arequipa/">Web Negocio de S/ 300</a>. Si además necesitas un sistema para tu empresa, mira la <a href="/software-a-medida-arequipa/">Web Profesional con sistema de S/ 800</a>.</p>
+
+<h2>Cómo funciona el mantenimiento de S/ 40 al mes</h2>
+<ul>
+<li><strong>Qué cubre:</strong> el hosting donde vive tu web, la renovación del dominio, el certificado de seguridad, cambios de textos y fotos cada mes y soporte por WhatsApp.</li>
+<li><strong>Cómo se paga:</strong> una vez al mes. Te indicamos los medios de pago al contratar.</li>
+<li><strong>Si no se paga:</strong> la página web se suspende y deja de verse en internet hasta que el mantenimiento se pone al día. Te lo decimos por escrito antes de empezar, para que no haya sorpresas.</li>
+</ul>
+<div class="callout">Una web barata solo sirve si se mantiene en línea. Por eso el plan incluye todo lo necesario para que tu página no se caiga ni se venza el dominio.</div>
+
+<h2>Barata, pero hecha por un estudio real</h2>
+<p>Que sea económica no significa que sea una plantilla abandonada. La Web Express la diseña el mismo equipo que creó <a href="/proyectos/wasi-aula/">Wasi Aula</a>, <a href="/proyectos/patio/">Patio</a> y las webs de Oftalmo Vittes, Quattro Restaurante, Viajes Angel y Multiservicios Qampac. Tu página sale:</p>
+<ul>
+<li>Adaptada a celular, que es desde donde te buscan la mayoría de clientes.</li>
+<li>Con botón de WhatsApp para que te escriban en un clic.</li>
+<li>Con tu ubicación en Google Maps y datos básicos para que Google la encuentre.</li>
+<li>Rápida y segura, con el candado HTTPS.</li>
+</ul>
+
+<h2>Web barata vs. páginas gratis</h2>
+<p>Los creadores de páginas gratis suelen mostrar publicidad de la plataforma, no te dan un dominio propio (tu web queda como <em>tunegocio.plataforma.com</em>) y tienes que armarla tú. Con la Web Express tienes tu propio dominio, sin anuncios de terceros, y nosotros hacemos el trabajo.</p>
+
+<h2>Para quién es la Web Express</h2>
+<p>Para emprendedores, tiendas de barrio, profesionales independientes, talleres, restaurantes, salones, consultorios y cualquier negocio de Arequipa o del Perú que necesita estar en internet <strong>ya</strong> y sin gastar mucho. Trabajamos en Cercado, Cayma, Yanahuara, Cerro Colorado, José Luis Bustamante y Rivero, Paucarpata y en cualquier ciudad del país por WhatsApp.</p>
+`,
+    nav: "servicios",
+    title: "Página Web Barata con Hosting y Dominio: S/ 100 | SEV",
+    description: "Página web barata a S/ 100 con hosting y dominio incluidos, y mantenimiento de S/ 40 al mes. Adaptada a celular, con WhatsApp. Arequipa y todo el Perú.",
+    short: "Web Express S/ 100",
+    eyebrow: "Promoción · Página web económica",
+    h1: 'Página web barata <span class="soft">con hosting y dominio: S/ 100.</span>',
+    lead: "Tu página web profesional por S/ 100 de pago inicial y S/ 40 al mes, con hosting, dominio, seguridad y soporte incluidos. Lista en días.",
+    price: { from: "S/ 100", note: "Pago inicial. Luego S/ 40 al mes de mantenimiento con hosting, dominio y soporte." },
+    serviceType: "Página web económica con hosting y dominio",
+    benefits: [
+      ["Todo incluido", "Hosting, dominio, certificado de seguridad y soporte en un solo pago mensual. No contratas nada por separado."],
+      ["Lista en días", "Nos envías tu logo, textos y fotos por WhatsApp y publicamos tu página en pocos días."],
+      ["Te encuentran y te escriben", "Adaptada a celular, con botón de WhatsApp y tu ubicación en Google Maps."],
+    ],
+    includesTitle: "Qué incluye la Web Express",
+    includes: ["Página web de una sección, adaptada a celular", "Hosting incluido", "Dominio propio incluido", "Certificado de seguridad (HTTPS)", "Botón de WhatsApp y Google Maps", "Cambios de textos y fotos cada mes", "Soporte por WhatsApp"],
+    types: [
+      ["Web Express · S/ 100", "Pago inicial + S/ 40 al mes con hosting y dominio incluidos."],
+      ["Web Negocio · S/ 300", "Pago único, web a medida. Dominio y hosting aparte."],
+      ["Web Profesional + Sistema · S/ 800", "Web profesional con sistema para tu empresa."],
+    ],
+    faq: [
+      ["¿Cuánto cuesta una página web barata con hosting y dominio?", "Con la Web Express de SEV Creativo pagas S/ 100 al inicio y S/ 40 al mes. El hosting, el dominio, el certificado de seguridad y el soporte están incluidos en el mantenimiento mensual."],
+      ["¿Qué pasa si no pago el mantenimiento mensual?", "La página web se suspende y deja de verse en internet hasta que el pago se pone al día."],
+      ["¿El dominio está incluido?", "Sí. El dominio propio de tu negocio está incluido mientras el mantenimiento esté al día."],
+      ["¿En cuánto tiempo está lista mi página web?", "Normalmente en pocos días desde que nos envías tu logo, textos y fotos."],
+      ["¿Puedo pedir cambios después?", "Sí. El mantenimiento incluye cambios de textos y fotos cada mes. Si necesitas secciones nuevas o funciones extra, te cotizamos aparte."],
+      ["¿Hacen páginas web baratas fuera de Arequipa?", "Sí. Estamos en Arequipa y hacemos páginas web económicas para negocios de Lima, Cusco, Puno, Tacna, Huancayo y todo el Perú por WhatsApp."],
+      ["¿Qué diferencia hay con la Web Negocio de S/ 300?", "La Web Negocio se paga una sola vez y es a medida, pero el dominio y el hosting los pagas aparte. La Web Express cuesta menos al inicio e incluye todo por S/ 40 al mes."],
+    ],
+    related: ["paginas-web-arequipa", "blog/cuanto-cuesta-una-pagina-web-en-arequipa", "tienda-online-arequipa"],
   },
   {
     slug: "aplicaciones-moviles-arequipa",
@@ -180,7 +308,7 @@ export const services = [
     eyebrow: "Servicio · Software a medida",
     h1: 'Software a medida <span class="soft">que ordena tu empresa.</span>',
     lead: "Sistemas web hechos para tu forma de trabajar: inventario, ventas, cotizaciones, asistencia o reportes, en un solo lugar y desde cualquier dispositivo.",
-    price: { from: "A medida", note: "Te damos un presupuesto cerrado después del diagnóstico." },
+    price: { from: "S/ 800", note: "Web profesional con sistema para empresas. Sistemas más grandes, con presupuesto cerrado." },
     serviceType: "Desarrollo de software a medida",
     benefits: [
       ["Adiós al Excel que ya no da más", "Datos en un solo lugar, sin archivos duplicados ni versiones perdidas."],
@@ -195,7 +323,7 @@ export const services = [
       ["Servicios profesionales", "Agenda, expedientes, cobros y reportes para estudios y consultoras."],
     ],
     faq: [
-      ["¿Cuánto cuesta un software a medida?", "Depende de los módulos que necesites. Primero hacemos un diagnóstico gratuito y luego te damos un presupuesto cerrado por etapas."],
+      ["¿Cuánto cuesta un software a medida?", "Una página web profesional con un sistema para empresas empieza en S/ 800. Si necesitas más módulos, primero hacemos un diagnóstico gratuito y luego te damos un presupuesto cerrado por etapas."],
       ["¿Puedo empezar con algo pequeño?", "Sí, y lo recomendamos. Empezamos con el módulo que más te duele y lo ampliamos cuando ya funciona."],
       ["¿Dónde se guardan mis datos?", "En servidores en la nube con copias de seguridad. Tú eres dueño de tu información y puedes exportarla."],
       ["¿Funciona en el celular?", "Sí. Los sistemas son web y se adaptan a celular, tablet y computadora."],
@@ -212,7 +340,7 @@ export const services = [
     eyebrow: "Servicio · Tienda online",
     h1: 'Tu tienda online, <span class="soft">vendiendo 24/7.</span>',
     lead: "Un catálogo web con tus productos, precios y fotos, donde el cliente arma su pedido y te lo envía por WhatsApp. Si lo necesitas, agregamos pagos en línea.",
-    price: { from: "S/ 270", note: "Catálogo con pedidos por WhatsApp. Pagos en línea, según alcance." },
+    price: { from: "S/ 300", note: "Catálogo con pedidos por WhatsApp. Pagos en línea, según alcance." },
     serviceType: "Diseño de tiendas online",
     benefits: [
       ["Deja de enviar fotos una por una", "Comparte un enlace con todo tu catálogo actualizado, ordenado por categorías."],
@@ -303,12 +431,12 @@ export const rubros = [
     showcase: "quattro",
     nav: "rubros",
     title: "Páginas Web para Restaurantes en Arequipa | SEV",
-    description: "Página web para restaurantes, picanterías y cafeterías en Arequipa: carta digital con QR, reservas y pedidos por WhatsApp. Desde S/ 270.",
+    description: "Página web para restaurantes, picanterías y cafeterías en Arequipa: carta digital con QR, reservas y pedidos por WhatsApp. Desde S/ 300.",
     short: "Restaurantes",
     eyebrow: "Rubro · Restaurantes",
     h1: 'Webs para restaurantes <span class="soft">en Arequipa.</span>',
     lead: "Carta digital con QR, fotos de tus platos, ubicación y reservas por WhatsApp. Para picanterías, cafeterías y restaurantes que quieren llenar mesas.",
-    price: { from: "S/ 270", note: "Web con carta digital, QR y reservas por WhatsApp." },
+    price: { from: "S/ 300", note: "Web con carta digital, QR y reservas por WhatsApp." },
     serviceType: "Diseño de páginas web para restaurantes",
     benefits: [
       ["Carta digital con QR", "Cambia precios o platos del día en segundos, sin reimprimir cartas."],
@@ -339,7 +467,7 @@ export const rubros = [
     eyebrow: "Rubro · Inmobiliarias y constructoras",
     h1: 'Webs para inmobiliarias <span class="soft">y constructoras.</span>',
     lead: "Muestra tus proyectos con fotos, planos y precios, y recibe pedidos de visita directo en tu WhatsApp. Para inmobiliarias y constructoras de Arequipa.",
-    price: { from: "S/ 270", note: "Web de proyectos con fichas, galería y formulario de citas." },
+    price: { from: "S/ 300", note: "Web de proyectos con fichas, galería y formulario de citas." },
     serviceType: "Diseño de páginas web para inmobiliarias",
     benefits: [
       ["Cada proyecto con su ficha", "Fotos, planos, metrajes, ubicación y precios en una página que puedes compartir."],
@@ -370,7 +498,7 @@ export const rubros = [
     eyebrow: "Rubro · Salud",
     h1: 'Webs para clínicas <span class="soft">y consultorios.</span>',
     lead: "Especialidades, equipo médico, horarios y citas por WhatsApp en una web clara y confiable. Para clínicas, consultorios, dentistas y veterinarias de Arequipa.",
-    price: { from: "S/ 270", note: "Web con especialidades, equipo y citas por WhatsApp." },
+    price: { from: "S/ 300", note: "Web con especialidades, equipo y citas por WhatsApp." },
     serviceType: "Diseño de páginas web para clínicas",
     benefits: [
       ["Pacientes que llegan informados", "Servicios, precios referenciales y preparación para cada consulta, explicados con claridad."],
@@ -428,7 +556,7 @@ export const posts = [
   {
     slug: "blog/cuanto-cuesta-una-pagina-web-en-arequipa",
     title: "¿Cuánto Cuesta una Página Web en Arequipa? (2026)",
-    description: "Precios reales de una página web en Arequipa: qué incluye una web de S/ 270, cuándo cuesta más y qué gastos anuales debes considerar (dominio y hosting).",
+    description: "Precios reales de una página web en Arequipa: qué incluye una web de S/ 100 con hosting y dominio, una de S/ 300 y una con sistema de S/ 800 y qué gastos anuales debes considerar (dominio y hosting).",
     short: "¿Cuánto cuesta una página web en Arequipa?",
     h1: '¿Cuánto cuesta una página web <span class="soft">en Arequipa?</span>',
     lead: "Una guía clara para saber qué estás pagando, qué gastos anuales existen y cómo comparar presupuestos sin perderte en términos técnicos.",
@@ -436,7 +564,7 @@ export const posts = [
     minutes: 5,
     body: `
 <h2>La respuesta corta</h2>
-<p>Una página web profesional para un negocio en Arequipa puede costar desde unos <strong>S/ 270</strong> para una web de una página, hasta varios miles de soles para una tienda con pagos en línea o un sistema a medida. Lo que cambia el precio es cuánto trabajo hay detrás, no el "nombre" del servicio.</p>
+<p>Una página web profesional para un negocio en Arequipa puede costar desde <strong>S/ 100</strong> (nuestra <a href="/pagina-web-barata-con-hosting-y-dominio/">Web Express con hosting y dominio incluidos</a>, más S/ 40 al mes de mantenimiento), hasta varios miles de soles para una tienda con pagos en línea o un sistema a medida. Lo que cambia el precio es cuánto trabajo hay detrás, no el "nombre" del servicio.</p>
 <h2>Qué cambia el precio de una web</h2>
 <ul>
 <li><strong>Número de secciones o páginas.</strong> Una landing de una sola página cuesta menos que una web corporativa con inicio, nosotros, servicios, blog y contacto.</li>
@@ -448,9 +576,11 @@ export const posts = [
 <table>
 <thead><tr><th>Tipo de web</th><th>Para quién</th><th>Desde</th></tr></thead>
 <tbody>
-<tr><td>Landing page</td><td>Un servicio o campaña</td><td>S/ 270</td></tr>
+<tr><td>Web Express con hosting y dominio</td><td>Empezar rápido gastando poco</td><td>S/ 100 + S/ 40 al mes</td></tr>
+<tr><td>Web Negocio a medida</td><td>Negocios que prefieren un solo pago</td><td>S/ 300</td></tr>
+<tr><td>Web profesional con sistema</td><td>Empresas que gestionan clientes, pedidos o cotizaciones</td><td>S/ 800</td></tr>
 <tr><td>Web corporativa</td><td>Empresas que necesitan presentarse</td><td>Según secciones</td></tr>
-<tr><td>Catálogo con WhatsApp</td><td>Comercios y tiendas</td><td>S/ 270</td></tr>
+<tr><td>Catálogo con WhatsApp</td><td>Comercios y tiendas</td><td>S/ 300</td></tr>
 <tr><td>Tienda con pagos en línea</td><td>Ventas por internet a todo el país</td><td>Según alcance</td></tr>
 </tbody>
 </table>
@@ -548,7 +678,7 @@ export const posts = [
 <li>Haces anuncios y necesitas una página clara a la que enviarlos.</li>
 </ul>
 <h2>Lo ideal: que trabajen juntas</h2>
-<p>Las redes atraen y la web convierte. Publica en redes y lleva a la gente a tu web, donde encuentra todo ordenado y un botón de WhatsApp para escribirte. Si quieres empezar, revisa <a href="/paginas-web-arequipa/">nuestras páginas web desde S/ 270</a>.</p>
+<p>Las redes atraen y la web convierte. Publica en redes y lleva a la gente a tu web, donde encuentra todo ordenado y un botón de WhatsApp para escribirte. Si quieres empezar, revisa <a href="/paginas-web-arequipa/">nuestras páginas web desde S/ 100</a>.</p>
 `,
     related: ["paginas-web-arequipa", "blog/cuanto-cuesta-una-pagina-web-en-arequipa", "aplicaciones-moviles-arequipa"],
   },

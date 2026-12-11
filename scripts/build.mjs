@@ -2,7 +2,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { services, rubros, posts, projects, WA, GA_ID } from "../content/pages.mjs";
+import { services, rubros, posts, projects, WA, GA_ID, PLANS } from "../content/pages.mjs";
 import { readFileSync } from "node:fs";
 import { TEAM } from "../content/team.mjs";
 import { icon, iconSprite } from "../content/icons.mjs";
@@ -64,6 +64,7 @@ function nav(active) {
     <a href="/" class="logo" aria-label="SEV Creativo, inicio">${LOGO}SEV Creativo</a>
     <nav class="nav-links" aria-label="Principal">
       ${link("/servicios/", "Servicios", "servicios")}
+      ${link("/#paquetes", "Precios", "precios")}
       ${link("/proyectos/", "Proyectos", "proyectos")}
       ${link("/equipo/", "Equipo", "equipo")}
       ${link("/blog/", "Blog", "blog")}
@@ -187,6 +188,44 @@ function finalBlock(msg) {
 </section>`;
 }
 
+// Paquetes de páginas web (S/ 100, S/ 300, S/ 800)
+function plansBlock({ headingLevel = 2 } = {}) {
+  const H = `h${headingLevel}`;
+  return `<section class="section" id="paquetes" aria-labelledby="t-paquetes">
+  <div class="wrap">
+    <div class="head reveal"><div><span class="label">Paquetes de páginas web</span><${H} id="t-paquetes">Elige tu página web. <span class="dim">Precios claros.</span></${H}></div><p>Desde S/ 100 con hosting y dominio incluidos, hasta una web profesional con sistema para tu empresa. Sin costos escondidos.</p></div>
+    <div class="plans-grid">
+      ${PLANS.map((p) => `<article class="plan${p.hot ? " hot" : ""} reveal" id="plan-${p.id}">
+        <span class="plan-tag">${p.tag}</span>
+        <h3>${p.name}</h3>
+        <p class="plan-desc">${p.desc}</p>
+        <div class="plan-price"><strong>${p.price}</strong><span>${p.priceLabel}</span></div>
+        <div class="plan-monthly">${p.monthly}</div>
+        <ul>${p.features.map((f) => `<li>${f}</li>`).join("")}</ul>
+        <p class="plan-note">${p.note}</p>
+        <a class="pill ${p.hot ? "pill-black" : "pill-yellow"}" href="${wa(p.wa)}" target="_blank" rel="noopener">${p.cta} <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="plan-more" href="${p.href}">${p.more}</a>
+      </article>`).join("\n      ")}
+    </div>
+    <p class="plans-foot reveal">Precios en soles. Ves la maqueta antes de avanzar y te confirmamos todo por escrito.</p>
+  </div>
+</section>`;
+}
+const plansSchema = () => ({
+  "@type": "OfferCatalog",
+  name: "Paquetes de páginas web",
+  itemListElement: PLANS.map((p) => ({
+    "@type": "Offer",
+    name: p.name,
+    description: p.desc,
+    url: `${SITE}${p.href}`,
+    price: p.price.replace(/\D/g, ""),
+    priceCurrency: "PEN",
+    seller: { "@id": `${SITE}/#negocio` },
+    ...(p.id === "express" ? { priceSpecification: [{ "@type": "UnitPriceSpecification", price: "100", priceCurrency: "PEN", name: "Pago inicial" }, { "@type": "UnitPriceSpecification", price: "40", priceCurrency: "PEN", name: "Mantenimiento mensual (hosting y dominio)", unitCode: "MON", referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "MON" } }] } : {}),
+  })),
+});
+
 function offerPage(p) {
   const isService = services.includes(p);
   const parent = isService ? { name: "Servicios", href: "/servicios/" } : { name: "Rubros", href: "/servicios/#rubros" };
@@ -211,7 +250,7 @@ function offerPage(p) {
     <span>${p.price.note}</span>
   </aside>
 </section>
-
+${p.plans ? plansBlock() : ""}
 <section class="section" aria-labelledby="t-ben">
   <div class="wrap">
     <div class="head reveal"><div><span class="label">Beneficios</span><h2 id="t-ben">Por qué <span class="dim">funciona.</span></h2></div><p>${p.lead}</p></div>
@@ -261,7 +300,8 @@ ${finalBlock(msg)}`;
     f.schema,
     { "@type": "Service", name: p.serviceType, serviceType: p.serviceType, description: p.description, provider: { "@id": `${SITE}/#negocio` }, areaServed: { "@type": "City", name: "Arequipa" }, ...(p.price.from.startsWith("S/") ? { offers: { "@type": "Offer", priceCurrency: "PEN", price: p.price.from.replace(/\D/g, ""), priceSpecification: { "@type": "PriceSpecification", minPrice: p.price.from.replace(/\D/g, ""), priceCurrency: "PEN" } } } : {}) },
   ];
-  return layout({ slug: p.slug, title: p.title, description: p.description, active: p.nav, schema, body });
+  if (p.plans) schema.push(plansSchema());
+  return layout({ slug: p.slug, title: p.title, description: p.description, active: p.nav, schema, body, css: p.plans ? ["/assets/plans.css"] : [] });
 }
 
 function postPage(p) {
@@ -283,7 +323,7 @@ function postPage(p) {
     <aside class="aside" aria-label="Contacto">
       <span class="label">SEV Creativo</span>
       <b>¿Necesitas una web para tu negocio?</b>
-      <p>Webs desde S/ 270, adaptadas a celular y listas para Google.</p>
+      <p><a href="/pagina-web-barata-con-hosting-y-dominio/">Webs desde S/ 100 con hosting y dominio incluidos</a>, adaptadas a celular y listas para Google.</p>
       <a class="pill pill-black" href="${wa("Hola SEV Creativo, leí su blog y quiero cotizar")}" target="_blank" rel="noopener">Cotiza por WhatsApp</a>
     </aside>
   </div>
@@ -331,7 +371,7 @@ function servicesHub() {
 </section>
 ${finalBlock("Hola SEV Creativo, quiero cotizar")}`;
   const schema = [business, c.schema, { "@type": "ItemList", itemListElement: [...services, ...rubros].map((p, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE}/${p.slug}/`, name: p.short })) }];
-  return layout({ slug: "servicios", title: "Servicios Web, Apps, Video y Marketing en Arequipa | SEV", description: "Páginas web desde S/ 270, apps desde S/ 800, tiendas online y software a medida en Arequipa. Soluciones para restaurantes, inmobiliarias, clínicas y colegios.", active: "servicios", schema, body });
+  return layout({ slug: "servicios", title: "Servicios Web, Apps, Video y Marketing en Arequipa | SEV", description: "Páginas web desde S/ 100 con hosting y dominio, apps desde S/ 800, tiendas online y software a medida en Arequipa. Soluciones para restaurantes, inmobiliarias, clínicas y colegios.", active: "servicios", schema, body });
 }
 
 function blogHub() {
@@ -743,6 +783,7 @@ TEAM.forEach((m) => write(`equipo/${m.slug}`, profilePage(m)));
     ix = ix.replace("</style>\n</head>", "</style>\n<link rel=\"stylesheet\" href=\"/assets/motion.css\">\n</head>");
     ix = ix.replace("</body>", "<script src=\"/assets/motion.js\" defer></script>\n</body>");
   }
+  ix = ix.replace(/<!-- PLANES:start -->[\s\S]*?<!-- PLANES:end -->/, "<!-- PLANES:start -->\n" + plansBlock() + "\n  <!-- PLANES:end -->");
   ix = ix.replace(/<!-- SHELF:start -->[\s\S]*?<!-- SHELF:end -->/, "<!-- SHELF:start -->\n" + shelfBlock(0) + "\n      <!-- SHELF:end -->");
   writeFileSync(ip, ix);
 }
