@@ -10,6 +10,8 @@ export const GA_ID = "G-YZKVQJ8F29";
 export const PLANS = [
   {
     id: "express",
+    img: "/img/paquetes/web-express.png",
+    alt: "Ilustración de página web en celular con hosting, dominio, HTTPS y soporte incluidos",
     name: "Web Express",
     tag: "Promoción",
     hot: true,
@@ -26,6 +28,8 @@ export const PLANS = [
   },
   {
     id: "negocio",
+    img: "/img/paquetes/web-negocio.png",
+    alt: "Ilustración de página web a medida en computadora y celular, con Google Maps y SEO",
     name: "Web Negocio",
     tag: "Pago único",
     price: "S/ 300",
@@ -41,6 +45,8 @@ export const PLANS = [
   },
   {
     id: "pro",
+    img: "/img/paquetes/web-profesional-sistema.png",
+    alt: "Ilustración de sistema para empresas con panel de ventas, clientes, pedidos y usuarios",
     name: "Web Profesional + Sistema",
     tag: "Para empresas",
     price: "S/ 800",

@@ -196,6 +196,7 @@ function plansBlock({ headingLevel = 2 } = {}) {
     <div class="head reveal"><div><span class="label">Paquetes de páginas web</span><${H} id="t-paquetes">Elige tu página web. <span class="dim">Precios claros.</span></${H}></div><p>Desde S/ 100 con hosting y dominio incluidos, hasta una web profesional con sistema para tu empresa. Sin costos escondidos.</p></div>
     <div class="plans-grid">
       ${PLANS.map((p) => `<article class="plan${p.hot ? " hot" : ""} reveal" id="plan-${p.id}">
+        ${p.img ? `<img class="plan-img" src="${p.img}" alt="${p.alt}" width="640" height="400" loading="lazy" decoding="async">` : ""}
         <span class="plan-tag">${p.tag}</span>
         <h3>${p.name}</h3>
         <p class="plan-desc">${p.desc}</p>

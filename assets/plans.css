@@ -2,6 +2,7 @@
 .plans-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
 .plan { position: relative; display: flex; flex-direction: column; padding: 34px 30px 30px; border-radius: 32px; background: var(--charcoal, #171717); border: 1px solid var(--line, rgba(255,255,255,.08)); color: var(--white, #fff); }
 .plan.hot { background: var(--yellow, #FDE047); color: var(--onyx, #0A0A0A); border-color: transparent; border-radius: 80px 32px 32px 32px; }
+.plan-img { display: block; width: calc(100% + 20px); max-width: none; height: auto; aspect-ratio: 16 / 10; margin: -14px -10px 14px; }
 .plan-tag { align-self: flex-start; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 7px 13px; border-radius: 99px; background: rgba(255,255,255,.08); }
 .plan.hot .plan-tag { background: var(--onyx, #0A0A0A); color: var(--yellow, #FDE047); }
 .plan h3 { font-size: 24px; font-weight: 700; letter-spacing: -.03em; line-height: 1.1; margin: 18px 0 8px; }
