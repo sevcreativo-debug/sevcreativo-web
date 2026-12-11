@@ -309,7 +309,7 @@
   .svc:hover { transform: translateY(-6px); border-color: rgba(255,255,255,.16); }
   .svc.web { grid-column: span 7; border-radius: 40px 120px 40px 40px; }
   .svc.app { grid-column: span 5; background: var(--yellow); color: var(--onyx); border-color: transparent; border-radius: 120px 40px 40px 40px; }
-  .svc.soft { grid-column: span 12; min-height: 0; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 40px; border-radius: 40px 40px 120px 40px; }
+  .svc.soft { grid-column: span 12; min-height: 0; display: grid; grid-template-columns: 1fr minmax(0, 380px) auto; align-items: center; gap: 40px; border-radius: 40px 40px 120px 40px; }
   .svc .label { opacity: .55; }
   .svc h3 { font-size: clamp(32px, 3.4vw, 46px); font-weight: 700; letter-spacing: -.045em; line-height: 1; margin: 16px 0 16px; }
   .svc p { font-size: 15px; line-height: 1.7; opacity: .7; max-width: 440px; }
@@ -434,6 +434,11 @@
   .more { font-size: 14px; font-weight: 600; opacity: .75; text-decoration: underline; text-underline-offset: 4px; }
   .more:hover { opacity: 1; }
   .price-row { align-items: center; }
+  .svc-art { display: block; width: 100%; max-width: 440px; height: auto; margin: -10px 0 18px -8px; }
+  .svc.app .svc-art { max-width: 400px; }
+  .svc.media .svc-art { max-width: min(78%, 420px); }
+  .svc.soft .svc-art { margin: -10px 0; }
+  .step-img { display: block; width: calc(100% + 24px); max-width: none; height: auto; margin: -20px -12px 4px; }
   .soft-ctas { display: flex; gap: 10px; flex-wrap: wrap; }
   .ex { position: relative; }
   .ex-link::after { content: ""; position: absolute; inset: 0; border-radius: 36px; }
@@ -796,6 +801,7 @@
         </article>
 
         <article class="svc app reveal">
+          <img class="svc-art" src="/img/ilustraciones/servicio-apps-moviles.png" alt="Ilustración de una app móvil de pedidos para Android y iPhone" width="640" height="400" loading="lazy" decoding="async">
           <div>
             <span class="label">02 · Apps web y móviles</span>
             <h3>Tu negocio en el bolsillo.</h3>
@@ -821,11 +827,13 @@
             <h3>Sistemas que ordenan tu operación.</h3>
             <p>Control de stock, cotizadores, paneles de ventas y reportes. Reemplazamos el Excel que ya no da más.</p>
           </div>
+          <img class="svc-art" src="/img/ilustraciones/servicio-software.png" alt="Ilustración de un sistema de inventario con reportes de ventas" width="640" height="400" loading="lazy" decoding="async">
           <div class="soft-ctas"><a class="pill pill-ghost" href="/software-a-medida-arequipa/">Ver sistemas <span class="arrow" aria-hidden="true">→</span></a><a class="pill pill-ghost" href="/tienda-online-arequipa/">Tiendas online <span class="arrow" aria-hidden="true">→</span></a></div>
         </article>
 
         <article class="svc media reveal">
           <div class="rec" aria-hidden="true"><span></span>REC</div>
+          <img class="svc-art" src="/img/ilustraciones/servicio-foto-video.png" alt="Ilustración de una cámara de fotos y un reel en el celular" width="640" height="400" loading="lazy" decoding="async">
           <div>
             <span class="label">04 · Fotografía y video</span>
             <h3>Videos y fotos que venden.</h3>
@@ -835,7 +843,7 @@
         </article>
 
         <article class="svc mkt reveal">
-          <div class="mini-chart" aria-hidden="true"><i style="height:30%"></i><i style="height:48%"></i><i style="height:42%"></i><i style="height:70%"></i><i style="height:100%"></i></div>
+          <img class="svc-art" src="/img/ilustraciones/servicio-marketing.png" alt="Ilustración de una publicación con anuncios en Meta Ads y TikTok Ads" width="640" height="400" loading="lazy" decoding="async">
           <div>
             <span class="label">05 · Marketing digital</span>
             <h3>Marketing que trae clientes.</h3>
@@ -953,10 +961,10 @@
         <p>Sin vueltas ni palabras técnicas. Siempre sabes en qué paso va tu proyecto y cuándo se entrega.</p>
       </div>
       <ol class="steps" style="list-style:none">
-        <li class="step reveal"><div class="n">01</div><h3>Diagnóstico gratis</h3><p>Revisamos cómo te encuentran hoy y te decimos qué te está costando clientes.</p></li>
-        <li class="step reveal"><div class="n">02</div><h3>Maqueta</h3><p>Ves el diseño en celular y computadora. Ajustamos hasta que te guste.</p></li>
-        <li class="step reveal"><div class="n">03</div><h3>Desarrollo</h3><p>Construimos, cargamos tu contenido y probamos en todos los dispositivos.</p></li>
-        <li class="step reveal"><div class="n">04</div><h3>Publicación</h3><p>La ponemos en línea, la conectamos a Google y te enseñamos a actualizarla.</p></li>
+        <li class="step reveal"><div class="n">01</div><img class="step-img" src="/img/ilustraciones/paso-diagnostico.png" alt="" width="400" height="280" loading="lazy" decoding="async"><h3>Diagnóstico gratis</h3><p>Revisamos cómo te encuentran hoy y te decimos qué te está costando clientes.</p></li>
+        <li class="step reveal"><div class="n">02</div><img class="step-img" src="/img/ilustraciones/paso-maqueta.png" alt="" width="400" height="280" loading="lazy" decoding="async"><h3>Maqueta</h3><p>Ves el diseño en celular y computadora. Ajustamos hasta que te guste.</p></li>
+        <li class="step reveal"><div class="n">03</div><img class="step-img" src="/img/ilustraciones/paso-desarrollo.png" alt="" width="400" height="280" loading="lazy" decoding="async"><h3>Desarrollo</h3><p>Construimos, cargamos tu contenido y probamos en todos los dispositivos.</p></li>
+        <li class="step reveal"><div class="n">04</div><img class="step-img" src="/img/ilustraciones/paso-entrega.png" alt="" width="400" height="280" loading="lazy" decoding="async"><h3>Publicación</h3><p>La ponemos en línea, la conectamos a Google y te enseñamos a actualizarla.</p></li>
       </ol>
     </div>
   </section>

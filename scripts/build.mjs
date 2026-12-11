@@ -164,13 +164,39 @@ function faqBlock(faq) {
   return { html, schema };
 }
 
+// Ilustraciones propias por página (PNG 640x400)
+const ILUS = {
+  "paginas-web-arequipa": ["/img/paquetes/web-negocio.png", "Ilustración de una página web de negocio en computadora y celular"],
+  "pagina-web-barata-con-hosting-y-dominio": ["/img/paquetes/web-express.png", "Ilustración de una página web barata con hosting y dominio incluidos"],
+  "aplicaciones-moviles-arequipa": ["/img/ilustraciones/servicio-apps-moviles.png", "Ilustración de una app móvil de pedidos para Android y iPhone"],
+  "desarrollo-de-aplicaciones-web-arequipa": ["/img/ilustraciones/servicio-aplicaciones-web.png", "Ilustración de una aplicación web con panel de proyectos e inicio de sesión"],
+  "software-a-medida-arequipa": ["/img/ilustraciones/servicio-software.png", "Ilustración de un sistema de inventario con reportes de ventas"],
+  "tienda-online-arequipa": ["/img/ilustraciones/servicio-tienda-online.png", "Ilustración de una tienda online con carrito y pedidos por WhatsApp"],
+  "fotografia-y-video-arequipa": ["/img/ilustraciones/servicio-foto-video.png", "Ilustración de una cámara y un reel en el celular"],
+  "marketing-digital-arequipa": ["/img/ilustraciones/servicio-marketing.png", "Ilustración de una publicación con anuncios en Meta y TikTok"],
+  "paginas-web-para-restaurantes": ["/img/ilustraciones/rubro-restaurantes.png", "Ilustración de una carta digital con código QR, reservas y delivery"],
+  "paginas-web-para-inmobiliarias": ["/img/ilustraciones/rubro-inmobiliarias.png", "Ilustración de una web inmobiliaria con casa en venta, mapa y visitas"],
+  "paginas-web-para-clinicas": ["/img/ilustraciones/rubro-clinicas.png", "Ilustración de una agenda de citas en línea para clínicas"],
+  "software-para-colegios": ["/img/ilustraciones/rubro-colegios.png", "Ilustración de asistencia con tarjeta NFC y app para padres"],
+  "blog/cuanto-cuesta-una-pagina-web-en-arequipa": ["/img/ilustraciones/blog-cuanto-cuesta-web.png", "Ilustración de los precios de páginas web: S/ 100, S/ 300 y S/ 800"],
+  "blog/como-aparecer-en-google-maps": ["/img/ilustraciones/blog-google-maps.png", "Ilustración de un negocio destacado en Google Maps con reseñas"],
+  "blog/pagina-web-o-solo-redes-sociales": ["/img/ilustraciones/blog-web-o-redes.png", "Ilustración de redes sociales que llevan a una página web"],
+  "blog/aula-virtual-gratis-para-colegios": ["/img/ilustraciones/rubro-colegios.png", "Ilustración de una app escolar con asistencia, notas y tareas"],
+  "blog/cuanto-cuesta-una-app-en-peru": ["/img/ilustraciones/blog-cuanto-cuesta-app.png", "Ilustración del precio de una app para Android, iPhone y panel web"],
+  "blog/videos-para-tiktok-y-reels-de-negocios": ["/img/ilustraciones/servicio-foto-video.png", "Ilustración de grabación de reels para negocios"],
+  "blog/como-elegir-agencia-de-marketing-en-arequipa": ["/img/ilustraciones/blog-elegir-agencia.png", "Ilustración de una lista de revisión para elegir agencia"],
+};
+const heroArt = (p) => ILUS[p.slug] ? `<figure class="phero-art rise" style="animation-delay:.2s"><img src="${ILUS[p.slug][0]}" alt="${ILUS[p.slug][1]}" width="640" height="400" fetchpriority="high"></figure>` : "";
+const cardImg = (p) => ILUS[p.slug] ? `<img class="rel-img" src="${ILUS[p.slug][0]}" alt="" width="640" height="400" loading="lazy" decoding="async">` : "";
+const STEP_IMG = ["paso-diagnostico", "paso-maqueta", "paso-desarrollo", "paso-entrega"].map((n) => `<img class="step-img" src="/img/ilustraciones/${n}.png" alt="" width="400" height="280" loading="lazy" decoding="async">`);
+
 function relatedBlock(slugs, title = "Sigue explorando") {
   const label = (p) => (p.slug.startsWith("blog/") ? "Blog" : services.includes(p) ? "Servicio" : "Rubro");
   return `<section class="section tight" aria-labelledby="t-rel">
   <div class="wrap">
     <div class="head reveal"><div><span class="label">Relacionado</span><h2 id="t-rel">${title}</h2></div></div>
     <div class="related">
-      ${slugs.map((s) => bySlug[s]).filter(Boolean).map((p) => `<a class="rel reveal" href="/${p.slug}/"><span class="label">${label(p)}</span><b>${p.short}</b><span class="go">Ver más <i aria-hidden="true">→</i></span></a>`).join("\n      ")}
+      ${slugs.map((s) => bySlug[s]).filter(Boolean).map((p) => `<a class="rel reveal" href="/${p.slug}/">${cardImg(p)}<span class="label">${label(p)}</span><b>${p.short}</b><span class="go">Ver más <i aria-hidden="true">→</i></span></a>`).join("\n      ")}
     </div>
   </div>
 </section>`;
@@ -233,7 +259,7 @@ function offerPage(p) {
   const c = crumbs([{ name: "Inicio", href: "/" }, parent, { name: p.short, href: `/${p.slug}/` }]);
   const f = faqBlock(p.faq);
   const msg = `Hola SEV Creativo, quiero información sobre ${p.short.toLowerCase()}`;
-  const body = `<section class="phero">
+  const body = `<section class="phero${ILUS[p.slug] ? " has-art" : ""}">
   <div class="blob" aria-hidden="true"></div>
   <div class="wrap">
     ${c.html}
@@ -245,6 +271,7 @@ function offerPage(p) {
       <a class="pill pill-outline" href="#incluye">Qué incluye <span class="arrow" aria-hidden="true">→</span></a>
     </div>
   </div>
+  ${heroArt(p)}
   <aside class="phero-price rise" style="animation-delay:.3s" aria-label="Precio">
     <span class="label">${p.price.from.startsWith("S/") ? "Desde" : "Precio"}</span>
     <strong>${p.price.from}</strong>
@@ -282,10 +309,10 @@ ${p.plans ? plansBlock() : ""}
   <div class="wrap">
     <div class="head reveal"><div><span class="label">Proceso</span><h2 id="t-proc">Así trabajamos <span class="dim">contigo.</span></h2></div><p>Siempre sabes en qué paso va tu proyecto y cuánto vas a pagar.</p></div>
     <ol class="steps">
-      <li class="step reveal"><div class="n">01</div><h3>Diagnóstico gratis</h3><p>Conversamos por WhatsApp y entendemos qué necesitas.</p></li>
-      <li class="step reveal"><div class="n">02</div><h3>Maqueta</h3><p>Ves el diseño antes de avanzar y lo ajustamos contigo.</p></li>
-      <li class="step reveal"><div class="n">03</div><h3>Desarrollo</h3><p>Construimos, cargamos tu contenido y probamos todo.</p></li>
-      <li class="step reveal"><div class="n">04</div><h3>Entrega</h3><p>Publicamos y te enseñamos a usarlo.</p></li>
+      <li class="step reveal">${STEP_IMG[0]}<div class="n">01</div><h3>Diagnóstico gratis</h3><p>Conversamos por WhatsApp y entendemos qué necesitas.</p></li>
+      <li class="step reveal">${STEP_IMG[1]}<div class="n">02</div><h3>Maqueta</h3><p>Ves el diseño antes de avanzar y lo ajustamos contigo.</p></li>
+      <li class="step reveal">${STEP_IMG[2]}<div class="n">03</div><h3>Desarrollo</h3><p>Construimos, cargamos tu contenido y probamos todo.</p></li>
+      <li class="step reveal">${STEP_IMG[3]}<div class="n">04</div><h3>Entrega</h3><p>Publicamos y te enseñamos a usarlo.</p></li>
     </ol>
   </div>
 </section>
@@ -308,7 +335,7 @@ ${finalBlock(msg)}`;
 function postPage(p) {
   const c = crumbs([{ name: "Inicio", href: "/" }, { name: "Blog", href: "/blog/" }, { name: p.short, href: `/${p.slug}/` }]);
   const dateTxt = new Date(p.date + "T12:00:00").toLocaleDateString("es-PE", { day: "numeric", month: "long", year: "numeric" });
-  const body = `<section class="phero">
+  const body = `<section class="phero${ILUS[p.slug] ? " has-art" : ""}">
   <div class="blob" aria-hidden="true"></div>
   <div class="wrap">
     ${c.html}
@@ -317,6 +344,7 @@ function postPage(p) {
     <p class="lead rise" style="animation-delay:.16s">${p.lead}</p>
     <div class="meta rise" style="animation-delay:.24s"><time datetime="${p.date}">${dateTxt}</time><span>${p.minutes} min de lectura</span><span>SEV Creativo</span></div>
   </div>
+  ${heroArt(p)}
 </section>
 <section class="section">
   <div class="wrap article">
@@ -340,7 +368,7 @@ ${finalBlock("Hola SEV Creativo, leí su blog y quiero cotizar")}`;
 }
 
 function hubCards(list, label) {
-  return list.map((p) => `<a class="rel reveal" href="/${p.slug}/"><span class="label">${label}${p.price ? " · " + (p.price.from.startsWith("S/") ? "desde " + p.price.from : p.price.from) : ""}</span><b>${p.short}</b><span class="go">${strip(p.lead).slice(0, 90)}… <i aria-hidden="true">→</i></span></a>`).join("\n      ");
+  return list.map((p) => `<a class="rel reveal" href="/${p.slug}/">${cardImg(p)}<span class="label">${label}${p.price ? " · " + (p.price.from.startsWith("S/") ? "desde " + p.price.from : p.price.from) : ""}</span><b>${p.short}</b><span class="go">${strip(p.lead).slice(0, 90)}… <i aria-hidden="true">→</i></span></a>`).join("\n      ");
 }
 
 function servicesHub() {
@@ -389,7 +417,7 @@ function blogHub() {
 <section class="section">
   <div class="wrap">
     <div class="posts">
-      ${posts.map((p) => `<a class="rel reveal" href="/${p.slug}/"><span class="label">${p.minutes} min de lectura</span><b>${p.short}</b><span class="go">${strip(p.lead).slice(0, 90)}… <i aria-hidden="true">→</i></span></a>`).join("\n      ")}
+      ${posts.map((p) => `<a class="rel reveal" href="/${p.slug}/">${cardImg(p)}<span class="label">${p.minutes} min de lectura</span><b>${p.short}</b><span class="go">${strip(p.lead).slice(0, 90)}… <i aria-hidden="true">→</i></span></a>`).join("\n      ")}
     </div>
   </div>
 </section>
