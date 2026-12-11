@@ -143,6 +143,11 @@ a { color: inherit; text-decoration: none; }
 .prose li::marker { color: var(--yellow); }
 .prose a { color: var(--yellow); text-decoration: underline; text-underline-offset: 3px; }
 .prose strong { color: var(--white); }
+.prose figure { margin: 34px 0; }
+.prose figure img { display: block; width: 100%; height: auto; border-radius: 24px; }
+.prose figure.ilus { padding: 22px 18px 18px; border-radius: 28px; background: var(--charcoal); border: 1px solid var(--line); }
+.prose figure.ilus img { border-radius: 0; max-width: 620px; margin: 0 auto; }
+.prose figcaption { margin-top: 12px; font-size: 13px; line-height: 1.5; color: var(--mute); text-align: center; }
 .prose .callout { margin: 32px 0; padding: 26px 28px; border-radius: 24px; background: var(--charcoal); border: 1px solid var(--line); font-size: 16px; }
 .prose table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 15px; }
 .prose th, .prose td { text-align: left; padding: 14px 12px; border-bottom: 1px solid var(--line); }

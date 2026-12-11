@@ -67,6 +67,7 @@ export const services = [
     slug: "paginas-web-arequipa",
     extra: `
 <h2>Diseño de páginas web en Arequipa, hecho por un equipo de Arequipa</h2>
+<figure><img src="/img/fotos/arequipa-misti-catedral.webp" alt="Volcán Misti y torre de iglesia en Arequipa, Perú" width="1200" height="750" loading="lazy" decoding="async"><figcaption>Diseñamos páginas web desde Arequipa para negocios de toda la ciudad y del Perú. Foto: Megan Kotlus / Unsplash.</figcaption></figure>
 <p>SEV Creativo es un estudio de <strong>diseño de páginas web en Arequipa</strong> fundado por Jefrie Barreda y Nikole Paliza Yañez. Diseñamos, programamos y publicamos webs para negocios de toda la ciudad: Cercado, Cayma, Yanahuara, Cerro Colorado, José Luis Bustamante y Rivero, Paucarpata, Sachaca y Mariano Melgar. Nos reunimos contigo en persona si lo prefieres, o avanzamos todo por WhatsApp.</p>
 <h3>Por qué elegir un estudio local</h3>
 <ul>
@@ -136,6 +137,7 @@ export const services = [
 <p>Si prefieres pagar una sola vez y manejar tú el dominio y el hosting, elige la <a href="/paginas-web-arequipa/">Web Negocio de S/ 300</a>. Si además necesitas un sistema para tu empresa, mira la <a href="/software-a-medida-arequipa/">Web Profesional con sistema de S/ 800</a>.</p>
 
 <h2>Cómo funciona el mantenimiento de S/ 40 al mes</h2>
+<figure class="ilus"><img src="/img/ilustraciones/mantenimiento-mensual.png" alt="Ilustración del mantenimiento mensual de S/ 40 con hosting, dominio, HTTPS, cambios y soporte incluidos" width="720" height="400" loading="lazy" decoding="async"><figcaption>El mantenimiento de S/ 40 al mes mantiene tu web en línea, con hosting, dominio y soporte.</figcaption></figure>
 <ul>
 <li><strong>Qué cubre:</strong> el hosting donde vive tu web, la renovación del dominio, el certificado de seguridad, cambios de textos y fotos cada mes y soporte por WhatsApp.</li>
 <li><strong>Cómo se paga:</strong> una vez al mes. Te indicamos los medios de pago al contratar.</li>
@@ -153,9 +155,11 @@ export const services = [
 </ul>
 
 <h2>Web barata vs. páginas gratis</h2>
+<figure class="ilus"><img src="/img/ilustraciones/web-propia-vs-gratis.png" alt="Comparación entre una página web gratis con anuncios de la plataforma y una Web Express con dominio propio y botón de WhatsApp" width="720" height="400" loading="lazy" decoding="async"><figcaption>Página gratis con anuncios de la plataforma vs. Web Express con tu propio dominio.</figcaption></figure>
 <p>Los creadores de páginas gratis suelen mostrar publicidad de la plataforma, no te dan un dominio propio (tu web queda como <em>tunegocio.plataforma.com</em>) y tienes que armarla tú. Con la Web Express tienes tu propio dominio, sin anuncios de terceros, y nosotros hacemos el trabajo.</p>
 
 <h2>Para quién es la Web Express</h2>
+<figure><img src="/img/fotos/emprendedora-vende-por-internet.webp" alt="Emprendedora revisando pedidos en su celular junto a cajas listas para enviar" width="1200" height="750" loading="lazy" decoding="async"><figcaption>Una web barata con WhatsApp ayuda a emprendedores a recibir pedidos todos los días. Foto: Unsplash.</figcaption></figure>
 <p>Para emprendedores, tiendas de barrio, profesionales independientes, talleres, restaurantes, salones, consultorios y cualquier negocio de Arequipa o del Perú que necesita estar en internet <strong>ya</strong> y sin gastar mucho. Trabajamos en Cercado, Cayma, Yanahuara, Cerro Colorado, José Luis Bustamante y Rivero, Paucarpata y en cualquier ciudad del país por WhatsApp.</p>
 `,
     nav: "servicios",
@@ -263,6 +267,7 @@ export const services = [
 <p>Con nosotros, una aplicación web con sus funciones principales y su panel de administración empieza <strong>desde S/ 800</strong>. El precio final depende de cuántos tipos de usuario hay, cuántas pantallas, si cobra en línea y si se conecta con otros sistemas. Por eso primero hacemos un diagnóstico gratis y luego te damos un <strong>presupuesto cerrado por etapas</strong>: empiezas con lo que más necesitas y lo amplías cuando ya funciona. Para tener una idea de precios en el mercado peruano, lee <a href="/blog/cuanto-cuesta-una-app-en-peru/">cuánto cuesta una app en Perú</a>.</p>
 
 <h2>Por qué elegir un equipo de desarrollo en Arequipa</h2>
+<figure><img src="/img/fotos/equipo-desarrollo-aplicaciones.webp" alt="Equipo trabajando en el diseño y desarrollo de una aplicación web" width="1200" height="675" loading="lazy" decoding="async"><figcaption>Diseño y desarrollo en el mismo equipo: maqueta, programación y lanzamiento. Foto: Unsplash.</figcaption></figure>
 <ul>
 <li><strong>Hablas con quien la construye:</strong> Jefrie Barreda y Nikole Paliza Yañez, fundadores de SEV Creativo, te atienden durante todo el proyecto.</li>
 <li><strong>Nos reunimos en persona</strong> en Cercado, Cayma, Yanahuara, Cerro Colorado, José Luis Bustamante y Rivero, Paucarpata, Sachaca o donde estés, o avanzamos por WhatsApp. También trabajamos con todo el Perú.</li>
