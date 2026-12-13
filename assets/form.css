@@ -1,0 +1,55 @@
+button.pill { font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; background-color: transparent; color: inherit; }
+button.pill-yellow { background: var(--yellow); color: var(--onyx); }
+.phero button.pill-outline { color: var(--onyx); }
+
+.fwrap { max-width: 860px; }
+.fprog { position: sticky; top: 86px; z-index: 5; display: flex; align-items: center; gap: 16px; padding: 14px 20px; margin-bottom: 28px; border-radius: 99px; background: rgba(23,23,23,.92); border: 1px solid var(--line); backdrop-filter: blur(10px); }
+.fprog-bar { flex: 1; height: 8px; border-radius: 99px; background: var(--gray); overflow: hidden; }
+.fprog-bar i { display: block; height: 100%; width: 0; border-radius: 99px; background: var(--yellow); transition: width .5s var(--ease); }
+.fprog-txt { font-size: 13px; font-weight: 600; color: var(--mute); white-space: nowrap; }
+
+.fsec { padding: 40px; margin-bottom: 24px; border-radius: 34px; background: var(--charcoal); border: 1px solid var(--line); }
+.fsec-head { margin-bottom: 14px; }
+.fsec-head .label { color: var(--yellow); }
+.fsec-head h2 { font-size: clamp(28px, 3vw, 38px); font-weight: 700; letter-spacing: -.04em; line-height: 1.05; margin: 10px 0 8px; }
+.fsec-head p { color: var(--mute); font-size: 15px; line-height: 1.6; }
+
+.fq { border: 0; margin: 0; padding: 22px 0; border-top: 1px solid var(--line); min-width: 0; }
+.fq:first-of-type { border-top: 0; }
+.fq > label, .fq legend { display: flex; gap: 12px; align-items: baseline; font-size: 17px; font-weight: 600; letter-spacing: -.01em; line-height: 1.4; margin-bottom: 12px; padding: 0; }
+.fq-n { flex: none; font-size: 12px; font-weight: 700; color: var(--onyx); background: var(--yellow); border-radius: 99px; padding: 3px 8px; transform: translateY(-2px); }
+.req { color: var(--yellow); }
+.fq input[type="text"], .fq input[type="email"], .fq input[type="tel"], .fq textarea {
+  width: 100%; font: inherit; font-size: 16px; color: var(--white); background: #0f0f0f; border: 1px solid rgba(255,255,255,.14); border-radius: 16px; padding: 14px 16px; transition: border-color .25s, box-shadow .25s;
+}
+.fq textarea { resize: vertical; min-height: 96px; line-height: 1.5; }
+.fq input::placeholder, .fq textarea::placeholder { color: rgba(255,255,255,.35); }
+.fq input:focus, .fq textarea:focus { outline: none; border-color: var(--yellow); box-shadow: 0 0 0 3px rgba(253,224,71,.18); }
+.opts { display: flex; flex-wrap: wrap; gap: 10px; }
+.opt { position: relative; cursor: pointer; }
+.opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.opt span { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 18px; border-radius: 99px; border: 1px solid rgba(255,255,255,.16); font-size: 15px; line-height: 1.3; transition: background-color .2s, border-color .2s, color .2s; }
+.opt:hover span { border-color: rgba(255,255,255,.4); }
+.opt input:checked + span { background: var(--yellow); border-color: var(--yellow); color: var(--onyx); font-weight: 600; }
+.opt input:focus-visible + span { outline: 2px solid var(--yellow); outline-offset: 3px; }
+.fq.bad input, .fq.bad textarea, .fq.bad .opt span { border-color: #ef4444; }
+.fq.bad::after { content: "Responde esta pregunta."; display: block; margin-top: 8px; font-size: 13px; color: #f87171; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+.fsend, .fok { padding: 40px; border-radius: 34px; background: var(--yellow); color: var(--onyx); }
+.fnote { font-size: 14px; line-height: 1.6; opacity: .75; margin-bottom: 20px; }
+.ferr { font-size: 15px; font-weight: 600; color: #991b1b; margin-bottom: 16px; }
+.fsend-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.fsend .pill-yellow, .fok .pill-yellow { background: var(--onyx); color: var(--white); }
+.fsend .pill-ghost, .fok .pill-ghost { border-color: rgba(10,10,10,.25); color: var(--onyx); }
+.fsend button[disabled] { opacity: .6; cursor: wait; }
+.fok h2 { font-size: clamp(28px, 3vw, 40px); font-weight: 700; letter-spacing: -.04em; margin-bottom: 10px; }
+.fok p { font-size: 16px; line-height: 1.6; margin-bottom: 22px; opacity: .8; }
+
+@media (max-width: 760px) {
+  .fprog { top: 74px; padding: 12px 16px; }
+  .fsec, .fsend, .fok { padding: 26px 20px; border-radius: 26px; }
+  .fq > label, .fq legend { font-size: 16px; }
+  .fsend-btns .pill { width: 100%; white-space: normal; text-align: center; }
+}
+[hidden] { display: none !important; }

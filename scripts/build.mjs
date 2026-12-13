@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { services, rubros, posts, projects, WA, GA_ID, PLANS } from "../content/pages.mjs";
 import { readFileSync } from "node:fs";
 import { TEAM } from "../content/team.mjs";
+import { FORM_SECTIONS, FORM_TOTAL, FORM_ENDPOINT } from "../content/formulario.mjs";
 import { icon, iconSprite } from "../content/icons.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -268,7 +269,7 @@ function offerPage(p) {
     <p class="lead rise" style="animation-delay:.16s">${p.lead}</p>
     <div class="phero-ctas rise" style="animation-delay:.24s">
       <a class="pill pill-black" href="${wa(msg)}" target="_blank" rel="noopener">Cotiza por WhatsApp</a>
-      <a class="pill pill-outline" href="#incluye">Qué incluye <span class="arrow" aria-hidden="true">→</span></a>
+      ${["aplicaciones-moviles-arequipa", "desarrollo-de-aplicaciones-web-arequipa", "software-a-medida-arequipa"].includes(p.slug) ? `<a class="pill pill-outline" href="/formulario-aplicacion/">Llenar formulario <span class="arrow" aria-hidden="true">→</span></a>` : `<a class="pill pill-outline" href="#incluye">Qué incluye <span class="arrow" aria-hidden="true">→</span></a>`}
     </div>
   </div>
   ${heroArt(p)}
@@ -789,6 +790,67 @@ ${finalBlock("Hola Jefrie y Nikole, quiero cotizar con SEV Creativo")}`;
   return layout({ slug: "equipo", title: "Equipo: Jefrie Barreda y Nikole Paliza Yañez | SEV", description: "Conoce a Jefrie Barreda y Nikole Paliza Yañez, fundadores de SEV Creativo en Arequipa: marketing, diseño web, apps, fotografía y video.", active: "equipo", schema, body, image: "/img/equipo/nikole-paliza.webp", css: ["/assets/profile.css"], js: ["/assets/profile.js"] });
 }
 
+function formField(q) {
+  const req = q.r ? " required" : "";
+  const star = q.r ? ' <span class="req" aria-label="obligatoria">*</span>' : "";
+  const ph = q.ph ? ` placeholder="${esc(q.ph)}"` : "";
+  const head = `<span class="fq-n">${String(q.n).padStart(2, "0")}</span>`;
+  if (q.t === "radio" || q.t === "check") {
+    const type = q.t === "radio" ? "radio" : "checkbox";
+    return `<fieldset class="fq" data-q="${q.id}"${q.r ? ' data-required="1"' : ""}><legend>${head}<span class="fq-t">${esc(q.q)}${star}</span></legend><div class="opts">${q.o.map((o) => `<label class="opt"><input type="${type}" name="${q.id}" value="${esc(o)}"><span>${esc(o)}</span></label>`).join("")}</div></fieldset>`;
+  }
+  const ctl = q.t === "textarea"
+    ? `<textarea id="${q.id}" name="${q.id}" rows="3"${ph}${req}></textarea>`
+    : `<input id="${q.id}" name="${q.id}" type="${q.t}"${ph}${req}${q.t === "tel" ? ' inputmode="tel" autocomplete="tel"' : q.t === "email" ? ' autocomplete="email"' : ""}>`;
+  return `<div class="fq" data-q="${q.id}"><label for="${q.id}">${head}<span class="fq-t">${esc(q.q)}${star}</span></label>${ctl}</div>`;
+}
+
+function formPage() {
+  const slug = "formulario-aplicacion";
+  const c = crumbs([{ name: "Inicio", href: "/" }, { name: "Formulario para tu aplicación", href: `/${slug}/` }]);
+  const body = `<section class="phero has-art">
+  <div class="blob" aria-hidden="true"></div>
+  <div class="wrap">
+    ${c.html}
+    <span class="eyebrow rise">Formulario · ${FORM_TOTAL} preguntas · 10 minutos</span>
+    <h1 class="rise" style="animation-delay:.08s">Cuéntanos tu idea <span class="soft">de aplicación.</span></h1>
+    <p class="lead rise" style="animation-delay:.16s">Con tus respuestas preparamos la propuesta y el precio exacto de tu app. No necesitas saber de programación: responde con tus palabras y deja en blanco lo que no sepas.</p>
+    <div class="phero-ctas rise" style="animation-delay:.24s">
+      <a class="pill pill-black" href="#formulario">Empezar <span class="arrow" aria-hidden="true">→</span></a>
+      <button class="pill pill-outline" type="button" data-descargar="blanco">Descargar en Word</button>
+    </div>
+  </div>
+  <figure class="phero-art rise" style="animation-delay:.2s"><img src="/img/ilustraciones/servicio-aplicaciones-web.png" alt="Ilustración de una aplicación web con panel de proyectos e inicio de sesión" width="640" height="400" fetchpriority="high"></figure>
+</section>
+<section class="section" id="formulario">
+  <div class="wrap fwrap">
+    <div class="fprog" aria-hidden="true"><div class="fprog-bar"><i></i></div><span class="fprog-txt">0 de ${FORM_TOTAL} respondidas</span></div>
+    <form class="fform" id="fform" data-endpoint="${FORM_ENDPOINT}" data-total="${FORM_TOTAL}" novalidate>
+      <input type="text" name="sitio_web" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      ${FORM_SECTIONS.map((s, i) => `<section class="fsec reveal" aria-labelledby="fs${i}">
+        <div class="fsec-head"><span class="label">Parte ${i + 1} de ${FORM_SECTIONS.length}</span><h2 id="fs${i}">${esc(s.title)}</h2>${s.intro ? `<p>${esc(s.intro)}</p>` : ""}</div>
+        ${s.qs.map(formField).join("\n        ")}
+      </section>`).join("\n      ")}
+      <div class="fsend">
+        <p class="fnote">Tus respuestas se guardan en este navegador mientras avanzas. Solo usamos tus datos para preparar tu propuesta y contactarte.</p>
+        <p class="ferr" role="alert" hidden></p>
+        <div class="fsend-btns">
+          <button class="pill pill-yellow" type="submit">Enviar a SEV Creativo <span class="arrow" aria-hidden="true">→</span></button>
+          <button class="pill pill-ghost" type="button" data-descargar="respuestas">Descargar mis respuestas en Word</button>
+        </div>
+      </div>
+      <div class="fok" hidden tabindex="-1">
+        <h2>¡Listo, recibimos tu formulario!</h2>
+        <p>Revisaremos tus respuestas y te escribiremos por WhatsApp con la propuesta. Si quieres adelantar, avísanos ahora.</p>
+        <div class="fsend-btns"><a class="pill pill-yellow" href="${wa("Hola SEV Creativo, acabo de llenar el formulario para mi aplicación")}" target="_blank" rel="noopener">Avisar por WhatsApp</a><button class="pill pill-ghost" type="button" data-descargar="respuestas">Descargar mis respuestas</button></div>
+      </div>
+    </form>
+  </div>
+</section>`;
+  const schema = [business, c.schema];
+  return layout({ slug, title: "Formulario para Desarrollar tu Aplicación | SEV Creativo", description: "Responde 40 preguntas sobre tu idea de aplicación web o móvil y recibe una propuesta con precio exacto de SEV Creativo, Arequipa.", active: "", schema, body, css: ["/assets/form.css"], js: ["/assets/form.js"] });
+}
+
 function write(slug, html) {
   const dir = join(ROOT, slug);
   mkdirSync(dir, { recursive: true });
@@ -800,6 +862,7 @@ posts.forEach((p) => write(p.slug, postPage(p)));
 write("servicios", servicesHub());
 write("blog", blogHub());
 write("equipo", teamPage());
+write("formulario-aplicacion", formPage());
 TEAM.forEach((m) => write(`equipo/${m.slug}`, profilePage(m)));
 // Inserta (o actualiza) Google Analytics también en la página de inicio, que se edita a mano.
 {
@@ -828,6 +891,7 @@ const urls = [
   ...projects.filter((p) => p.featured).map((p) => ({ loc: `/proyectos/${p.slug}/`, pr: "0.8" })),
   { loc: "/equipo/", pr: "0.7" },
   ...TEAM.map((m) => ({ loc: `/equipo/${m.slug}/`, pr: "0.7" })),
+  { loc: "/formulario-aplicacion/", pr: "0.6" },
   { loc: "/blog/", pr: "0.6" },
   ...posts.map((p) => ({ loc: `/${p.slug}/`, pr: "0.7" })),
 ];
