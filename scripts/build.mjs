@@ -795,6 +795,11 @@ function formField(q) {
   const star = q.r ? ' <span class="req" aria-label="obligatoria">*</span>' : "";
   const ph = q.ph ? ` placeholder="${esc(q.ph)}"` : "";
   const head = `<span class="fq-n">${String(q.n).padStart(2, "0")}</span>`;
+  if (q.t === "logo") {
+    return `<fieldset class="fq fq-logo" data-q="${q.id}" data-kind="logo"${q.r ? ' data-required="1"' : ""}><legend>${head}<span class="fq-t">${esc(q.q)}${star}</span></legend><p class="fq-help">Si ya tienes logo, súbelo aquí. Si no tienes, nosotros lo diseñamos: cuéntanos cómo te lo imaginas.</p><div class="opts">${q.o.map((o, i) => `<label class="opt"><input type="radio" name="${q.id}" value="${esc(o)}" data-logo="${["subir", "whatsapp", "crear", "no"][i]}"><span>${esc(o)}</span></label>`).join("")}</div>
+      <div class="logo-up" data-show="subir" hidden><label class="drop" for="logo_archivo"><input id="logo_archivo" type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp,application/pdf,.ai,.eps,.psd,.cdr"><span class="drop-t"><b>Elige el archivo de tu logo</b><small>PNG, JPG, SVG, PDF, AI o EPS · máximo 4 MB</small></span><span class="drop-file" aria-live="polite"></span></label></div>
+      <div class="logo-ideas" data-show="crear" hidden><label for="${q.id}_ideas" class="sub">¿Cómo te imaginas tu logo?</label><textarea id="${q.id}_ideas" name="${q.id}_ideas" rows="3" placeholder="Nombre que debe llevar, estilo (moderno, elegante, divertido), colores, algún símbolo o idea. Si tienes ejemplos, envíalos por WhatsApp."></textarea></div></fieldset>`;
+  }
   if (q.t === "radio" || q.t === "check") {
     const type = q.t === "radio" ? "radio" : "checkbox";
     return `<fieldset class="fq" data-q="${q.id}"${q.r ? ' data-required="1"' : ""}><legend>${head}<span class="fq-t">${esc(q.q)}${star}</span></legend><div class="opts">${q.o.map((o) => `<label class="opt"><input type="${type}" name="${q.id}" value="${esc(o)}"><span>${esc(o)}</span></label>`).join("")}</div></fieldset>`;

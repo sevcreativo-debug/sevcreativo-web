@@ -2,21 +2,36 @@
   const form = document.getElementById("fform");
   if (!form) return;
   const KEY = "sev-formulario-app";
+  const MAX_LOGO = 4 * 1024 * 1024;
   const total = Number(form.dataset.total);
   const endpoint = form.dataset.endpoint;
   const items = [...form.querySelectorAll(".fq")];
   const bar = document.querySelector(".fprog-bar i");
   const txt = document.querySelector(".fprog-txt");
   const err = form.querySelector(".ferr");
+  const logoQ = form.querySelector('.fq[data-kind="logo"]');
+  const logoFile = form.querySelector("#logo_archivo");
+  const dropFile = form.querySelector(".drop-file");
 
   const question = (el) => el.querySelector(".fq-t").firstChild.textContent.trim();
+  const logoChoice = () => { const r = logoQ && logoQ.querySelector("input[type=radio]:checked"); return r ? r.dataset.logo : ""; };
+
   const value = (el) => {
     const id = el.dataset.q;
     const inputs = form.querySelectorAll(`[name="${id}"]`);
+    let v = "";
     if (inputs[0] && (inputs[0].type === "radio" || inputs[0].type === "checkbox")) {
-      return [...inputs].filter((i) => i.checked).map((i) => i.value).join(", ");
+      v = [...inputs].filter((i) => i.checked).map((i) => i.value).join(", ");
+    } else if (inputs[0]) {
+      v = inputs[0].value.trim();
     }
-    return inputs[0] ? inputs[0].value.trim() : "";
+    if (el === logoQ && v) {
+      const c = logoChoice();
+      const ideas = form.querySelector(`[name="${id}_ideas"]`);
+      if (c === "subir" && logoFile.files[0]) v += ` · Archivo: ${logoFile.files[0].name}`;
+      if (c === "crear" && ideas && ideas.value.trim()) v += ` · Cómo lo imagina: ${ideas.value.trim()}`;
+    }
+    return v;
   };
   const answers = () => items.map((el) => ({ id: el.dataset.q, n: el.querySelector(".fq-n").textContent, q: question(el), a: value(el) }));
 
@@ -26,12 +41,22 @@
     txt.textContent = `${done} de ${total} respondidas`;
   }
 
+  // Muestra la subida del logo o el cuadro de ideas según la opción elegida
+  function syncLogo() {
+    if (!logoQ) return;
+    const c = logoChoice();
+    logoQ.querySelectorAll("[data-show]").forEach((box) => { box.hidden = box.dataset.show !== c; });
+  }
+
+  const named = () => [...form.querySelectorAll("[name]")].filter((i) => i.type !== "file" && i.name !== "sitio_web");
+
   function save() {
     const data = {};
-    items.forEach((el) => {
-      const id = el.dataset.q;
-      const inputs = form.querySelectorAll(`[name="${id}"]`);
-      data[id] = inputs[0].type === "radio" || inputs[0].type === "checkbox" ? [...inputs].filter((i) => i.checked).map((i) => i.value) : inputs[0].value;
+    named().forEach((i) => {
+      if (i.type === "radio" || i.type === "checkbox") {
+        data[i.name] = data[i.name] || [];
+        if (i.checked) data[i.name].push(i.value);
+      } else data[i.name] = i.value;
     });
     try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
   }
@@ -40,23 +65,33 @@
     let data;
     try { data = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
     if (!data) return;
-    Object.entries(data).forEach(([id, v]) => {
-      const inputs = form.querySelectorAll(`[name="${id}"]`);
+    Object.entries(data).forEach(([name, v]) => {
+      const inputs = form.querySelectorAll(`[name="${name}"]`);
       if (!inputs.length) return;
       if (Array.isArray(v)) inputs.forEach((i) => { i.checked = v.includes(i.value); });
       else inputs[0].value = v;
     });
   }
 
+  function mark(el, msg) {
+    el.classList.toggle("bad", !!msg);
+    if (msg) el.dataset.msg = msg; else delete el.dataset.msg;
+  }
+
   function validate() {
     let first = null;
     items.forEach((el) => {
       const required = el.dataset.required || el.querySelector("[required]");
-      let bad = required && !value(el);
+      let msg = required && !value(el) ? "Responde esta pregunta." : "";
       const email = el.querySelector('input[type="email"]');
-      if (email && email.value.trim() && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value.trim())) bad = true;
-      el.classList.toggle("bad", !!bad);
-      if (bad && !first) first = el;
+      if (email && email.value.trim() && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value.trim())) msg = "Revisa el correo electrónico.";
+      if (el === logoQ && logoChoice() === "subir") {
+        const f = logoFile.files[0];
+        if (!f) msg = "Elige el archivo de tu logo o marca «lo envío por WhatsApp».";
+        else if (f.size > MAX_LOGO) msg = "El logo pesa más de 4 MB. Envíalo por WhatsApp o sube una versión más liviana.";
+      }
+      mark(el, msg);
+      if (msg && !first) first = el;
     });
     return first;
   }
@@ -66,9 +101,8 @@
   function download(blank) {
     const list = answers();
     const name = blank ? "" : list[0].a;
-    const sections = [...form.querySelectorAll(".fsec")];
     let html = "";
-    sections.forEach((sec) => {
+    form.querySelectorAll(".fsec").forEach((sec) => {
       html += `<h2>${escHtml(sec.querySelector("h2").textContent)}</h2>`;
       sec.querySelectorAll(".fq").forEach((el) => {
         const a = list.find((x) => x.id === el.dataset.q);
@@ -76,6 +110,7 @@
         html += `<p class="q"><b>${a.n}. ${escHtml(a.q)}</b></p>`;
         if (blank) {
           html += opts.length ? `<p>${opts.map((o) => "☐ " + escHtml(o)).join("&nbsp;&nbsp;&nbsp; ")}</p>` : `<p class="line">&nbsp;</p><p class="line">&nbsp;</p>`;
+          if (el === logoQ) html += `<p><small>Si quieres que creemos tu logo, describe cómo lo imaginas (nombre, estilo, colores, símbolo):</small></p><p class="line">&nbsp;</p><p class="line">&nbsp;</p>`;
         } else {
           html += `<p>${a.a ? escHtml(a.a) : "<i>Sin respuesta</i>"}</p>`;
         }
@@ -95,16 +130,32 @@
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   }
 
+  const readBase64 = (file) => new Promise((ok, fail) => {
+    const r = new FileReader();
+    r.onload = () => ok(String(r.result).split(",")[1] || "");
+    r.onerror = fail;
+    r.readAsDataURL(file);
+  });
+
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-descargar]");
     if (b) download(b.dataset.descargar === "blanco");
   });
 
+  if (logoFile) {
+    logoFile.addEventListener("change", () => {
+      const f = logoFile.files[0];
+      dropFile.textContent = f ? `${f.name} · ${(f.size / 1024 / 1024).toFixed(2)} MB` : "";
+      if (f && f.size > MAX_LOGO) mark(logoQ, "El logo pesa más de 4 MB. Envíalo por WhatsApp o sube una versión más liviana.");
+      else if (f) mark(logoQ, "");
+    });
+  }
+
   form.addEventListener("input", () => { progress(); save(); });
   form.addEventListener("change", (e) => {
     const fq = e.target.closest(".fq");
-    if (fq && value(fq)) fq.classList.remove("bad");
-    progress(); save();
+    if (fq && value(fq) && !(fq === logoQ && logoChoice() === "subir" && !logoFile.files[0])) mark(fq, "");
+    syncLogo(); progress(); save();
   });
 
   form.addEventListener("submit", async (e) => {
@@ -127,12 +178,18 @@
     answers().forEach((x) => body.append(x.id, x.a));
     body.append("pagina", location.href);
     let ok = false;
-    if (endpoint) {
-      try {
+    try {
+      const f = logoFile && logoChoice() === "subir" ? logoFile.files[0] : null;
+      if (f) {
+        body.append("logo_nombre", f.name);
+        body.append("logo_tipo", f.type || "application/octet-stream");
+        body.append("logo_data", await readBase64(f));
+      }
+      if (endpoint) {
         await fetch(endpoint, { method: "POST", mode: "no-cors", body });
         ok = true;
-      } catch (e2) { ok = false; }
-    }
+      }
+    } catch (e2) { ok = false; }
     btn.disabled = false;
     btn.firstChild.textContent = "Enviar a SEV Creativo ";
     if (!ok) {
@@ -147,9 +204,9 @@
     okBox.hidden = false;
     okBox.scrollIntoView({ behavior: "smooth", block: "center" });
     okBox.focus({ preventScroll: true });
-    try { localStorage.removeItem(KEY + "-enviado"); localStorage.setItem(KEY + "-enviado", new Date().toISOString()); } catch (e3) {}
   });
 
   restore();
+  syncLogo();
   progress();
 })();

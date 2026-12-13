@@ -2,7 +2,8 @@
 // FORM_ENDPOINT: URL del Apps Script (web app) de la cuenta de SEV que guarda cada respuesta en una hoja de Google.
 export const FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbwa6Gg6u5B4yiKA7BRQiYKi9iiBbT-QZFs_XkaGZ3oWglJwfQBOrC60CYqiHkgBdMlQ6Q/exec";
 
-// t: text | email | tel | textarea | radio | check | select ; r: obligatoria
+// t: text | email | tel | textarea | radio | check | logo ; r: obligatoria
+// logo: opciones + subida del archivo (si lo tiene) + ideas para crearlo (si no lo tiene)
 export const FORM_SECTIONS = [
   {
     title: "Tus datos",
@@ -66,9 +67,9 @@ export const FORM_SECTIONS = [
   {
     title: "Diseño y contenido",
     qs: [
-      { t: "radio", q: "¿Tienes logotipo y colores de marca?", o: ["Sí, los tengo", "Tengo logo, pero no colores definidos", "No, necesito que los diseñen"] },
+      { t: "logo", q: "Logotipo de la aplicación", r: true, o: ["Sí tengo, lo subo aquí", "Sí tengo, lo envío por WhatsApp", "No tengo, quiero que SEV Creativo lo cree", "No necesito logotipo"] },
       { t: "radio", q: "¿Tienes los textos, fotos y datos que irán en la aplicación?", o: ["Sí, ya los tengo", "Una parte", "No, necesito ayuda"] },
-      { t: "textarea", q: "¿Qué apps o webs te gustan por su diseño? ¿Qué te gusta de ellas?" },
+      { t: "textarea", q: "¿Qué colores y estilo prefieres? ¿Qué apps o webs te gustan por su diseño?", ph: "Ej.: azul y blanco, moderno y limpio; me gusta la app de Rappi por lo simple." },
       { t: "check", q: "¿En qué idiomas estará?", o: ["Español", "Inglés", "Quechua", "Otro"] },
       { t: "radio", q: "¿Cuántas pantallas o secciones imaginas?", o: ["Menos de 5", "De 5 a 10", "Más de 10", "No lo sé"] },
     ],

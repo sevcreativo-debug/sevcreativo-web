@@ -33,7 +33,18 @@ button.pill-yellow { background: var(--yellow); color: var(--onyx); }
 .opt input:checked + span { background: var(--yellow); border-color: var(--yellow); color: var(--onyx); font-weight: 600; }
 .opt input:focus-visible + span { outline: 2px solid var(--yellow); outline-offset: 3px; }
 .fq.bad input, .fq.bad textarea, .fq.bad .opt span { border-color: #ef4444; }
-.fq.bad::after { content: "Responde esta pregunta."; display: block; margin-top: 8px; font-size: 13px; color: #f87171; }
+.fq.bad::after { content: attr(data-msg); display: block; margin-top: 8px; font-size: 13px; color: #f87171; }
+.fq-help { font-size: 14px; line-height: 1.55; color: var(--mute); margin: -4px 0 14px; }
+.logo-up, .logo-ideas { margin-top: 16px; }
+.fq .sub { display: block; font-size: 15px; font-weight: 600; margin-bottom: 10px; }
+.drop { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 20px; border-radius: 20px; border: 2px dashed rgba(253,224,71,.45); background: rgba(253,224,71,.05); cursor: pointer; transition: border-color .2s, background-color .2s; }
+.drop:hover, .drop:focus-within { border-color: var(--yellow); background: rgba(253,224,71,.09); }
+.drop input { font: inherit; font-size: 14px; color: var(--mute); max-width: 100%; }
+.drop input::file-selector-button { font: inherit; font-weight: 600; border: 0; border-radius: 99px; padding: 10px 18px; margin-right: 12px; background: var(--yellow); color: var(--onyx); cursor: pointer; }
+.drop-t { display: flex; flex-direction: column; gap: 4px; }
+.drop-t small { font-size: 13px; color: var(--mute); }
+.drop-file { flex-basis: 100%; font-size: 14px; font-weight: 600; color: var(--yellow); }
+.drop-file:empty { display: none; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 
 .fsend, .fok { padding: 40px; border-radius: 34px; background: var(--yellow); color: var(--onyx); }
