@@ -1,5 +1,5 @@
 /* SEV Creativo · motor de movimiento
-   Textos por máscara, imágenes como tinta, cursor propio, hoja entre páginas y estante 3D. */
+   Textos por máscara, imágenes como tinta, hoja entre páginas y estante 3D. */
 (() => {
   window.__motion = true;
   const root = document.documentElement;
@@ -112,34 +112,8 @@
   }
   if (!reduce) document.querySelectorAll(".proj-shot img, .frame img, .w-shot img").forEach(inkify);
 
-  /* ---------- 4. cursor propio ---------- */
-  const cur = document.createElement("div");
-  cur.className = "cur";
-  cur.setAttribute("aria-hidden", "true");
-  cur.innerHTML = '<i class="cur-ring"></i><i class="cur-dot"></i><span class="cur-l">VER<br>PROYECTO</span>';
-  document.body.appendChild(cur);
-  const pointer = { x: -100, y: -100, cx: -100, cy: -100, open: false };
-  document.querySelectorAll(".proj-shot, .w-shot").forEach((e) => { e.dataset.cursor = "open"; });
-  if (fine) {
-    root.classList.add("has-cursor");
-    addEventListener("pointermove", (e) => { pointer.x = e.clientX; pointer.y = e.clientY; }, { passive: true });
-    const curLabel = cur.querySelector(".cur-l");
-    addEventListener("pointerover", (e) => {
-      const t = e.target;
-      const openEl = t.closest("[data-cursor='open']");
-      if (openEl) curLabel.innerHTML = openEl.dataset.cursorLabel || "VER<br>PROYECTO";
-      else if (pointer.open) curLabel.innerHTML = "VER<br>PROYECTO";
-      cur.classList.toggle("open", !!openEl || pointer.open);
-      cur.classList.toggle("spine", !!t.closest(".tape") && !pointer.open);
-      cur.classList.toggle("btn", !!t.closest("a, button, summary") && !t.closest("[data-cursor='open'], .tape"));
-    });
-    document.addEventListener("pointerleave", () => { pointer.x = pointer.y = -100; });
-  }
-  window.__setCursorOpen = (on) => {
-    pointer.open = on;
-    cur.classList.toggle("open", on);
-    if (on) cur.classList.remove("spine", "btn");
-  };
+  /* ---------- 4. cursor: se usa el puntero normal del sistema ---------- */
+  window.__setCursorOpen = () => {};
 
   /* ---------- 5. hoja de papel entre páginas ---------- */
   const sheet = document.createElement("div");
@@ -346,17 +320,4 @@
     requestAnimationFrame(frame);
   }
 
-  /* ---------- bucle del cursor ---------- */
-  if (fine) {
-    let lt = performance.now();
-    const loop = (now) => {
-      const dt = Math.min(0.05, (now - lt) / 1000); lt = now;
-      const k = 1 - Math.exp(-16 * dt);
-      pointer.cx += (pointer.x - pointer.cx) * k;
-      pointer.cy += (pointer.y - pointer.cy) * k;
-      cur.style.transform = `translate3d(${pointer.cx}px,${pointer.cy}px,0)`;
-      requestAnimationFrame(loop);
-    };
-    requestAnimationFrame(loop);
-  }
 })();

@@ -27,20 +27,6 @@ html.motion .rise { opacity: 1 !important; clip-path: inset(100% 0 0 0); }
   mix-blend-mode: multiply; opacity: .55;
 }
 
-/* ---------- cursor propio ---------- */
-.cur { position: fixed; left: 0; top: 0; width: 58px; height: 58px; margin: -29px 0 0 -29px; z-index: 100; pointer-events: none; display: none; }
-html.has-cursor .cur { display: block; }
-html.has-cursor, html.has-cursor * { cursor: none !important; }
-.cur-ring { position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid #FDE047; mix-blend-mode: difference; transition: transform .5s cubic-bezier(.2,.8,.2,1), background-color .4s cubic-bezier(.2,.8,.2,1), border-color .4s cubic-bezier(.2,.8,.2,1); }
-.cur-dot { position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: #FDE047; mix-blend-mode: difference; transition: transform .4s cubic-bezier(.2,.8,.2,1); }
-.cur-l { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; font: 700 10px/1.25 "General Sans", system-ui, sans-serif; letter-spacing: .12em; color: #0A0A0A; transform: scale(0); transition: transform .45s cubic-bezier(.2,.8,.2,1); }
-.cur.btn .cur-ring { transform: scale(.55); }
-.cur.btn .cur-dot { transform: scale(0); }
-.cur.spine .cur-ring { transform: scale(.72); }
-.cur.open .cur-ring { transform: scale(1.75); background: #FDE047; border-color: #FDE047; mix-blend-mode: normal; }
-.cur.open .cur-dot { transform: scale(0); }
-.cur.open .cur-l { transform: scale(1); }
-
 /* ---------- hoja que crece entre páginas ---------- */
 .sheet { position: fixed; inset: 0; z-index: 95; background: #FDE047; visibility: hidden; pointer-events: none; }
 .sheet.on { visibility: visible; pointer-events: auto; }

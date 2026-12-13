@@ -125,7 +125,7 @@ ${MOTION_HEAD}
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="/assets/motion.css">
+<link rel="stylesheet" href="/assets/motion.css?v=2">
 ${css.map((h) => `<link rel="stylesheet" href="${h}">`).join("\n")}
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": schema })}</script>
 </head>
@@ -137,7 +137,7 @@ ${body}
 </main>
 ${footer()}
 <script src="/assets/site.js" defer></script>
-<script src="/assets/motion.js" defer></script>
+<script src="/assets/motion.js?v=2" defer></script>
 ${js.map((s) => `<script src="${s}" defer></script>`).join("\n")}
 </body>
 </html>
